@@ -1,6 +1,6 @@
 <script>
 // Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
-// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1, J2 o J3) cuya
+// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
 // carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
 (() => {
   const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
@@ -9,7 +9,7 @@
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return false;
     const dir = u.pathname.replace(/index\.html$/, "");
-    return /\/j[123]-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
+    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
   });
   if (!nivel) return;
   for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }

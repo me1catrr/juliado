@@ -218,6 +218,20 @@ vias:
             perfil: [uco]
             contenidos: [Graphs.jl, recorridos, caminos mínimos]
 
+      # J4 recorre el motor de NeuroMIND siguiendo su árbol de llamadas. Aquí solo
+      # constan las unidades ya preparadas; el itinerario completo (19 unidades) está
+      # en j4-neuromind/_mapa.toml y se muestra en la portada del nivel.
+      - id: J4
+        titulo: Un motor de EEG por dentro
+        carpeta: j4-neuromind
+        unidades:
+          - id: J4.1
+            titulo: El mapa y el método
+            slug: j4-1-metodo
+            perfil: [uco]
+            duracion: {lectura: 50, practica: 130}
+            contenidos: [REPL y sus modos, entornos de Pkg, "@which, @edit y methods", "typeof, fieldnames y dump", Revise, árbol de llamadas del motor]
+
 
 itinerarios:
   estudiante:
