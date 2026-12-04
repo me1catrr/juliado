@@ -4,7 +4,8 @@ title: "JuliaDo: Aprende Julia haciendo"
 abstract: >-
   Web de autoformación en programación y computación científica con Julia, en
   tres niveles (Julia esencial, datos y estadística, computación científica),
-  con ejemplos de vibraciones, señales y datos de una planta industrial.
+  con ejemplos de vibraciones, señales y datos de una planta industrial, y un
+  cuarto nivel que recorre por dentro un motor de análisis de señales EEG.
 authors:
   - family-names: Castro Triguero
     given-names: Rafael
