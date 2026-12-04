@@ -7,8 +7,14 @@ project:
     - "!docs/**"
   resources:
     - "!docs/**"
+    # Nivel J4: el mapa y el árbol se dibujan en el navegador a partir de estos ficheros.
+    - recursos/js/j4-arbol.js
+    - j4-neuromind/arbol.json
+    - j4-neuromind/progreso.csv
   post-render:
     - scripts/no_publicar_docs.ts
+    # J4 solo publica datos sintéticos: falla si aparece algo del entorno privado.
+    - scripts/guardia_j4.ts
 
 # La barra superior y la barra lateral las genera
 # scripts/generar_estructura.jl a partir de temario.yml. No editarlas aquí.
