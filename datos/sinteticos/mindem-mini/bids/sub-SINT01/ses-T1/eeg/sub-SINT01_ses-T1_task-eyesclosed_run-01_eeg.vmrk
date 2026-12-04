@@ -1,0 +1,9 @@
+Brain Vision Data Exchange Marker File, Version 1.0
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-SINT01_ses-T1_task-eyesclosed_run-01_eeg.eeg
+
+[Marker Infos]
+; Mk<n>=<tipo>,<descripción>,<posición en muestras>,<tamaño>,<canal>
+Mk1=New Segment,,1,1,0
