@@ -290,3 +290,21 @@ Performance Tips (2026). Manual de Julia, consultado el 23-10-2026.
 <br><span class="ref-citada">Citada en: [J3.1](../j3-computacion/j3-1-rendimiento/index.qmd)</span>
 :::
 
+## Eeg
+
+::: {#ref-jackson2014 .ref-ficha}
+Jackson, A. F. y Bolger, D. J. (2014). The Neurophysiological Bases of EEG and EEG Measurement: A Review for the Rest of Us. *Psychophysiology*, 51(11), 1061–1071.
+
+[Enlace](https://doi.org/10.1111/psyp.12283){.ref-enlace target="_blank"} · 
+<span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha escrita de memoria el 04/12/2026; pendiente de cotejar volumen, páginas y DOI con el original</span>
+<br><span class="ref-citada">Citada en: aún no.</span>
+:::
+
+::: {#ref-pernet2019 .ref-ficha}
+Pernet, C. R., Appelhoff, S., Gorgolewski, K. J., Flandin, G., Phillips, C., Delorme, A. y Oostenveld, R. (2019). EEG-BIDS, an Extension to the Brain Imaging Data Structure for Electroencephalography. *Scientific Data*, 6, 103.
+
+[Enlace](https://doi.org/10.1038/s41597-019-0104-8){.ref-enlace target="_blank"} · 
+<span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha escrita de memoria el 04/12/2026; pendiente de cotejar autores, número de artículo y DOI con el original (acceso abierto)</span>
+<br><span class="ref-citada">Citada en: aún no.</span>
+:::
+
