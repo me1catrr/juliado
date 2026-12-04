@@ -1,0 +1,128 @@
+---
+title: "J4 · Un motor de EEG por dentro"
+subtitle: "Julia profesional y procesamiento de señales EEG, rutina a rutina"
+via: J
+nivel: J4
+toc: true
+---
+
+Este nivel recorre, en el orden en que viajan los datos, el motor de análisis de
+electroencefalografía (EEG) de NeuroMIND: unas 37 000 líneas de Julia que llevan un registro
+desde el fichero del amplificador hasta una medida de conectividad cerebral con su contraste
+estadístico. El objetivo no es leerlo, sino **poder explicarlo, reescribirlo y ponerlo a
+prueba**: cada rutina científica se predice, se programa a mano, se verifica contra una
+solución conocida y solo entonces se compara con lo que hace el motor.
+
+::: {.callout-note title="Tres reglas del nivel" icon=false}
+1. **El motor no se da por correcto.** Lo que dice una rutina se contrasta con un oráculo
+   independiente (una solución analítica, una propiedad matemática, otra biblioteca). Una
+   discrepancia es un hallazgo, no un error tuyo.
+2. **Lo importante lo programas tú.** Las páginas traen esqueletos y tests, no soluciones.
+   Claude hace de tutor: pregunta, da pistas y revisa; no escribe por ti.
+3. **Aquí solo hay datos sintéticos.** Todo lo que se publica se calcula sobre registros
+   generados con semilla fija y verdad conocida. Los registros reales se trabajan aparte,
+   en privado, con el guion `real.jl` de cada unidad.
+:::
+
+## Dónde estás {#posicion}
+
+::: {#j4-mapa data-arbol="arbol.json" data-progreso="progreso.csv"}
+El mapa interactivo necesita JavaScript. Más abajo tienes el esquema del recorrido
+(@fig-j4-pipeline) y la tabla de unidades preparadas.
+:::
+
+```{=html}
+<script src="../recursos/js/j4-arbol.js" defer></script>
+```
+
+Cada unidad tiene **dos estados que no se mezclan**. *Preparada* significa que su página,
+sus prácticas y sus tests existen. *Estudiada* significa que la has trabajado tú, y solo lo
+decides tú: abre [`progreso.csv`](progreso.csv) en el editor, escribe `estudiada` en la fila
+de la unidad y guarda. Nada avanza porque se genere una página.
+
+## El camino de los datos {#camino}
+
+![El recorrido de J4 sigue la procedencia de los datos: del registro clínico al conjunto
+BIDS (A), las diez etapas que procesan a un sujeto (B), el lote (C), el análisis de grupo
+(D) y los visores (E). Cada caja lleva la unidad que la estudia.](fig/pipeline.svg){#fig-j4-pipeline
+fig-alt="Diagrama de flujo en cinco bandas. A: registro unificado (J4.2), BrainVision a BIDS (J4.3), configuración y contexto (J4.4). B: diez etapas encadenadas, load (J4.5), qc (J4.6), filter (J4.7), ica (J4.8 y J4.9), montage y segmentation (J4.10), spectral (J4.11), connectivity (J4.12), surrogates (J4.13) y finalize (J4.14), con un punto de control entre etapas (J4.15). C: lote de registros (J4.16). D: análisis transversal (J4.17) y longitudinal (J4.18). E: visores y panel (J4.19)."}
+
+El orden no es el de un manual de Julia ni el de un libro de EEG: es el del dato. Por eso
+el nivel empieza antes de la primera línea de análisis, en el registro que dice qué
+grabaciones existen, y termina en las pantallas donde se miran los resultados. Las
+herramientas de Julia se introducen cuando una rutina las necesita y se vuelven a usar en
+las unidades siguientes.
+
+El detalle, función a función, está en el [árbol de llamadas del motor](arbol.qmd): las 857
+rutinas, quién llama a quién y a qué unidad pertenece cada una.
+
+## Competencias y conceptos {#competencias}
+
+Lo que habrás practicado al terminar cada unidad. Se marcan cuando tú marcas la unidad como
+estudiada.
+
+::: {#j4-competencias}
+:::
+
+## Cómo se trabaja una rutina {#metodo}
+
+Cada rutina científica sigue el mismo recorrido, y cada paso deja algo escrito en tu
+cuaderno:
+
+| Paso | Qué haces |
+|---|---|
+| 1 · Pregunta | Qué problema resuelve la rutina y qué pasaría si no existiera. |
+| 2 · Teoría | El concepto de señal o de neurofisiología, con una o dos lecturas señaladas por página. |
+| 3 · Matemáticas | Las ecuaciones, con sus hipótesis, dimensiones y unidades. |
+| 4 · Predicción | Qué debe salir para un caso sencillo, antes de ejecutar nada. |
+| 5 · Programación | La escribes tú, a partir de un esqueleto con sus tests. |
+| 6 · Experimentación | Cambias parámetros y entradas y miras qué se mueve. |
+| 7 · Verificación | Contra un oráculo independiente; después, contra el motor. |
+| 8 · Interpretación | Qué significa el resultado en un EEG y qué no permite afirmar. |
+| 9 · Conclusión | Qué has aprendido, qué dudas quedan y qué mejorarías en el motor. |
+
+: Recorrido de una rutina científica. Las rutinas auxiliares se leen y se sitúan en el árbol. {#tbl-j4-metodo}
+
+Las prácticas vienen en **fichas** con siempre los mismos campos: dónde situarte, qué
+fichero abrir, la orden exacta, qué hace cada parte, qué debe salir, cómo inspeccionarlo,
+qué errores son probables y cuándo puedes seguir. Están pensadas para trabajar con el
+editor (Cursor) a un lado y el terminal (Warp) al otro.
+
+Cada unidad tiene además un **cuaderno** (`cuaderno.qmd`) que es solo tuyo: razonamiento
+previo, predicciones, dudas, código, errores y conclusiones. Ningún guion lo sobrescribe.
+
+## Unidades preparadas {#unidades}
+
+<!-- INDICE:J4:inicio -->
+
+::: {.indice-unidades}
+
+| Id | Unidad | Duración estimada |
+|---|---|---|
+| J4.1 | [El mapa y el método](j4-1-metodo/index.qmd) | 3 h [lectura 50 min · práctica 2 h 10 min]{.dur-detalle} |
+
+:::
+
+<!-- INDICE:J4:fin -->
+
+Las demás unidades del mapa se preparan de una en una, cuando la anterior está estudiada.
+
+## Datos y reproducibilidad {#datos}
+
+**Registro sintético.** `datos/sinteticos/mindem-mini/` contiene un registro BrainVision
+de 31 canales y 60 s a 500 Hz, generado por `scripts/datos/generar_eeg.jl` con semilla
+fija. Su ficha (`mindem-mini.meta.toml`) declara la verdad con la que se construyó: un
+ritmo alfa de 10 Hz, un ritmo beta con desfase conocido, ruido de red de 50 Hz, una deriva
+lenta, doce parpadeos y un canal defectuoso. Es el oráculo de las primeras unidades.
+
+**Entorno propio.** J4 tiene su propio entorno de Julia (`j4-neuromind/Project.toml`), con
+el motor incorporado por ruta y las mismas versiones de paquetes que este usa.
+
+**Sello.** La cabecera de cada unidad guarda el *commit* del motor y un sello que resume el
+motor, el entorno y los datos. Si alguno cambia, `scripts/sello_j4.jl --comprobar` lo
+detecta y la unidad se vuelve a ejecutar: una página no puede mostrar resultados de un
+motor que ya no es el que dice.
+
+**Registros reales.** No se publican ni se usan en estas páginas. Cada unidad trae un guion
+`real.jl` que recibe la ruta de un registro por argumento y escribe sus resultados fuera
+de este repositorio; lo lanzas tú, en tu equipo.

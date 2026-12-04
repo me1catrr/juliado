@@ -5,7 +5,7 @@
 # Uso (desde la raíz del repositorio):
 #   julia --project=. scripts/compilar_tikz.jl [--comprobar] [ruta.tex …]
 #
-# Busca ficheros fig/*.tex (documentclass standalone) en j1-esencial/, j2-datos/, j3-computacion/
+# Busca ficheros fig/*.tex (documentclass standalone) en j1-esencial/, j2-datos/, j3-computacion/, j4-neuromind/
 # y recursos/, los compila con pdflatex y los convierte a SVG con
 # pdftocairo (el texto queda como trazos: no depende de fuentes del lector).
 # El estilo común está en recursos/tikz/juliado.sty.
@@ -25,7 +25,7 @@ using SHA
 
 const RAIZ = normpath(joinpath(@__DIR__, ".."))
 const ESTILO = joinpath(RAIZ, "recursos", "tikz", "juliado.sty")
-const CARPETAS = ["j1-esencial", "j2-datos", "j3-computacion", "recursos"]
+const CARPETAS = ["j1-esencial", "j2-datos", "j3-computacion", "j4-neuromind", "recursos"]
 const COMPROBAR = "--comprobar" in ARGS
 const EXPLICITAS = filter(a -> !startswith(a, "--"), ARGS)
 

@@ -3,7 +3,7 @@
    Las variables del tema (color principal, barra superior, callouts) están en
    marca.scss; aquí, los tokens CSS y los componentes. Secciones:
      tokens · cajas · figuras · referencias · ejercicios · historia · simuladores
-     · índices · TOC · barra superior · código · portada
+     · índices · TOC · barra superior · código · portada · nivel J4
    -----------------------------------------------------------------------------
    Acento del sitio: verde JuliaDo #166136. Colores oficiales de Julia como
    acentos discretos (bordes, puntos, filetes): verde #389826, morado #9558B2,
@@ -467,15 +467,15 @@ details.code-fold > summary:focus-visible { outline: 2px solid var(--sitio-acent
 
 /* =============================================================================
    Portada (index.qmd). Se activa solo si la página contiene .niveles.
-   Cabecera verde con una franja inferior en los tres colores de Julia; tarjetas
-   de nivel con su identificador escrito (J1, J2, J3), así que el color nunca es
+   Cabecera verde con una franja inferior en los cuatro colores de Julia; tarjetas
+   de nivel con su identificador escrito (J1, J2, J3, J4), así que el color nunca es
    la única señal. Texto blanco sobre #134e2c: 10:1.
    ========================================================================== */
 body:has(.niveles) .quarto-title-banner {
   background: #134e2c !important;
   color: #ffffff;
   border-bottom: 5px solid transparent;
-  border-image: linear-gradient(90deg, var(--julia-verde) 0 33.34%, var(--julia-morado) 33.34% 66.67%, var(--julia-rojo) 66.67% 100%) 1;
+  border-image: linear-gradient(90deg, var(--julia-verde) 0 25%, var(--julia-morado) 25% 50%, var(--julia-rojo) 50% 75%, var(--julia-azul) 75% 100%) 1;
 }
 body:has(.niveles) .quarto-title-banner .title { color: #ffffff; letter-spacing: 0.01em; }
 body:has(.niveles) .quarto-title-banner .subtitle { color: #e2f1e6; }
@@ -492,7 +492,7 @@ body:has(.niveles) main h2 { border-bottom: 3px solid var(--sitio-acento); paddi
 .acciones > p { display: contents; }
 .acciones .btn { font-weight: 600; }
 
-/* Tarjetas de los tres niveles */
+/* Tarjetas de los niveles */
 .niveles {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 1rem; margin: 1rem 0 2rem;
@@ -517,6 +517,7 @@ body:has(.niveles) main h2 { border-bottom: 3px solid var(--sitio-acento); paddi
 .nivel-1 { --nivel-color: var(--julia-verde);  --nivel-texto: var(--julia-verde-texto);  --nivel-fondo: #f2f8f0; --nivel-borde: #cfe5c9; }
 .nivel-2 { --nivel-color: var(--julia-morado); --nivel-texto: var(--julia-morado-texto); --nivel-fondo: #f8f2fb; --nivel-borde: #e2d0ec; }
 .nivel-3 { --nivel-color: var(--julia-rojo);   --nivel-texto: var(--julia-rojo-texto);   --nivel-fondo: #fcf2f1; --nivel-borde: #f0d0cd; }
+.nivel-4 { --nivel-color: var(--julia-azul);   --nivel-texto: var(--julia-azul-texto);   --nivel-fondo: #f1f4fd; --nivel-borde: #cfd8f5; }
 
 /* «Cómo es cada unidad»: rejilla de piezas */
 .piezas {
@@ -532,3 +533,173 @@ body:has(.niveles) main h2 { border-bottom: 3px solid var(--sitio-acento); paddi
   margin: 1.5rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--indice-borde);
   font-size: 0.85rem; line-height: 1.5; color: var(--indice-texto-suave);
 }
+
+/* =============================================================================
+   Nivel J4 (j4-neuromind/). Acento azul de Julia. Tres familias:
+   · fichas de práctica (.practica) y «Tu turno» (.tu-turno), en las unidades;
+   · mapa del itinerario (#j4-mapa) y competencias, en la portada del nivel;
+   · árbol de llamadas (#j4-arbol), en arbol.qmd.
+   El mapa y el árbol los dibuja recursos/js/j4-arbol.js. Cada estado lleva su
+   símbolo y su palabra (▣ preparada, ✓ estudiada, ○ sin estudiar): el color
+   nunca es la única señal.
+   ========================================================================== */
+:root {
+  --j4: var(--julia-azul); --j4-texto: var(--julia-azul-texto);
+  --j4-fondo: #f1f4fd; --j4-borde: #cfd8f5;
+}
+
+/* Ficha de práctica: qué teclear, dónde y qué debe salir */
+.practica {
+  margin: 1.3rem 0; padding: 0.2rem 1rem 0.5rem;
+  border: 1px solid var(--j4-borde); border-left: 0.35rem solid var(--j4);
+  border-radius: 0 0.5rem 0.5rem 0; background: #fbfcff;
+}
+.practica > h3, .practica > h4 { margin-top: 0.8rem; font-size: 1.05rem; color: var(--j4-texto); }
+.practica > h3::before, .practica > h4::before {
+  content: "Práctica"; display: inline-block; margin-right: 0.6rem; padding: 0.05rem 0.5rem;
+  border-radius: 0.25rem; background: var(--j4-texto); color: #fff;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 0.12em;
+}
+.practica > p > strong:first-child { color: var(--j4-texto); }
+.practica > p { margin-bottom: 0.55rem; }
+.practica div.sourceCode, .practica > pre { margin: 0.2rem 0 0.7rem; }
+.practica > p:last-child { margin: 0.7rem 0 0.2rem; padding-top: 0.45rem; border-top: 1px dashed var(--j4-borde); }
+
+/* «Tu turno»: lo que programa el lector, no la página */
+.tu-turno {
+  margin: 1.4rem 0; padding: 0.2rem 1rem 0.6rem;
+  border: 2px solid var(--julia-morado); border-radius: 0.5rem; background: #fbf8fd;
+}
+.tu-turno > h3 { margin-top: 0.8rem; font-size: 1.1rem; color: var(--julia-morado-texto); }
+.tu-turno > h3::before { content: "✎ Tu turno · "; }
+
+/* Predicción antes de ejecutar */
+.prediccion { margin: 1rem 0; padding: 0.55rem 0.9rem; border-left: 0.3rem dotted var(--r-ocre); background: #fffaf0; }
+.prediccion > p:first-child::before { content: "Antes de ejecutar: "; font-weight: 700; color: var(--r-ocre); }
+.prediccion > p:last-child { margin-bottom: 0; }
+
+/* Portada del nivel y página del árbol: cabecera con filete azul */
+body:has(#j4-mapa) main h2, body:has(#j4-arbol) main h2 { border-bottom: 3px solid var(--j4); padding-bottom: 0.25rem; }
+
+.j4-posicion {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.8rem;
+  margin: 1rem 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid var(--j4-borde); border-radius: 0.6rem; background: var(--j4-fondo);
+}
+.j4-cifra strong, .j4-siguiente a, .j4-siguiente strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--j4-texto); font-variant-numeric: tabular-nums; line-height: 1.25; }
+.j4-cifra span, .j4-siguiente span { font-size: 0.82rem; color: var(--indice-texto-suave); }
+.j4-siguiente a, .j4-siguiente strong { font-size: 1.02rem; }
+
+.j4-grupo { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem 1rem; padding: 0.7rem 0; border-top: 1px solid var(--indice-borde); }
+.j4-grupo > h3 { margin: 0.3rem 0 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--indice-texto-suave); border: 0; }
+.j4-unidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.6rem; }
+@media (max-width: 767.98px) { .j4-grupo { grid-template-columns: 1fr; } }
+
+.j4-unidad {
+  position: relative; display: flex; flex-direction: column; gap: 0.15rem; text-align: left;
+  padding: 0.55rem 0.7rem 0.5rem; border: 1px solid var(--j4-borde); border-left: 4px solid var(--j4);
+  border-radius: 0.45rem; background: #fff; color: inherit; cursor: pointer; font: inherit;
+}
+.j4-unidad:hover, .j4-unidad:focus-visible { background: var(--j4-fondo); outline: 2px solid var(--j4); outline-offset: 1px; }
+.j4-unidad[aria-pressed="true"] { background: var(--j4-fondo); box-shadow: inset 0 0 0 2px var(--j4); }
+.j4-unidad.j4-pendiente { border-style: dashed; border-left-style: dashed; border-left-color: #9aa3b2; background: #fafbfc; }
+.j4-unidad.j4-hecha { border-left-color: var(--julia-verde); }
+.j4-id { font-family: var(--bs-font-monospace, monospace); font-weight: 700; font-size: 0.85rem; color: var(--j4-texto); }
+.j4-pendiente .j4-id { color: var(--indice-texto-suave); }
+.j4-titulo { font-weight: 600; font-size: 0.93rem; line-height: 1.25; }
+.j4-meta { font-size: 0.76rem; color: var(--indice-texto-suave); }
+.j4-aqui { position: absolute; top: -0.6rem; right: 0.5rem; padding: 0 0.45rem; border-radius: 0.7rem; background: var(--j4-texto); color: #fff; font-size: 0.68rem; font-weight: 600; }
+
+.j4-detalle { margin: 0.6rem 0 1.6rem; padding: 0.2rem 1rem 0.6rem; border: 1px solid var(--j4-borde); border-top: 4px solid var(--j4); border-radius: 0.5rem; background: #fff; }
+.j4-detalle:empty { display: none; }
+.j4-detalle h3 { margin-top: 0.8rem; font-size: 1.15rem; color: var(--j4-texto); border: 0; }
+.j4-detalle h4, .j4-ficha h4 { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--indice-texto-suave); }
+p.j4-tramo { margin-bottom: 0.5rem; color: var(--indice-texto-suave); }
+details.j4-rama, .j4-hoja { margin: 0; }
+.j4-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; }
+.j4-columnas ul { margin-bottom: 0.3rem; padding-left: 1.1rem; }
+.j4-columnas h3 { font-size: 1rem; border: 0; }
+ul.j4-competencias { list-style: none; padding-left: 0; font-size: 0.93rem; }
+ul.j4-competencias li { padding: 0.12rem 0; color: var(--indice-texto-suave); }
+ul.j4-competencias li.j4-hecha { color: inherit; font-weight: 600; }
+ul.j4-competencias small { font-family: var(--bs-font-monospace, monospace); color: var(--indice-texto-suave); font-weight: 400; }
+
+.j4-chip { display: inline-block; padding: 0.02rem 0.55rem; border-radius: 0.8rem; border: 1px solid; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.j4-preparada { color: var(--j4-texto); border-color: var(--j4-borde); background: var(--j4-fondo); }
+.j4-sinpreparar, .j4-sinestudiar { color: var(--indice-texto-suave); border-color: var(--indice-borde); border-style: dashed; }
+.j4-estudiada { color: var(--julia-verde-texto); border-color: #cfe5c9; background: #f2f8f0; }
+.j4-encurso { color: #7a4d00; border-color: #ecd9b0; background: #fff8e8; }
+
+.j4-rutinas { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin: 0.2rem 0 0.6rem; }
+.j4-rutinas a, .j4-enlace, .j4-script {
+  display: inline-block; padding: 0.02rem 0.45rem; border: 1px solid var(--codigo-borde); border-radius: 0.3rem; background: var(--codigo-fondo);
+  font-family: var(--bs-font-monospace, monospace); font-size: 0.8rem; color: #1f2937; text-decoration: none; cursor: pointer;
+}
+.j4-rutinas a:hover, .j4-enlace:hover, .j4-enlace:focus-visible { border-color: var(--j4); color: var(--j4-texto); }
+.j4-enlace small { color: var(--indice-texto-suave); }
+.j4-script { background: #fff; border-style: dashed; cursor: default; color: var(--sitio-acento-oscuro); }
+.j4-vacio, .j4-nota { color: var(--indice-texto-suave); font-size: 0.9rem; }
+.j4-error { padding: 0.6rem 0.9rem; border-left: 0.3rem solid var(--julia-rojo); background: #fcf2f1; }
+
+/* Árbol de llamadas */
+.j4-barra { display: grid; grid-template-columns: max-content minmax(12rem, 22rem) 1fr; gap: 0.5rem 0.9rem; align-items: center; margin: 1rem 0; padding: 0.7rem 0.9rem; border: 1px solid var(--j4-borde); border-radius: 0.5rem; background: var(--j4-fondo); }
+.j4-barra > label { font-weight: 600; font-size: 0.92rem; }
+.j4-barra input[type="search"] { padding: 0.3rem 0.6rem; border: 1px solid #9aa3b2; border-radius: 0.35rem; font-family: var(--bs-font-monospace, monospace); font-size: 0.9rem; min-width: 0; }
+.j4-filtros { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0; padding: 0; border: 0; font-size: 0.85rem; }
+.j4-filtros legend { float: left; width: auto; margin: 0 0.6rem 0 0; font-size: 0.85rem; font-weight: 600; }
+.j4-resultados { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; }
+.j4-resultados:empty { display: none; }
+@media (max-width: 767.98px) { .j4-barra { grid-template-columns: 1fr; } }
+
+.j4-dos { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 991.98px) { .j4-dos { grid-template-columns: 1fr; } }
+.j4-ficha { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow: auto; padding: 0.2rem 0.9rem 0.8rem; border: 1px solid var(--j4-borde); border-top: 4px solid var(--j4); border-radius: 0.5rem; background: #fff; }
+@media (max-width: 991.98px) { .j4-ficha { position: static; max-height: none; } }
+.j4-ficha h3 { margin: 0.8rem 0 0.4rem; font-family: var(--bs-font-monospace, monospace); font-size: 1.05rem; color: var(--j4-texto); overflow-wrap: anywhere; border: 0; }
+.j4-firma { margin: 0 0 0.6rem; padding: 0.45rem 0.6rem; border: 1px solid var(--codigo-borde); border-left: 3px solid var(--julia-morado); border-radius: 0 0.3rem 0.3rem 0; background: var(--codigo-fondo); font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+table.j4-datos { width: 100%; font-size: 0.86rem; margin: 0; }
+table.j4-datos th { width: 6.2rem; padding: 0.18rem 0.5rem 0.18rem 0; vertical-align: top; font-weight: 600; color: var(--indice-texto-suave); }
+table.j4-datos td { padding: 0.18rem 0; overflow-wrap: anywhere; }
+.j4-evidencias, .j4-metodos { padding-left: 1.1rem; margin-bottom: 0.3rem; font-size: 0.86rem; }
+.j4-evidencias li.j4-pendiente { color: var(--indice-texto-suave); }
+.j4-metodos code { font-size: 0.76rem; overflow-wrap: anywhere; }
+.j4-metodos small { color: var(--indice-texto-suave); }
+
+.j4-entrada { margin: 0 0 0.5rem; border: 1px solid var(--indice-borde); border-radius: 0.45rem; background: #fff; }
+.j4-entrada > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; list-style: none; padding: 0.4rem 0.7rem; cursor: pointer; background: var(--indice-fila-par); border-radius: 0.45rem; }
+.j4-entrada > summary::-webkit-details-marker { display: none; }
+.j4-entrada > summary::after { content: "abrir"; margin-left: auto; font-size: 0.75rem; color: var(--j4-texto); }
+.j4-entrada[open] > summary::after { content: "cerrar"; }
+.j4-entrada[open] > summary { border-bottom: 1px solid var(--indice-borde); border-radius: 0.45rem 0.45rem 0 0; }
+.j4-entrada > summary small { color: var(--indice-texto-suave); }
+.j4-entrada > .j4-hijos, .j4-entrada > .j4-rama, .j4-entrada > .j4-nota { margin: 0.4rem 0.6rem; }
+.j4-hijos { margin-left: 0.55rem; padding-left: 0.7rem; border-left: 1px solid #c9d1e0; }
+.j4-rama > summary, .j4-nodo {
+  display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0.15rem 0.45rem; width: 100%;
+  padding: 0.12rem 0.3rem; border: 0; border-radius: 0.25rem; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer;
+}
+.j4-rama > summary { list-style: none; }
+.j4-rama > summary::-webkit-details-marker { display: none; }
+.j4-rama > summary::before { content: "▸"; flex: none; width: 0.8rem; color: var(--j4-texto); }
+.j4-rama[open] > summary::before { content: "▾"; }
+.j4-nodo::before { content: ""; flex: none; width: 0.8rem; }
+.j4-rama > summary:hover, .j4-nodo:hover, .j4-rama > summary:focus-visible, .j4-nodo:focus-visible { background: var(--j4-fondo); outline: none; }
+.j4-rama code, .j4-nodo code { flex: 0 1 auto; min-width: 0; font-size: 0.84rem; color: #1f2937; background: none; padding: 0; overflow-wrap: anywhere; }
+.j4-rel { flex: none; width: 0.9rem; text-align: center; color: var(--indice-texto-suave); }
+[data-rel="científica"] > summary .j4-rel, [data-rel="científica"] > .j4-nodo .j4-rel { color: var(--julia-rojo-texto); }
+[data-rel="computacional"] > summary .j4-rel, [data-rel="computacional"] > .j4-nodo .j4-rel { color: var(--j4-texto); }
+[data-rel="científica"] > summary code, [data-rel="científica"] > .j4-nodo code { font-weight: 700; }
+.j4-u, .j4-m, .j4-ciclo { font-size: 0.7rem; color: var(--indice-texto-suave); white-space: nowrap; }
+.j4-u { font-family: var(--bs-font-monospace, monospace); }
+.j4-m { padding: 0 0.35rem; border: 1px solid var(--julia-morado); border-radius: 0.6rem; color: var(--julia-morado-texto); }
+.j4-ok { color: var(--julia-verde-texto); font-weight: 700; }
+#j4-arbol[data-ocultas~="científica"] [data-rel="científica"],
+#j4-arbol[data-ocultas~="computacional"] [data-rel="computacional"],
+#j4-arbol[data-ocultas~="auxiliar"] [data-rel="auxiliar"] { display: none; }
+
+/* Leyenda de las cuatro evidencias */
+.evidencias { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 0.7rem; margin: 1rem 0 1.4rem; }
+.evidencia { padding: 0.6rem 0.8rem; border: 1px solid var(--codigo-borde); border-top: 3px solid var(--j4); border-radius: 0.4rem; background: #fff; font-size: 0.92rem; }
+.evidencia > p { margin: 0 0 0.3rem; }
+.evidencia > p:last-child { margin: 0; color: var(--indice-texto-suave); font-size: 0.85rem; }
+.evidencia.pendiente { border-top-style: dashed; border-top-color: #9aa3b2; }
+@media print { #j4-mapa, #j4-arbol { display: none; } }
