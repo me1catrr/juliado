@@ -1,0 +1,5 @@
+{
+  "EEGCoordinateSystem": "Other",
+  "EEGCoordinateUnits": "n/a",
+  "EEGCoordinateSystemDescription": "Coordenadas normalizadas de plantilla de gorro (x derecha, y anterior, z superior, radio de la cabeza en torno a 1)."
+}
