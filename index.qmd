@@ -22,7 +22,7 @@ comprueba, y termina con ejercicios para practicar lo aprendido.
 [Ver todas las unidades](#todas-las-unidades){.btn .btn-outline-primary}
 :::
 
-## Tres niveles
+## Cuatro niveles
 
 ::: {.niveles}
 
@@ -53,6 +53,15 @@ optimización, señales), con los resultados verificados.
 [9 unidades, una opcional · 14,5 h]{.nivel-meta}
 :::
 
+::: {.nivel .nivel-4}
+[J4]{.nivel-id} [Un motor de EEG por dentro](j4-neuromind/index.qmd){.nivel-titulo}
+
+Julia profesional sobre un programa real: un motor de análisis de señales EEG,
+recorrido rutina a rutina, con datos sintéticos y verdad conocida.
+
+[1 unidad preparada de 19 · en curso]{.nivel-meta}
+:::
+
 :::
 
 ## Cómo es cada unidad
@@ -74,7 +83,7 @@ verificar lo que entrega.
 :::
 
 ::: {.pieza}
-**Ejercicios.** 215 preguntas de autoevaluación dentro del texto; las respuestas se
+**Ejercicios.** 227 preguntas de autoevaluación dentro del texto; las respuestas se
 guardan solo en tu navegador.
 :::
 
@@ -154,6 +163,20 @@ guardan solo en tu navegador.
 :::
 
 <!-- INDICE:J3:fin -->
+
+### [J4 · Un motor de EEG por dentro](j4-neuromind/index.qmd)
+
+<!-- INDICE:J4:inicio -->
+
+::: {.indice-unidades}
+
+| Id | Unidad | Duración estimada |
+|---|---|---|
+| J4.1 | [El mapa y el método](j4-neuromind/j4-1-metodo/index.qmd) | 3 h [lectura 50 min · práctica 2 h 10 min]{.dur-detalle} |
+
+:::
+
+<!-- INDICE:J4:fin -->
 
 ## Sobre el proyecto
 
