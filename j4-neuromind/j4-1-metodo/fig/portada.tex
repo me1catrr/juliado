@@ -1,0 +1,32 @@
+% Portada de J4.1: del REPL al árbol de llamadas y a la señal.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{juliado}
+\definecolor{jAzul}{HTML}{4063D8}
+\definecolor{jVerde}{HTML}{389826}
+\begin{document}
+\begin{tikzpicture}
+  \clip[rounded corners=6pt] (0,0) rectangle (12,3.6);
+  \shade[top color=jAzul!14, bottom color=white] (0,0) rectangle (12,3.6);
+  % REPL
+  \draw[fino, fill=white, rounded corners=3pt] (0.4,0.55) rectangle (3.9,3.1);
+  \fill[rGrisClaro, rounded corners=3pt] (0.4,2.75) rectangle (3.9,3.1);
+  \node[anchor=west, font=\ttfamily\footnotesize] at (0.55,2.4) {\textcolor{jVerde}{\bfseries julia>} @which f(x)};
+  \node[anchor=west, font=\ttfamily\footnotesize] at (0.55,1.95) {\textcolor{jVerde}{\bfseries julia>} typeof(reg)};
+  \node[anchor=west, font=\ttfamily\footnotesize] at (0.55,1.5) {\textcolor{jVerde}{\bfseries julia>} fieldnames(T)};
+  \node[anchor=west, font=\ttfamily\footnotesize] at (0.55,1.05) {\textcolor{jAzul}{\bfseries (j4) pkg>} status};
+  \draw[flecha] (4.1,1.8) -- (4.8,1.8);
+  % árbol
+  \node[cajaAzul, draw=jAzul, fill=jAzul!8, minimum width=1.3cm, minimum height=0.5cm, font=\sffamily\scriptsize] (r) at (6.3,2.9) {tronco};
+  \foreach \x/\n in {5.2/a,6.3/b,7.4/c} { \node[caja, fill=white, minimum width=0.85cm, minimum height=0.42cm] (\n) at (\x,1.9) {}; \draw[fino] (r.south) -- (\n.north); }
+  \foreach \x/\p in {4.95/a,5.5/a,6.3/b,7.15/c,7.7/c} { \node[circle, draw=rGris, fill=white, inner sep=1.6pt] (h) at (\x,1.0) {}; \draw[fino, color=rGris] (\p.south) -- (h.north); }
+  \node[etiqueta, color=jAzul, anchor=north] at (6.3,0.7) {\small quién llama a quién};
+  \draw[flecha] (8.0,1.8) -- (8.6,1.8);
+  % señal
+  \draw[eje] (9.5,2.6) -- (11.6,2.6); \draw[eje] (9.5,1.7) -- (11.6,1.7);
+  \draw[medida, grueso] plot[domain=9.55:11.5, samples=220, smooth] (\x, {2.6 + 0.28*sin(2400*(\x-9.5))*(0.6+0.4*sin(300*(\x-9.5)))});
+  \draw[analisis, grueso] plot[domain=9.55:11.5, samples=220, smooth] (\x, {1.7 + 0.08*sin(3900*(\x-9.5)) + 0.5*exp(-40*(\x-10.5)^2)});
+  \node[etiqueta, anchor=east, font=\sffamily\scriptsize] at (9.45,2.6) {Oz};
+  \node[etiqueta, anchor=east, font=\sffamily\scriptsize] at (9.45,1.7) {Fp2};
+  \node[etiqueta, color=rAzul, anchor=north] at (10.3,1.0) {\small canales $\times$ muestras};
+\end{tikzpicture}
+\end{document}
