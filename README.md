@@ -7,7 +7,7 @@
 **Aprende Julia haciendo.**
 
 JuliaDo es una web independiente de autoformación en programación y computación científica con
-[Julia](https://julialang.org/), en cuatro niveles. Cada unidad tiene teoría breve,
+[Julia](https://julialang.org/), en tres niveles. Cada unidad tiene teoría breve,
 práctica guiada con código que se ejecuta, ejercicios de autoevaluación, un
 apartado «Pídeselo a Claude» con su comprobación y diapositivas. Los ejemplos
 son problemas de ingeniería: vibraciones de estructuras, señales de sensores y datos
@@ -22,12 +22,9 @@ Web: <https://me1catrr.github.io/juliado/>
 | **J1** · Julia esencial | `j1-esencial/` | J1.1–J1.8 |
 | **J2** · Datos y estadística | `j2-datos/` | J2.1–J2.8 |
 | **J3** · Computación científica | `j3-computacion/` | J3.1–J3.9 |
-| **J4** · Un motor de EEG por dentro | `j4-neuromind/` | J4.1 (de 19 previstas) |
 
-J4 recorre rutina a rutina un programa real, el motor de análisis de EEG de NeuroMIND.
-Tiene su propio entorno de Julia (`j4-neuromind/Project.toml`), que incorpora el motor
-por ruta desde `../NeuroMIND/motor`, y solo publica resultados sobre datos sintéticos.
-Sus páginas se renderizan en el equipo del autor; la web las lee de `_freeze/`.
+Las páginas con código Julia se renderizan en el equipo del autor; la web las lee de
+`_freeze/`.
 
 Ficheros clave:
 

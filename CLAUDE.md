@@ -6,8 +6,8 @@ computación científica con Julia. Responsable único: Rafael Castro Triguero
 (GitHub `me1catrr`). Se publica en https://me1catrr.github.io/juliado/.
 
 Tres niveles en la raíz: `j1-esencial/` (J1.1–J1.8), `j2-datos/` (J2.1–J2.8) y
-`j3-computacion/` (J3.1–J3.9). Un cuarto, `j4-neuromind/` (J4.1 en adelante), tiene
-reglas propias: véase «Nivel J4» al final.
+`j3-computacion/` (J3.1–J3.9). Hay un cuarto nivel, J4, que se trabaja solo en local:
+véase «Nivel J4» al final.
 
 Es un proyecto independiente: las páginas hablan solo de JuliaDo y no enlazan ni remiten
 a otros cursos o sitios del autor (Resonancia, matematicado, ClaudeDo). Si una unidad
@@ -114,43 +114,11 @@ cuando el usuario lo pida; cita título y página; no enlaces ni copies los PDF.
   La versión es la de la sesión (`/status`), que en la extensión de VS Code puede no
   coincidir con `claude --version`. `creacion` no se toca. Lo muestra el colofón de la portada.
 
-## Nivel J4 (`j4-neuromind/`)
-Itinerario personal del autor para dominar Julia y el procesamiento de EEG recorriendo,
-en el orden de procedencia de los datos, el motor de NeuroMIND (`../NeuroMIND/motor`,
-solo lectura). Es la única excepción a dos reglas generales: nombra un proyecto externo
-(NeuroMIND) y tiene su propio entorno (`j4-neuromind/Project.toml` + `Manifest.toml`, con
-el motor por ruta y sus mismas versiones). El resto de convenciones se mantiene.
-
-- **Solo sintéticos en público.** Páginas, `_freeze/` y figuras de J4 se calculan sobre
-  `datos/sinteticos/mindem-mini/`. Nunca códigos de sujetos reales, fechas de registro ni
-  rutas del equipo: en los ejemplos, `sub-XX`. Las salidas no imprimen rutas: usa `ver` y
-  `fuente` de `j4-neuromind/_comun.jl`. Lo vigila `scripts/guardia_j4.ts` (post-render).
-- **Datos reales.** Cada unidad trae un `real.jl` genérico que el autor lanza por su
-  cuenta y que escribe fuera de JuliaDo. Claude no lo ejecuta sobre registros reales ni
-  abre `../NeuroMIND/datos` o `../NeuroMIND/resultados`.
-- **Claude es tutor.** Pistas antes que soluciones. Lo que el autor debe programar va
-  como esqueleto en `practica/` con tests contra un oráculo independiente; no se
-  commitea la solución. El motor no se da por correcto: una discrepancia se anota.
-- **Ficheros solo del autor.** `j4-neuromind/progreso.csv` y los `cuaderno.qmd` de cada
-  unidad: Claude no los edita (salvo crearlos vacíos) y ningún guion los sobrescribe.
-  «Preparada» (existe la página) y «estudiada» (lo decide el autor) son estados distintos.
-- **De una en una.** `temario.yml` lista solo las unidades preparadas; el itinerario
-  completo, la unidad y la relevancia de cada rutina están en `j4-neuromind/_mapa.toml`.
-  No se prepara la siguiente hasta que el autor dé por estudiada la anterior.
-- **Árbol.** `julia --project=. scripts/arbol_j4.jl [--comprobar]` genera
-  `j4-neuromind/arbol.json` por análisis estático. Es una de cuatro evidencias (estática,
-  despacho, cobertura de líneas, traza): no las confundas ni las presentes como una.
-- **Sello.** Cada unidad lleva `motor:` (commit) y `sello:` en la cabecera, además de los
-  metadatos habituales. `julia --project=. scripts/sello_j4.jl --comprobar | --actualizar`;
-  si cambia, hay que volver a renderizar la unidad.
-- **Plantilla.** Las seis secciones de siempre, con fichas `.practica` (dónde, qué abrir,
-  orden, qué hace, qué debe salir, errores probables, «puedes seguir si…»), cajas
-  `.prediccion` antes de cada resultado y un bloque `.tu-turno`. Dentro de una ficha no se
-  sangran bloques de código (el motor de Julia de Quarto se saltaría las celdas siguientes).
-- **Web.** La portada del nivel y `arbol.qmd` se dibujan con `recursos/js/j4-arbol.js`
-  (sin dependencias; pruebas en `recursos/js/j4-arbol.test.mjs`).
-- **Render.** `quarto render j4-neuromind/j4-1-metodo/index.qmd` (usa el entorno de J4
-  porque es el `Project.toml` más cercano).
+## Nivel J4 (solo en local)
+J4 · EEG en Julia vive en la rama **local** `j4`, que no se sube a GitHub ni se publica
+(decisión del autor del 5-12-2026). Sus reglas están en el CLAUDE.md de esa rama. En `main`
+no hay nada de J4: no añadas sus ficheros aquí ni hagas push de la rama `j4`. Para unir
+`main` y `j4` hace falta la autorización expresa del autor.
 
 ## Comandos útiles
 - Vista previa: `quarto preview`

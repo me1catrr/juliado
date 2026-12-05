@@ -11,8 +11,6 @@ website:
         href: j2-datos/index.qmd
       - text: "J3 · Computación científica"
         href: j3-computacion/index.qmd
-      - text: "J4 · Un motor de EEG por dentro"
-        href: j4-neuromind/index.qmd
     right:
       - text: Acerca de
         href: about.qmd
@@ -86,8 +84,3 @@ website:
               href: j3-computacion/j3-8-senales/index.qmd
             - text: "J3.9 · Grafos y algoritmos (opcional)"
               href: j3-computacion/j3-9-grafos/index.qmd
-        - section: "J4 · Un motor de EEG por dentro"
-          href: j4-neuromind/index.qmd
-          contents:
-            - text: "J4.1 · El mapa y el método"
-              href: j4-neuromind/j4-1-metodo/index.qmd
