@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b18382ccc856cb8d5233d2965eb1a67c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f07746b528e3999cb87a87f18ca9a457.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,6 +118,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./j3-computacion/index.html"> 
 <span class="menu-text">J3 · Computación científica</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./j4-neuromind/index.html"> 
+<span class="menu-text">J4 · Un motor de EEG por dentro</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -186,7 +190,7 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Fecha de última modificación</div>
       <div class="quarto-title-meta-contents">
-        <p class="date-modified">3 de noviembre de 2026</p>
+        <p class="date-modified">5 de diciembre de 2026</p>
       </div>
     </div>
       
@@ -387,6 +391,23 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./j4-neuromind/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J4 · Un motor de EEG por dentro</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./j4-neuromind/j4-1-metodo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J4.1 · El mapa y el método</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -397,13 +418,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#tres-niveles" id="toc-tres-niveles" class="nav-link active" data-scroll-target="#tres-niveles">Tres niveles</a></li>
+  <li><a href="#cuatro-niveles" id="toc-cuatro-niveles" class="nav-link active" data-scroll-target="#cuatro-niveles">Cuatro niveles</a></li>
   <li><a href="#cómo-es-cada-unidad" id="toc-cómo-es-cada-unidad" class="nav-link" data-scroll-target="#cómo-es-cada-unidad">Cómo es cada unidad</a></li>
   <li><a href="#todas-las-unidades" id="toc-todas-las-unidades" class="nav-link" data-scroll-target="#todas-las-unidades">Todas las unidades</a>
   <ul class="collapse">
   <li><a href="#j1-julia-esencial" id="toc-j1-julia-esencial" class="nav-link" data-scroll-target="#j1-julia-esencial">J1 · Julia esencial</a></li>
   <li><a href="#j2-datos-y-estadística" id="toc-j2-datos-y-estadística" class="nav-link" data-scroll-target="#j2-datos-y-estadística">J2 · Datos y estadística</a></li>
   <li><a href="#j3-computación-científica" id="toc-j3-computación-científica" class="nav-link" data-scroll-target="#j3-computación-científica">J3 · Computación científica</a></li>
+  <li><a href="#j4-un-motor-de-eeg-por-dentro" id="toc-j4-un-motor-de-eeg-por-dentro" class="nav-link" data-scroll-target="#j4-un-motor-de-eeg-por-dentro">J4 · Un motor de EEG por dentro</a></li>
   </ul></li>
   <li><a href="#sobre-el-proyecto" id="toc-sobre-el-proyecto" class="nav-link" data-scroll-target="#sobre-el-proyecto">Sobre el proyecto</a></li>
   </ul>
@@ -420,8 +442,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="acciones">
 <p><a href="./j1-esencial/j1-1-entorno/index.html" class="btn btn-primary">Empezar por J1.1</a> <a href="#todas-las-unidades" class="btn btn-outline-primary">Ver todas las unidades</a></p>
 </div>
-<section id="tres-niveles" class="level2">
-<h2 class="anchored" data-anchor-id="tres-niveles">Tres niveles</h2>
+<section id="cuatro-niveles" class="level2">
+<h2 class="anchored" data-anchor-id="cuatro-niveles">Cuatro niveles</h2>
 <div class="niveles">
 <div class="nivel nivel-1">
 <p><span class="nivel-id">J1</span> <a href="./j1-esencial/index.html" class="nivel-titulo">Julia esencial</a></p>
@@ -438,6 +460,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Rendimiento, paquetes y métodos numéricos (álgebra lineal, raíces, EDO, optimización, señales), con los resultados verificados.</p>
 <p><span class="nivel-meta">9 unidades, una opcional · 14,5 h</span></p>
 </div>
+<div class="nivel nivel-4">
+<p><span class="nivel-id">J4</span> <a href="./j4-neuromind/index.html" class="nivel-titulo">Un motor de EEG por dentro</a></p>
+<p>Julia profesional sobre un programa real: un motor de análisis de señales EEG, recorrido rutina a rutina, con datos sintéticos y verdad conocida.</p>
+<p><span class="nivel-meta">1 unidad preparada de 19 · en curso</span></p>
+</div>
 </div>
 </section>
 <section id="cómo-es-cada-unidad" class="level2">
@@ -453,7 +480,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>«Pídeselo a Claude».</strong> Un encargo para un asistente de programación y cómo verificar lo que entrega.</p>
 </div>
 <div class="pieza">
-<p><strong>Ejercicios.</strong> 215 preguntas de autoevaluación dentro del texto; las respuestas se guardan solo en tu navegador.</p>
+<p><strong>Ejercicios.</strong> 227 preguntas de autoevaluación dentro del texto; las respuestas se guardan solo en tu navegador.</p>
 </div>
 <div class="pieza">
 <p><strong>Diapositivas.</strong> Un resumen de cada unidad, enlazado desde su página.</p>
@@ -644,6 +671,29 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <!-- INDICE:J3:fin -->
 </section>
+<section id="j4-un-motor-de-eeg-por-dentro" class="level3">
+<h3 class="anchored" data-anchor-id="j4-un-motor-de-eeg-por-dentro"><a href="./j4-neuromind/index.html">J4 · Un motor de EEG por dentro</a></h3>
+<!-- INDICE:J4:inicio -->
+<div class="indice-unidades">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>Unidad</th>
+<th>Duración estimada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J4.1</td>
+<td><a href="./j4-neuromind/j4-1-metodo/index.html">El mapa y el método</a></td>
+<td>3 h <span class="dur-detalle">lectura 50 min · práctica 2 h 10 min</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- INDICE:J4:fin -->
+</section>
 </section>
 <section id="sobre-el-proyecto" class="level2">
 <h2 class="anchored" data-anchor-id="sobre-el-proyecto">Sobre el proyecto</h2>
@@ -651,7 +701,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Repositorio.</strong> Código, textos e historial de cambios en <a href="https://github.com/me1catrr/juliado">github.com/me1catrr/juliado</a>; los errores y sugerencias, en sus <a href="https://github.com/me1catrr/juliado/issues">issues</a>.</p>
 <p><strong>Recursos abiertos.</strong> Textos, diapositivas y figuras con licencia CC BY-SA 4.0, código con licencia MIT y datos con la licencia de su ficha. Más detalles en <a href="./about.html">Acerca de</a>.</p>
 <div class="creditos">
-<p>Este proyecto docente ha sido diseñado y desarrollado con apoyo de Claude Code (Anthropic), como herramienta de asistencia para programación, edición y producción de contenidos interactivos. La selección, revisión y responsabilidad académica de los materiales corresponden al autor. Creación: octubre de 2026, con Claude Code 2.1.300 a 2.1.311. Última revisión de la web: 3 de noviembre de 2026, con Claude Code 2.1.317. Los modelos utilizados constan en el historial de commits del repositorio.</p>
+<p>Este proyecto docente ha sido diseñado y desarrollado con apoyo de Claude Code (Anthropic), como herramienta de asistencia para programación, edición y producción de contenidos interactivos. La selección, revisión y responsabilidad académica de los materiales corresponden al autor. Creación: octubre de 2026, con Claude Code 2.1.300 a 2.1.311. Última revisión de la web: 4 de diciembre de 2026, con Claude Code 2.1.317. Los modelos utilizados constan en el historial de commits del repositorio.</p>
 </div>
 
 
@@ -660,7 +710,7 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script>
 // Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
-// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1, J2 o J3) cuya
+// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
 // carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
 (() => {
   const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
@@ -669,7 +719,7 @@ ul.task-list li input[type="checkbox"] {
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return false;
     const dir = u.pathname.replace(/index\.html$/, "");
-    return /\/j[123]-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
+    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
   });
   if (!nivel) return;
   for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }

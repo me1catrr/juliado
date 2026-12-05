@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>El mapa y el método – JuliaDo</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../recursos/identidad/fig/marca.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-f07746b528e3999cb87a87f18ca9a457.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../recursos/identidad/fig/marca.svg" alt="JuliaDo" class="navbar-logo light-content">
+    <img src="../../recursos/identidad/fig/marca.svg" alt="JuliaDo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">JuliaDo</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../j1-esencial/index.html"> 
+<span class="menu-text">J1 · Julia esencial</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../j2-datos/index.html"> 
+<span class="menu-text">J2 · Datos y estadística</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../j3-computacion/index.html"> 
+<span class="menu-text">J3 · Computación científica</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../j4-neuromind/index.html"> 
+<span class="menu-text">J4 · Un motor de EEG por dentro</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Acerca de</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1catrr/juliado"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../j4-neuromind/index.html">J4 · Un motor de EEG por dentro</a></li><li class="breadcrumb-item"><a href="../../j4-neuromind/j4-1-metodo/index.html">J4.1 · El mapa y el método</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vista general</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j1-esencial/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1 · Julia esencial</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-1-entorno/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.1 · Instalación y entorno</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.2 · Paquetes y reproducibilidad</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-3-tipos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.3 · Tipos, variables y control de flujo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-4-funciones/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.4 · Funciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-5-arrays/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.5 · Arrays y álgebra lineal</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-6-datos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.6 · Datos tabulares</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-7-visualizacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.7 · Visualización</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-8-tipos-propios/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.8 · Tipos propios y despacho múltiple</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j2-datos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2 · Datos y estadística</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-1-proyectos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.1 · Organización de proyectos de análisis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-2-dataframes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.2 · DataFrames a fondo con fechas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-3-limpieza/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.3 · Limpieza de datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-4-makie/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.4 · Makie avanzado</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-5-montecarlo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.5 · Distribuciones y Monte Carlo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-6-inferencia/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.6 · Inferencia estadística</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-7-regresion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.7 · Regresión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j2-datos/j2-8-ml/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.8 · Aprendizaje automático: clasificación de estados</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j3-computacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3 · Computación científica</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-1-rendimiento/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.1 · Rendimiento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.2 · Módulos y paquetes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-3-algebra-numerica/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.3 · Álgebra lineal numérica</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-4-raices/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.4 · Raíces e interpolación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-5-integracion-ad/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.5 · Integración numérica y diferenciación automática</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-6-edos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.6 · Ecuaciones diferenciales ordinarias</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-7-optimizacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.7 · Optimización</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-8-senales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.8 · Señales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j3-computacion/j3-9-grafos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.9 · Grafos y algoritmos (opcional)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j4-neuromind/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J4 · Un motor de EEG por dentro</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j4-neuromind/j4-1-metodo/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">J4.1 · El mapa y el método</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#objetivos-y-prerrequisitos" id="toc-objetivos-y-prerrequisitos" class="nav-link active" data-scroll-target="#objetivos-y-prerrequisitos">Objetivos y prerrequisitos</a></li>
+  <li><a href="#teoría-breve" id="toc-teoría-breve" class="nav-link" data-scroll-target="#teoría-breve">Teoría breve</a>
+  <ul class="collapse">
+  <li><a href="#j4-1-1" id="toc-j4-1-1" class="nav-link" data-scroll-target="#j4-1-1">J4.1.1 Qué mide un EEG</a></li>
+  <li><a href="#j4-1-2" id="toc-j4-1-2" class="nav-link" data-scroll-target="#j4-1-2">J4.1.2 El motor en una página</a></li>
+  <li><a href="#j4-1-3" id="toc-j4-1-3" class="nav-link" data-scroll-target="#j4-1-3">J4.1.3 Leer no es ejecutar: cuatro evidencias</a></li>
+  <li><a href="#j4-1-4" id="toc-j4-1-4" class="nav-link" data-scroll-target="#j4-1-4">J4.1.4 El REPL como instrumento de medida</a></li>
+  </ul></li>
+  <li><a href="#práctica-guiada" id="toc-práctica-guiada" class="nav-link" data-scroll-target="#práctica-guiada">Práctica guiada</a>
+  <ul class="collapse">
+  <li><a href="#abrir-julia-sobre-el-motor" id="toc-abrir-julia-sobre-el-motor" class="nav-link" data-scroll-target="#abrir-julia-sobre-el-motor">1 · Abrir Julia sobre el motor</a></li>
+  <li><a href="#cargar-un-registro-y-desmontarlo" id="toc-cargar-un-registro-y-desmontarlo" class="nav-link" data-scroll-target="#cargar-un-registro-y-desmontarlo">2 · Cargar un registro y desmontarlo</a></li>
+  <li><a href="#de-dónde-sale-esta-función" id="toc-de-dónde-sale-esta-función" class="nav-link" data-scroll-target="#de-dónde-sale-esta-función">3 · ¿De dónde sale esta función?</a></li>
+  <li><a href="#leer-el-tronco" id="toc-leer-el-tronco" class="nav-link" data-scroll-target="#leer-el-tronco">4 · Leer el tronco</a></li>
+  <li><a href="#mirar-la-señal" id="toc-mirar-la-señal" class="nav-link" data-scroll-target="#mirar-la-señal">5 · Mirar la señal</a></li>
+  <li><a href="#el-primer-ciclo-con-revise" id="toc-el-primer-ciclo-con-revise" class="nav-link" data-scroll-target="#el-primer-ciclo-con-revise">6 · El primer ciclo con Revise</a></li>
+  <li><a href="#quién-llama-a-esta-rutina" id="toc-quién-llama-a-esta-rutina" class="nav-link" data-scroll-target="#quién-llama-a-esta-rutina">¿Quién llama a esta rutina?</a></li>
+  </ul></li>
+  <li><a href="#pideselo" id="toc-pideselo" class="nav-link" data-scroll-target="#pideselo">«Pídeselo a Claude»</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#superada" id="toc-superada" class="nav-link" data-scroll-target="#superada">La doy por superada si…</a></li>
+  <li><a href="#referencias-unidad" id="toc-referencias-unidad" class="nav-link" data-scroll-target="#referencias-unidad">Referencias</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Referencias</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/j4-neuromind/j4-1-metodo/index.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div><div class="quarto-other-links"><h2>Otros Enlaces</h2><ul><li><a href="slides.html"><i class="bi bi-link-45deg"></i>Diapositivas</a></li><li><a href="cuaderno.html"><i class="bi bi-link-45deg"></i>Mi cuaderno</a></li><li><a href="../arbol.html"><i class="bi bi-link-45deg"></i>Árbol del motor</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../j4-neuromind/index.html">J4 · Un motor de EEG por dentro</a></li><li class="breadcrumb-item"><a href="../../j4-neuromind/j4-1-metodo/index.html">J4.1 · El mapa y el método</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">El mapa y el método</h1>
+<p class="subtitle lead">J4.1 · Nivel J4 · Un motor de EEG por dentro</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="fig/portada.svg" class="portada img-fluid" alt="A la izquierda, una ventana del REPL de Julia con las órdenes @which, typeof, fieldnames y status. En el centro, un árbol de cajas que representa quién llama a quién. A la derecha, dos trazas de señal rotuladas Oz y Fp2, con el pie «canales por muestras»."></p>
+<p>Antes de estudiar una sola rutina del motor hacen falta tres cosas: un <strong>mapa</strong> para saber dónde está cada una, un <strong>instrumento</strong> para interrogar al código sin fiarse de lo que dicen sus comentarios, y un <strong>método</strong> para no confundir «lo he leído» con «lo entiendo». Esta unidad monta las tres. Al terminarla tendrás Julia abierta sobre el motor, habrás cargado un registro de EEG y lo habrás desmontado campo a campo, y habrás escrito tu primera función del nivel.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Cómo se lee esta unidad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tiempo orientativo: 3 horas</strong>, mejor en dos sesiones. Teoría (50 min) y seis prácticas con el terminal abierto (2 h 10 min). Lee con dos ventanas: el editor (Cursor) con la carpeta <code>juliado</code> abierta y el terminal (Warp) al lado. Los resultados que ves en la página están calculados sobre el registro sintético <code>mindem-mini</code>; los tuyos deben coincidir. Donde veas una caja <strong>«Antes de ejecutar»</strong>, escribe tu respuesta en el <a href="../../j4-neuromind/j4-1-metodo/cuaderno.html">cuaderno</a> antes de mirar el resultado.</p>
+</div>
+</div>
+<section id="objetivos-y-prerrequisitos" class="level2">
+<h2 class="anchored" data-anchor-id="objetivos-y-prerrequisitos">Objetivos y prerrequisitos</h2>
+<p><strong>Objetivos.</strong> Al terminar esta unidad sabrás:</p>
+<ul>
+<li>abrir Julia en el entorno de J4 y comprobar qué versión del motor y de cada paquete estás usando;</li>
+<li>moverte por los cuatro modos del REPL (Julia, ayuda, paquetes y <em>shell</em>);</li>
+<li>averiguar qué método se ejecuta, dónde está escrito y cuántos hay, con <code>@which</code>, <code>@edit</code> y <code>methods</code>;</li>
+<li>desmontar cualquier valor con <code>typeof</code>, <code>fieldnames</code>, <code>fieldtypes</code>, <code>size</code>, <code>summary</code> y <code>dump</code>;</li>
+<li>explicar qué contiene un registro de EEG (canales × muestras en µV) y de dónde sale cada número;</li>
+<li>leer el tronco del motor y situar cualquier rutina en el árbol de llamadas;</li>
+<li>distinguir una llamada escrita en el código de una llamada ejecutada;</li>
+<li>trabajar en ciclo corto con <code>Revise</code>: editar, guardar y probar sin reiniciar Julia.</li>
+</ul>
+<p><strong>Prerrequisitos.</strong> Ninguno dentro de J4. Conviene haber hecho J1 (funciones, arrays, tipos propios) y J1.2 (entornos de <code>Pkg</code>).</p>
+<p><strong>Qué no hay en esta unidad.</strong> Ningún algoritmo de señal todavía. Aquí se aprende a mirar.</p>
+</section>
+<section id="teoría-breve" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="teoría-breve">Teoría breve</h2>
+<section id="j4-1-1" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="j4-1-1">J4.1.1 Qué mide un EEG</h3>
+<p>Un electroencefalograma (EEG) registra la diferencia de potencial eléctrico entre puntos del cuero cabelludo a lo largo del tiempo. Lo que llega al electrodo no es la actividad de una neurona: es la suma de los potenciales postsinápticos de <strong>decenas de miles de neuronas piramidales</strong> de la corteza, orientadas en paralelo y activas a la vez. Solo esa suma sincronizada es lo bastante grande como para atravesar el líquido cefalorraquídeo, el cráneo y la piel, y aun así llega atenuada y emborronada: del orden de <strong>decenas de microvoltios</strong> (µV).</p>
+<p>De ahí salen tres ideas que acompañan a todo el nivel <span class="citation" data-cites="jackson2014">(<a href="#ref-jackson2014" role="doc-biblioref">Jackson y Bolger 2014</a>)</span>:</p>
+<div class="no-row-height column-margin column-container"></div><ul>
+<li><strong>Lo que se mide es una mezcla.</strong> Cada electrodo ve muchas fuentes, y cada fuente llega a muchos electrodos. Esa <em>conducción de volumen</em> es la razón de ser de la ICA (J4.8), del laplaciano de superficie y del índice wPLI (J4.12).</li>
+<li><strong>Todo voltaje es una diferencia.</strong> Un canal no es «el potencial en Oz», sino Oz menos una <em>referencia</em>. Cambiar la referencia cambia todas las señales.</li>
+<li><strong>El cerebro no es lo único que genera voltaje.</strong> Un parpadeo produce cientos de µV; la red eléctrica, un zumbido a 50 Hz; un músculo, ruido de banda ancha; un electrodo mal puesto, cualquier cosa. Buena parte del motor existe para separar eso de lo neuronal.</li>
+</ul>
+<p>La cadena de adquisición convierte ese voltaje en números:</p>
+<div id="tbl-j4-1-cadena" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-j4-1-cadena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: De la cabeza al fichero. Los valores son los del registro sintético, iguales a los del estudio.
+</figcaption>
+<div aria-describedby="tbl-j4-1-cadena-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eslabón</th>
+<th>Qué hace</th>
+<th>Qué número deja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Electrodos (gorro, sistema 10-20)</td>
+<td>Captan el potencial en posiciones con nombre: <code>Fz</code>, <code>Cz</code>, <code>Oz</code>…</td>
+<td>31 canales</td>
+</tr>
+<tr class="even">
+<td>Amplificador y referencia</td>
+<td>Amplifica la diferencia respecto al electrodo de referencia</td>
+<td>µV</td>
+</tr>
+<tr class="odd">
+<td>Conversor analógico-digital</td>
+<td>Toma una muestra cada <span class="math inline">\(1/f_s\)</span> segundos y la cuantifica</td>
+<td><span class="math inline">\(f_s\)</span> = 500 Hz; resolución ≈ 0,049 µV</td>
+</tr>
+<tr class="even">
+<td>Programa de registro</td>
+<td>Escribe tres ficheros BrainVision: cabecera (<code>.vhdr</code>), marcadores (<code>.vmrk</code>) y datos (<code>.eeg</code>)</td>
+<td>binario de 32 bits</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>El resultado es una matriz: <strong>una fila por canal, una columna por muestra</strong>. Todo el motor trabaja sobre esa matriz.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Lo que un EEG no permite afirmar">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Lo que un EEG no permite afirmar
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El EEG tiene una resolución temporal excelente (milisegundos) y una resolución espacial pobre (centímetros). Ver actividad en un electrodo no localiza la fuente debajo de él. Y una medida calculada sobre un registro (potencia, conectividad) describe ese registro en esas condiciones: convertirla en una afirmación clínica exige un diseño, un grupo de comparación y una estadística que llegan mucho más adelante (J4.17 y J4.18).</p>
+</div>
+</div>
+<div id="j4-1-1-nyquist" class="ejercicio" data-tipo="numerico" data-respuesta="250" data-tol="0%" data-unidad="Hz">
+<p>El registro se muestrea a 500 Hz. ¿Cuál es la frecuencia más alta que puede representar sin plegarse (frecuencia de Nyquist)?</p>
+<div class="solucion">
+<p><span class="math inline">\(f_N = f_s/2 = 250\)</span> Hz. El ruido de red (50 Hz) y todos los ritmos cerebrales de interés (por debajo de 45 Hz) quedan muy dentro.</p>
+</div>
+</div>
+<div id="j4-1-1-muestras" class="ejercicio" data-tipo="numerico" data-respuesta="30000" data-tol="0%" data-unidad="muestras">
+<p>¿Cuántas muestras por canal tiene un registro de 60 s a 500 Hz?</p>
+<div class="solucion">
+<p><span class="math inline">\(60 \times 500 = 30\,000\)</span>. Con 31 canales, la matriz tiene <span class="math inline">\(31 \times 30\,000 = 930\,000\)</span> números.</p>
+</div>
+</div>
+</section>
+<section id="j4-1-2" class="level3">
+<h3 class="anchored" data-anchor-id="j4-1-2">J4.1.2 El motor en una página</h3>
+<p>El motor es un paquete de Julia que se usa desde unos pocos guiones. El principal procesa <strong>un registro de un sujeto</strong> y encadena diez etapas; cada una recibe lo que produjo la anterior y devuelve un resultado con tipo propio:</p>
+<div id="fig-j4-1-pipeline" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama de flujo en cinco bandas: registro unificado, conversión a BIDS y configuración; las diez etapas load, qc, filter, ica, montage, segmentation, spectral, connectivity, surrogates y finalize; lote; análisis transversal y longitudinal; y visores. Cada caja lleva el identificador de su unidad, de J4.2 a J4.19.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-j4-1-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../fig/pipeline.svg" class="img-fluid figure-img" alt="Diagrama de flujo en cinco bandas: registro unificado, conversión a BIDS y configuración; las diez etapas load, qc, filter, ica, montage, segmentation, spectral, connectivity, surrogates y finalize; lote; análisis transversal y longitudinal; y visores. Cada caja lleva el identificador de su unidad, de J4.2 a J4.19.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-j4-1-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Las diez etapas que procesan un registro, precedidas por la preparación de los datos y seguidas por el lote, el análisis de grupo y los visores. Es el mapa de todo J4.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-j4-1-etapas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-j4-1-etapas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2: Las diez etapas del tronco. Cada una es una unidad (o dos) de J4.
+</figcaption>
+<div aria-describedby="tbl-j4-1-etapas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Etapa</th>
+<th>Entra</th>
+<th>Sale</th>
+<th>Pregunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>stage_load</code></td>
+<td>ficheros BrainVision</td>
+<td>la matriz en µV y sus metadatos</td>
+<td>¿Qué se grabó exactamente?</td>
+</tr>
+<tr class="even">
+<td><code>stage_qc</code></td>
+<td>la señal cruda</td>
+<td>canales sospechosos</td>
+<td>¿Qué canales no son de fiar?</td>
+</tr>
+<tr class="odd">
+<td><code>stage_filter</code></td>
+<td>la señal cruda</td>
+<td>la señal filtrada</td>
+<td>¿Qué frecuencias no interesan?</td>
+</tr>
+<tr class="even">
+<td><code>stage_ica</code></td>
+<td>la señal filtrada</td>
+<td>la señal sin artefactos</td>
+<td>¿Qué parte no viene del cerebro?</td>
+</tr>
+<tr class="odd">
+<td><code>stage_montage</code></td>
+<td>señal limpia y calidad</td>
+<td>los canales que se analizan</td>
+<td>¿Con qué canales me quedo?</td>
+</tr>
+<tr class="even">
+<td><code>stage_segmentation</code></td>
+<td>la señal continua</td>
+<td>épocas de longitud fija</td>
+<td>¿Qué tramos son válidos?</td>
+</tr>
+<tr class="odd">
+<td><code>stage_spectral</code></td>
+<td>las épocas</td>
+<td>potencia por frecuencia y banda</td>
+<td>¿Cuánta energía hay en cada ritmo?</td>
+</tr>
+<tr class="even">
+<td><code>stage_connectivity</code></td>
+<td>las épocas</td>
+<td>una matriz canal × canal por banda</td>
+<td>¿Qué canales van acompasados?</td>
+</tr>
+<tr class="odd">
+<td><code>stage_surrogates</code></td>
+<td>la conectividad</td>
+<td>qué conexiones superan el azar</td>
+<td>¿Es real esa sincronía?</td>
+</tr>
+<tr class="even">
+<td><code>stage_finalize</code></td>
+<td>todo lo anterior</td>
+<td>tablas, figuras y decisión de calidad</td>
+<td>¿Qué queda escrito?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Estas diez rutinas son el <strong>tronco</strong>. Debajo cuelgan 857 funciones repartidas en 59 ficheros. Para no perderse hay un <a href="../../j4-neuromind/arbol.html">árbol de llamadas</a> que dice, para cada una, a quién llama, quién la llama, en qué fichero está y a qué unidad de J4 pertenece.</p>
+</section>
+<section id="j4-1-3" class="level3">
+<h3 class="anchored" data-anchor-id="j4-1-3">J4.1.3 Leer no es ejecutar: cuatro evidencias</h3>
+<p>El árbol se ha construido <strong>leyendo</strong> el código: si dentro de <code>stage_load</code> aparece escrito <code>validate_channels(…)</code>, se anota una flecha. Eso es <em>análisis estático</em>, y tiene límites que conviene tener claros desde el primer día.</p>
+<div id="tbl-j4-1-evidencias" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-j4-1-evidencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3: Cuatro maneras de afirmar «A llama a B». Ninguna sustituye a otra.
+</figcaption>
+<div aria-describedby="tbl-j4-1-evidencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidencia</th>
+<th>Cómo se obtiene</th>
+<th>Qué demuestra</th>
+<th>Qué no demuestra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Estática</strong></td>
+<td>Leyendo el código (<code>scripts/arbol_j4.jl</code>)</td>
+<td>Que la llamada está escrita</td>
+<td>Que se ejecute: puede estar tras un <code>if</code> que nunca se cumple</td>
+</tr>
+<tr class="even">
+<td><strong>Despacho</strong></td>
+<td><code>methods(f)</code>, <code>@which f(x)</code></td>
+<td>Qué método se elige para unos tipos concretos</td>
+<td>Que ese método se llegue a llamar</td>
+</tr>
+<tr class="odd">
+<td><strong>Cobertura de líneas</strong></td>
+<td><code>julia --code-coverage</code></td>
+<td>Qué líneas se ejecutaron y cuántas veces</td>
+<td>Quién llamó a quién, ni en qué orden</td>
+</tr>
+<tr class="even">
+<td><strong>Traza de ejecución</strong></td>
+<td>Depurador o registro de llamadas</td>
+<td>La secuencia real de un caso</td>
+<td>Lo que pasaría con otra entrada u otra configuración</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Un ejemplo de por qué importa: en el tronco, la línea que guarda un punto de control tras cada etapa está escrita diez veces, así que el árbol estático dibuja la flecha. Pero solo se ejecuta si el motor se lanzó con <code>checkpoints=true</code>. La flecha es verdadera («puede llamarla») y, en una ejecución normal, la llamada no ocurre.</p>
+<div id="j4-1-3-cobertura" class="ejercicio" data-tipo="vf" data-respuesta="falso">
+<p>Un informe de cobertura dice que todas las líneas de <code>validate_channels</code> se han ejecutado tres veces. Eso demuestra que <code>stage_load</code> la llamó tres veces.</p>
+<div class="solucion">
+<p>Falso. La cobertura cuenta ejecuciones de líneas, no quién las provocó: las tres pueden venir de <code>stage_load</code>, de un test o de otra rutina. Para saber quién llamó hace falta una traza.</p>
+</div>
+</div>
+</section>
+<section id="j4-1-4" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="j4-1-4">J4.1.4 El REPL como instrumento de medida</h3>
+<p>El REPL (<em>read-eval-print loop</em>) es la consola interactiva de Julia. No es solo un sitio donde probar cosas: es el instrumento con el que se interroga a un programa en marcha. Tiene cuatro modos, y se cambia de uno a otro con una sola tecla al principio de la línea:</p>
+<div id="tbl-j4-1-modos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-j4-1-modos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4: Los modos del REPL. Se vuelve al modo Julia con la tecla de retroceso en una línea vacía.
+</figcaption>
+<div aria-describedby="tbl-j4-1-modos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modo</th>
+<th>Se entra con</th>
+<th>El indicador pasa a</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Julia</td>
+<td>(por defecto)</td>
+<td><code>julia&gt;</code></td>
+<td>Evaluar código</td>
+</tr>
+<tr class="even">
+<td>Ayuda</td>
+<td><code>?</code></td>
+<td><code>help?&gt;</code></td>
+<td>Leer el <em>docstring</em> de una función o un tipo</td>
+</tr>
+<tr class="odd">
+<td>Paquetes</td>
+<td><code>]</code></td>
+<td><code>(j4-neuromind) pkg&gt;</code></td>
+<td>Ver e instalar paquetes del entorno activo</td>
+</tr>
+<tr class="even">
+<td><em>Shell</em></td>
+<td><code>;</code></td>
+<td><code>shell&gt;</code></td>
+<td>Lanzar una orden del sistema sin salir de Julia</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Y estas son las preguntas que se le hacen a un valor o a una función. Las vas a usar en todas las unidades:</p>
+<div id="tbl-j4-1-inspeccion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-j4-1-inspeccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;5: Órdenes de inspección. <code>T</code> es un tipo; <code>x</code>, un valor; <code>f</code>, una función.
+</figcaption>
+<div aria-describedby="tbl-j4-1-inspeccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pregunta</th>
+<th>Orden</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>¿Qué es esto?</td>
+<td><code>typeof(x)</code></td>
+<td>El tipo concreto</td>
+</tr>
+<tr class="even">
+<td>¿Qué forma tiene?</td>
+<td><code>size(x)</code>, <code>summary(x)</code></td>
+<td>Dimensiones; una línea de resumen</td>
+</tr>
+<tr class="odd">
+<td>¿Qué lleva dentro?</td>
+<td><code>fieldnames(T)</code>, <code>fieldtypes(T)</code></td>
+<td>Nombres y tipos de los campos de un <code>struct</code></td>
+</tr>
+<tr class="even">
+<td>¿Y con todo detalle?</td>
+<td><code>dump(x; maxdepth=1)</code></td>
+<td>El valor desplegado por campos, hasta la profundidad pedida</td>
+</tr>
+<tr class="odd">
+<td>¿Cuántas versiones hay de esta función?</td>
+<td><code>methods(f)</code></td>
+<td>Todos sus métodos, con fichero y línea</td>
+</tr>
+<tr class="even">
+<td>¿Cuál se ejecutará aquí?</td>
+<td><code>@which f(x, y)</code></td>
+<td>El método que elige el despacho para esos argumentos</td>
+</tr>
+<tr class="odd">
+<td>¿Dónde está escrito?</td>
+<td><code>@edit f(x, y)</code></td>
+<td>Abre el editor en esa línea</td>
+</tr>
+<tr class="even">
+<td>¿Qué ocupa?</td>
+<td><code>Base.summarysize(x)</code></td>
+<td>Bytes en memoria</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="idea-clave callout callout-style-default callout-tip callout-titled" title="Idea clave">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En Julia una función es un nombre con uno o varios <strong>métodos</strong>, y el método que se ejecuta lo deciden los tipos de <strong>todos</strong> los argumentos (despacho múltiple) <span class="citation" data-cites="bezanson2017">(<a href="#ref-bezanson2017" role="doc-biblioref">Bezanson et&nbsp;al. 2017</a>)</span>. Por eso «¿qué hace <code>f</code>?» está mal preguntado. La pregunta es «¿qué hace <code>f</code> <em>con estos argumentos</em>?», y la respuesta la da <code>@which</code>.</p>
+</div>
+</div>
+<div class="no-row-height column-margin column-container"><div id="ref-bezanson2017" class="csl-entry" role="listitem">
+Bezanson, Jeff, Alan Edelman, Stefan Karpinski, y Viral B. Shah. 2017. <span>«Julia: A Fresh Approach to Numerical Computing»</span>. <em>SIAM Review</em> 59 (1): 65-98. <a href="https://doi.org/10.1137/141000671">https://doi.org/10.1137/141000671</a>.
+</div></div><div id="j4-1-4-orden" class="ejercicio" data-tipo="opcion" data-respuesta="c">
+<p>Tienes una variable <code>reg</code> que ha devuelto el motor y quieres saber cómo se llaman sus campos. ¿Qué escribes?</p>
+<div class="opciones">
+<ul>
+<li><code>methods(reg)</code></li>
+<li><code>@which reg</code></li>
+<li><code>fieldnames(typeof(reg))</code></li>
+<li><code>size(reg)</code></li>
+</ul>
+</div>
+<div class="solucion">
+<p><code>fieldnames</code> recibe un <strong>tipo</strong>, no un valor: por eso se le pasa <code>typeof(reg)</code>. <code>methods</code> y <code>@which</code> preguntan por funciones, y <code>size</code> solo tiene sentido para colecciones.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="práctica-guiada" class="level2">
+<h2 class="anchored" data-anchor-id="práctica-guiada">Práctica guiada</h2>
+<p>Seis prácticas, en orden. Cada una es una ficha con los mismos campos. Hazlas con el terminal abierto: leerlas sin teclear no sirve.</p>
+<section id="abrir-julia-sobre-el-motor" class="level3 practica">
+<h3 class="anchored" data-anchor-id="abrir-julia-sobre-el-motor">1 · Abrir Julia sobre el motor</h3>
+<p><strong>Dónde.</strong> En Warp, en la carpeta del curso: <code>cd ~/Proyectos/juliado</code>. El motor debe estar en la carpeta hermana, <code>../NeuroMIND/motor</code>.</p>
+<p><strong>Qué abrir.</strong> En Cursor, <code>j4-neuromind/Project.toml</code>. Son 14 líneas: léelas.</p>
+<p><strong>Orden.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--project</span><span class="op">=</span>j4-neuromind</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Qué hace.</strong> <code>julia</code> arranca el REPL. <code>--project=j4-neuromind</code> le dice qué <strong>entorno</strong> usar: la carpeta cuyo <code>Project.toml</code> enumera los paquetes disponibles y cuyo <code>Manifest.toml</code> fija la versión exacta de cada uno. Sin esa opción entrarías en tu entorno global, donde el motor no existe.</p>
+<p><strong>Después, dentro de Julia.</strong> Pulsa <code>]</code> (el indicador cambia a <code>(j4-neuromind) pkg&gt;</code>) y escribe:</p>
+<pre><code>instantiate
+status</code></pre>
+<p><code>instantiate</code> descarga lo que falte para dejar el entorno exactamente como dice el <code>Manifest.toml</code> (la primera vez tarda unos minutos). <code>status</code> lista los paquetes directos. Vuelve al modo Julia con la tecla de retroceso.</p>
+<p><strong>Qué debe salir.</strong> En <code>status</code>, una línea por paquete. Dos de ellas llevan una ruta en lugar de un número de versión de registro: <code>JuliaDo</code> y <code>NeuroMIND</code>. Eso significa que están incorporados <strong>por ruta</strong> (<code>Pkg.develop</code>): Julia usa el código tal como está en esas carpetas.</p>
+<p><strong>Errores probables.</strong> <em><code>ERROR: expected package NeuroMIND to exist at path …</code></em>: el motor no está en <code>../NeuroMIND/motor</code>. Comprueba la ruta con <code>;</code> y <code>ls ../NeuroMIND/motor</code>. <em>El indicador dice <code>(@v1.12) pkg&gt;</code></em>: has arrancado sin <code>--project</code>; sal con <code>exit()</code> y repite.</p>
+<p><strong>Puedes seguir si…</strong> <code>status</code> muestra <code>NeuroMIND v0.2.0</code> y <code>using NeuroMIND</code> termina sin errores.</p>
+</section>
+<p>Lo mismo, ejecutado al construir esta página:</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">NeuroMIND</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pkgversion</span>(NeuroMIND)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>v"0.2.0"</code></pre>
+</div>
+</div>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">names</span>(NeuroMIND))    <span class="co"># nombres que el motor exporta</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>139</code></pre>
+</div>
+</div>
+<p><code>names(M)</code> devuelve los nombres públicos de un módulo. Son 139: esa es la interfaz que el motor ofrece. Las otras setecientas funciones son internas.</p>
+<section id="cargar-un-registro-y-desmontarlo" class="level3 practica">
+<h3 class="anchored" data-anchor-id="cargar-un-registro-y-desmontarlo">2 · Cargar un registro y desmontarlo</h3>
+<p><strong>Dónde.</strong> En el mismo REPL de la práctica 1 (carpeta <code>juliado</code>).</p>
+<p><strong>Qué abrir.</strong> <code>datos/sinteticos/mindem-mini/mindem-mini.meta.toml</code>: la ficha que dice con qué verdad se construyó el registro. Y, en el motor, <code>src/types.jl</code>.</p>
+<p><strong>Orden.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vhdr <span class="op">=</span> <span class="st">"datos/sinteticos/mindem-mini/bids/sub-SINT01/ses-T1/eeg/sub-SINT01_ses-T1_task-eyesclosed_run-01_eeg.vhdr"</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>reg <span class="op">=</span> <span class="fu">load_eeg_brainvision</span>(vhdr, <span class="st">"SINT01"</span>, <span class="st">"T1"</span>, <span class="st">"eyesclosed"</span>);</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Qué hace.</strong> <code>load_eeg_brainvision</code> lee la cabecera <code>.vhdr</code>, localiza el binario <code>.eeg</code> que esta nombra, lo convierte a µV y devuelve un valor que guardamos en <code>reg</code>. El <strong>punto y coma final</strong> evita que el REPL imprima el resultado: sin él volcaría 930 000 números.</p>
+<p><strong>Errores probables.</strong> <em><code>SystemError: opening file …: No such file or directory</code></em>: la ruta es relativa a la carpeta desde la que arrancaste Julia. Compruébala con <code>pwd()</code>. <em><code>UndefVarError: load_eeg_brainvision not defined</code></em>: falta <code>using NeuroMIND</code>.</p>
+<p><strong>Puedes seguir si…</strong> Aparece una línea <code>[ Info: BV cargado: …</code> con 31 canales y 30000 muestras.</p>
+</section>
+<div class="prediccion">
+<p>La función ha devuelto <em>algo</em>. ¿Qué crees que es: una matriz, un diccionario, un tipo propio? ¿Qué campos esperarías que tuviera para poder trabajar con un EEG?</p>
+<p>Anótalo y sigue.</p>
+</div>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>reg <span class="op">=</span> <span class="fu">load_eeg_brainvision</span>(VHDR_SINTETICO, <span class="st">"SINT01"</span>, <span class="st">"T1"</span>, <span class="st">"eyesclosed"</span>);</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(reg)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>BV cargado: sub-SINT01 ses-T1 eyesclosed — 31ch × 30000 muestras @ 500.0 Hz (60.0 s)
+</pre>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>EEGRecording</code></pre>
+</div>
+</div>
+<p>Es un tipo propio del motor. Sus campos y los tipos de estos:</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fieldnames</span>(EEGRecording)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(:meta, :data, :times)</code></pre>
+</div>
+</div>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fieldtypes</span>(EEGRecording)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(RecordingMeta, Matrix{Float64}, Vector{Float64})</code></pre>
+</div>
+</div>
+<p>Tres campos: los metadatos, la matriz y el eje de tiempos. <code>summary</code> describe una colección en una línea, sin imprimirla:</p>
+<div id="14" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(reg.data), <span class="fu">summary</span>(reg.times)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>("31×30000 Matrix{Float64}", "30000-element Vector{Float64}")</code></pre>
+</div>
+</div>
+<p>Filas = canales, columnas = muestras. El eje de tiempos empieza en 0 y avanza de 2 ms en 2 ms, que es <span class="math inline">\(1/f_s\)</span>:</p>
+<div id="16" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>reg.times[<span class="fl">1</span><span class="op">:</span><span class="fl">4</span>], reg.times[<span class="kw">end</span>]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>([0.0, 0.002, 0.004, 0.006], 59.998)</code></pre>
+</div>
+</div>
+<p>Los metadatos son otro <code>struct</code>. <code>dump</code> lo despliega; <code>maxdepth=1</code> evita que entre en los vectores:</p>
+<div id="18" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dump</span>(reg.meta; maxdepth<span class="op">=</span><span class="fl">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>RecordingMeta
+  subject_id: String "SINT01"
+  session_id: String "T1"
+  condition: String "EC"
+  run: Int64 1
+  fs: Float64 500.0
+  n_channels: Int64 31
+  channel_names: Array{String}((31,))
+  channel_positions: Nothing nothing
+  bids_path: String "../../datos/sinteticos/mindem-mini/bids/sub-SINT01/ses-T1/eeg/sub-SINT01_ses-T1_task-eyesclosed_run-01_eeg.vhdr"</code></pre>
+</div>
+</div>
+<p>Fíjate en tres cosas. El campo <code>condition</code> vale <code>"EC"</code> aunque a la función le pasamos <code>"eyesclosed"</code>: alguien lo ha traducido por el camino. <code>channel_positions</code> vale <code>nothing</code>: no se han cargado las posiciones de los electrodos. Y <code>fs</code> es un <code>Float64</code>, no un entero. Cada una es una pregunta para J4.5.</p>
+<p>Así está declarado en el código del motor:</p>
+<div id="20" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fuente</span>(<span class="st">"src/types.jl"</span>, <span class="fl">52</span><span class="op">:</span><span class="fl">76</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># motor/src/types.jl
+   52  struct RecordingMeta
+   53      subject_id::String
+   54      session_id::String
+   55      condition::String        # "EO" | "EC"
+   56      run::Int
+   57      fs::Float64
+   58      n_channels::Int
+   59      channel_names::Vector{String}
+   60      channel_positions::Union{Nothing,Dict{String,Tuple{Float64,Float64}}}
+   61      bids_path::String
+   62  end
+   63  
+   64  # ─────────────────────────────────────────────────────────────
+   65  # Señal EEG en diferentes etapas
+   66  # ─────────────────────────────────────────────────────────────
+   67  
+   68  struct EEGRecording
+   69      meta::RecordingMeta
+   70      data::Matrix{Float64}    # μV, (channels × samples)
+   71      times::Vector{Float64}   # segundos
+   72  end
+   73  
+   74  n_channels(r::EEGRecording) = size(r.data, 1)
+   75  n_samples(r::EEGRecording)  = size(r.data, 2)
+   76  duration(r::EEGRecording)   = n_samples(r) / r.meta.fs</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Errores frecuentes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Errores frecuentes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Escribir <code>reg</code> sin punto y coma.</strong> Este tipo no define cómo mostrarse en corto, y el REPL imprime la matriz entera. Si te pasa, <code>Ctrl+C</code> y <code>Ctrl+L</code>.</li>
+<li><strong><code>fieldnames(reg)</code>.</strong> Da error: <code>fieldnames</code> quiere un tipo. Es <code>fieldnames(typeof(reg))</code>.</li>
+<li><strong>Confundir <code>reg.meta.n_channels</code> con <code>size(reg.data, 1)</code>.</strong> Deberían coincidir, pero uno es un número apuntado y el otro, la dimensión real de la matriz. Comprobar que coinciden es ya una verificación.</li>
+</ul>
+</div>
+</div>
+<div id="j4-1-memoria" class="ejercicio" data-tipo="numerico" data-respuesta="7.44" data-tol="1%" data-unidad="MB">
+<p>Cada número de <code>reg.data</code> es un <code>Float64</code>, que ocupa 8 bytes. ¿Cuántos megabytes (1 MB = 10⁶ bytes) ocupa la matriz? Calcúlalo a mano y compáralo después con <code>Base.summarysize(reg.data) / 1e6</code>.</p>
+<div class="pista">
+<p>Filas × columnas × 8.</p>
+</div>
+<div class="solucion">
+<p><span class="math inline">\(31 \times 30\,000 \times 8 = 7\,440\,000\)</span> bytes = 7,44 MB. <code>summarysize</code> da unos bytes más por la cabecera del array. El registro completo (<code>reg</code>) ocupa 7,68 MB: la matriz, el eje de tiempos (0,24 MB) y los metadatos.</p>
+</div>
+</div>
+<section id="de-dónde-sale-esta-función" class="level3 practica">
+<h3 class="anchored" data-anchor-id="de-dónde-sale-esta-función">3 · ¿De dónde sale esta función?</h3>
+<p><strong>Dónde.</strong> En el mismo REPL, con <code>reg</code> ya cargado.</p>
+<p><strong>Orden.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">methods</span>(load_eeg_brainvision)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="pp">@which</span> <span class="fu">load_eeg_brainvision</span>(vhdr, <span class="st">"SINT01"</span>, <span class="st">"T1"</span>, <span class="st">"eyesclosed"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="pp">@edit</span>  <span class="fu">load_eeg_brainvision</span>(vhdr, <span class="st">"SINT01"</span>, <span class="st">"T1"</span>, <span class="st">"eyesclosed"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Qué hace.</strong> <code>methods</code> lista todos los métodos de la función. <code>@which</code> recibe una <strong>llamada completa</strong> (no solo el nombre), mira los tipos de sus argumentos y dice qué método se ejecutaría, sin ejecutarlo. <code>@edit</code> hace lo mismo y además abre el fichero en esa línea.</p>
+<p><strong>Para que <code>@edit</code> abra Cursor en la línea exacta.</strong> Hacen falta dos cosas, una sola vez. La primera, que la orden <code>cursor</code> exista en el terminal: en Cursor, paleta de órdenes (<code>Cmd+Shift+P</code>) y «Shell Command: Install ‘cursor’ command». Compruébalo en Warp con <code>which cursor</code>. La segunda, decirle a Julia cómo se le pasa la línea a ese editor. Crea (o amplía) el fichero <code>~/.julia/config/startup.jl</code>, que Julia ejecuta en cada arranque:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="cn">ENV</span>[<span class="st">"JULIA_EDITOR"</span>] <span class="op">=</span> <span class="st">"cursor"</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">InteractiveUtils</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">InteractiveUtils</span>.<span class="fu">define_editor</span>(<span class="st">"cursor"</span>) <span class="cf">do</span> cmd, path, line, column</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="ss">`$cmd -g $path:$line`</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sin el bloque <code>define_editor</code>, Julia abre el fichero pero se queda en la línea 1: conoce la sintaxis de <code>code</code> (VS Code), no la de <code>cursor</code>. Sal de Julia y vuelve a entrar para que lo lea.</p>
+<p><strong>Qué debe salir.</strong> Una firma seguida de <code>@ NeuroMIND …/motor/src/io/BrainVisionLoader.jl:192</code>. El número final es la línea donde empieza la definición.</p>
+<p><strong>Errores probables.</strong> <em><code>@which load_eeg_brainvision</code></em> (sin argumentos) devuelve el módulo donde está definido el nombre, no un método: <code>@which</code> necesita la llamada. <em><code>no method matching …</code></em>: los tipos que has pasado no casan con ningún método. Es información útil: léela.</p>
+<p><strong>Puedes seguir si…</strong> <code>@edit</code> te lleva a la línea 192 de <code>BrainVisionLoader.jl</code> y esa línea empieza por <code>function</code>.</p>
+</section>
+<p>En la página, las rutas del equipo se sustituyen por <code>motor/</code>:</p>
+<div id="22" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ver</span>(<span class="fu">methods</span>(load_eeg_brainvision))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># 1 method for generic function "load_eeg_brainvision" from NeuroMIND:
+ [1] load_eeg_brainvision(vhdr_path::String, subj_id::String, sess_id::String, task::String; run, ch_pos)
+     @ motor/src/io/BrainVisionLoader.jl:192</code></pre>
+</div>
+</div>
+<p>Un solo método. Compáralo con dos funciones que tienen varios:</p>
+<div id="24" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ver</span>(<span class="fu">methods</span>(NeuroMIND.n_channels))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># 2 methods for generic function "n_channels" from NeuroMIND:
+ [1] n_channels(r::NeuroMIND.EEGRecording)
+     @ motor/src/types.jl:74
+ [2] n_channels(c::NeuroMIND.ConnectivityMatrix)
+     @ motor/src/types.jl:140</code></pre>
+</div>
+</div>
+<div id="26" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ver</span>(<span class="pp">@which</span> NeuroMIND.<span class="fu">n_channels</span>(reg))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>n_channels(r::NeuroMIND.EEGRecording)
+     @ NeuroMIND motor/src/types.jl:74</code></pre>
+</div>
+</div>
+<p><code>n_channels</code> tiene un método para un registro y otro para una matriz de conectividad. Con <code>reg</code>, que es un <code>EEGRecording</code>, el despacho elige el primero. Es una sola línea:</p>
+<div id="28" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fuente</span>(<span class="st">"n_channels"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># motor/src/types.jl
+   74  n_channels(r::EEGRecording) = size(r.data, 1)</code></pre>
+</div>
+</div>
+<p>El caso más interesante del motor tiene tres métodos, uno por estimador de conectividad. Lo estudiarás en J4.12; de momento basta con verlos:</p>
+<div id="30" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ver</span>(<span class="fu">methods</span>(NeuroMIND._compute_band_matrix))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># 3 methods for generic function "_compute_band_matrix" from NeuroMIND:
+ [1] _compute_band_matrix(est::NeuroMIND.HilbertEstimator, data::Array{Float64, 3}, fs::Real, f1::Real, f2::Real, n_ch::Int64, n_samp::Int64, n_seg::Int64)
+     @ motor/src/connectivity/wPLI.jl:330
+ [2] _compute_band_matrix(est::NeuroMIND.FourierCSDEstimator, data::Array{Float64, 3}, fs::Real, f1::Real, f2::Real, n_ch::Int64, n_samp::Int64, n_seg::Int64)
+     @ motor/src/connectivity/wPLI.jl:373
+ [3] _compute_band_matrix(est::NeuroMIND.MultitaperEstimator, data::Array{Float64, 3}, fs::Real, f1::Real, f2::Real, n_ch::Int64, n_samp::Int64, n_seg::Int64)
+     @ motor/src/connectivity/wPLI.jl:441</code></pre>
+</div>
+</div>
+<p>El prefijo <code>NeuroMIND.</code> es necesario porque <code>n_channels</code> y <code>_compute_band_matrix</code> no están exportadas. En Julia, el guion bajo inicial es una <strong>convención</strong> que significa «interna»: no impide llamarla, pero avisa de que puede cambiar sin previo aviso.</p>
+<div id="j4-1-which" class="ejercicio" data-tipo="vf" data-respuesta="falso">
+<p>Si <code>@which f(x)</code> devuelve un método, ese método se ejecuta cuando se lanza el motor.</p>
+<div class="solucion">
+<p>Falso. <code>@which</code> responde a «¿qué método se elegiría <strong>si</strong> se hiciera esta llamada?». Que la llamada llegue a hacerse durante una ejecución es otra evidencia (traza o cobertura).</p>
+</div>
+</div>
+<section id="leer-el-tronco" class="level3 practica">
+<h3 class="anchored" data-anchor-id="leer-el-tronco">4 · Leer el tronco</h3>
+<p><strong>Dónde.</strong> En Cursor. Y en el navegador, el <a href="../../j4-neuromind/arbol.html">árbol del motor</a>, con el bloque <code>scripts/run_single_subject.jl</code> abierto.</p>
+<p><strong>Qué abrir.</strong> <code>../NeuroMIND/motor/src/SingleSubjectPipeline.jl</code>, en la línea 2487. Atajo desde el REPL: <code>@edit run_single_subject_pipeline("x")</code> (no se ejecuta; solo abre el fichero).</p>
+<p><strong>Qué hacer.</strong> Lee la función entera, de la línea 2487 a la 2559, con el árbol al lado. Para cada llamada a <code>stage_…</code>, anota en el cuaderno <strong>qué recibe</strong> y <strong>qué devuelve</strong>.</p>
+<p><strong>Qué mirar.</strong></p>
+<ol type="1">
+<li>La variable <code>current</code>. ¿Para qué se actualiza antes de cada etapa?</li>
+<li>El <code>try … catch … finally</code>. ¿Qué se garantiza que ocurre aunque una etapa falle?</li>
+<li>El patrón <code>ck === nothing || _checkpoint_after!(…)</code>. ¿Cuándo se ejecuta la parte derecha?</li>
+<li>Qué etapas reciben <code>loaded</code> (la señal cruda) y cuáles la señal ya procesada.</li>
+</ol>
+<p><strong>Puedes seguir si…</strong> Sabes decir, sin mirar, qué tres argumentos recibe <code>stage_connectivity</code> y de qué etapas vienen.</p>
+</section>
+<p>Las primeras líneas, tal como están en el motor:</p>
+<div id="32" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fuente</span>(<span class="st">"src/SingleSubjectPipeline.jl"</span>, <span class="fl">2487</span><span class="op">:</span><span class="fl">2521</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># motor/src/SingleSubjectPipeline.jl
+ 2487  function run_single_subject_pipeline(config_path::String; checkpoints::Bool=false, checkpoint_store=nothing)
+ 2488      t0 = now()
+ 2489      println("  " * "═"^60)
+ 2490      println("  NeuroMIND · Pipeline individual · $(Dates.format(t0, "yyyy-mm-dd HH:MM:SS"))")
+ 2491      println("  " * "═"^60)
+ 2492  
+ 2493      # P-5: una carpeta con checkpoints se rechaza antes de cualquier escritura;
+ 2494      # abrir el registro en modo "w" borraría el de la ejecución anterior
+ 2495      checkpoints &amp;&amp; _refuse_existing_checkpoints(config_path)
+ 2496      ctx          = pipeline_context(config_path, t0)
+ 2497      log_io       = ctx.log_io
+ 2498      local loaded, qc, filtered, ica, montage, seg, spectra, connectivity, surrogates, elapsed
+ 2499      current      = :load
+ 2500      try
+ 2501          ck           = checkpoints ? _checkpoint_run(ctx, checkpoint_store) : nothing
+ 2502          loaded       = stage_load(ctx)
+ 2503          ck === nothing || _checkpoint_after!(ck, :load, loaded)
+ 2504          current      = :qc
+ 2505          qc           = stage_qc(ctx, loaded)
+ 2506          ck === nothing || _checkpoint_after!(ck, :qc, qc)
+ 2507          current      = :filter
+ 2508          filtered     = stage_filter(ctx, loaded)
+ 2509          ck === nothing || _checkpoint_after!(ck, :filter, filtered)
+ 2510          current      = :ica
+ 2511          ica          = stage_ica(ctx, filtered)
+ 2512          ck === nothing || _checkpoint_after!(ck, :ica, ica; filter=filtered)
+ 2513          current      = :montage
+ 2514          montage      = stage_montage(ctx, ica, qc)
+ 2515          ck === nothing || _checkpoint_after!(ck, :montage, montage; qc=qc)
+ 2516          current      = :segmentation
+ 2517          seg          = stage_segmentation(ctx, montage, ica)
+ 2518          ck === nothing || _checkpoint_after!(ck, :segmentation, seg; ica=ica)
+ 2519          current      = :spectral
+ 2520          spectra      = stage_spectral(ctx, seg)
+ 2521          ck === nothing || _checkpoint_after!(ck, :spectral, spectra)</code></pre>
+</div>
+</div>
+<p>Dos lecturas de este fragmento. La primera, de Julia: <code>a || b</code> evalúa <code>b</code> solo si <code>a</code> es falso (<em>cortocircuito</em>). Aquí se usa como un <code>if</code> de una línea: si no hay puntos de control (<code>ck === nothing</code>), no se hace nada. La segunda, de señal: <code>stage_qc</code> y <code>stage_filter</code> reciben <strong>las dos</strong> la señal cruda, <code>loaded</code>. La calidad de los canales se mide antes de filtrar, no después. ¿Por qué? Apúntalo como pregunta para J4.6.</p>
+<div id="j4-1-ocho-pasos" class="ejercicio" data-tipo="abierta">
+<p>Abre <code>../NeuroMIND/motor/scripts/run_single_subject.jl</code> y lee el comentario de la cabecera. Dice cuántos pasos tiene el <em>pipeline</em>. Cuenta ahora las llamadas a <code>stage_…</code> en el tronco. ¿Coinciden? ¿De cuál de las dos fuentes te fías, y por qué?</p>
+<div class="criterios">
+<ul>
+<li>Da los dos números y señala la discrepancia.</li>
+<li>Explica que el código ejecutable es la fuente de verdad y el comentario, una afirmación sobre él que puede quedarse atrás.</li>
+<li>Propone qué hacer con el hallazgo (anotarlo en «mejoras para el motor» del cuaderno).</li>
+</ul>
+</div>
+</div>
+<section id="mirar-la-señal" class="level3 practica">
+<h3 class="anchored" data-anchor-id="mirar-la-señal">5 · Mirar la señal</h3>
+<p><strong>Dónde.</strong> En el REPL, con <code>reg</code> cargado.</p>
+<p><strong>Orden.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Statistics</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>nombres <span class="op">=</span> reg.meta.channel_names</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="fu">findfirst</span>(<span class="op">==</span>(<span class="st">"Oz"</span>), nombres)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> reg.data[i, <span class="op">:</span>]          <span class="co"># una fila: el canal Oz</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="fu">extrema</span>(x), <span class="fu">std</span>(x)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Qué hace.</strong> <code>findfirst(==("Oz"), nombres)</code> busca la posición del canal por su nombre: nunca se escribe el índice a mano. <code>reg.data[i, :]</code> extrae la fila <code>i</code> completa (los dos puntos significan «todas las columnas») y <strong>copia</strong> esos 30 000 valores a un vector nuevo. <code>extrema</code> da el mínimo y el máximo; <code>std</code>, la desviación típica.</p>
+<p><strong>Puedes seguir si…</strong> Los valores están en decenas de µV. Si salieran en millones o en millonésimas, habría un error de unidades en la carga: es la primera comprobación de cordura de cualquier EEG.</p>
+</section>
+<div id="34" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>nombres <span class="op">=</span> reg.meta.channel_names</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>i_oz <span class="op">=</span> <span class="fu">findfirst</span>(<span class="op">==</span>(<span class="st">"Oz"</span>), nombres)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> reg.data[i_oz, <span class="op">:</span>]</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>(canal <span class="op">=</span> nombres[i_oz], fila <span class="op">=</span> i_oz, extremos_uV <span class="op">=</span> <span class="fu">round</span>.(<span class="fu">extrema</span>(x), digits<span class="op">=</span><span class="fl">1</span>), sigma_uV <span class="op">=</span> <span class="fu">round</span>(<span class="fu">std</span>(x), digits<span class="op">=</span><span class="fl">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(canal = "Oz", fila = 16, extremos_uV = (-52.1, 52.7), sigma_uV = 14.2)</code></pre>
+</div>
+</div>
+<div class="prediccion">
+<p>La ficha del registro dice que se construyó con un ritmo alfa de 10 Hz y 14 µV de amplitud máxima en Oz, parpadeos de 150 µV en Fp2 y un canal defectuoso, T8, con ruido de 40 µV. Si dibujas dos segundos de Oz, Fp2 y T8, ¿qué esperas ver en cada uno? ¿Cuántas oscilaciones de alfa caben en un segundo?</p>
+</div>
+<div id="cell-fig-j4-1-senal" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Ver el código de la figura</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>fs <span class="op">=</span> reg.meta.fs</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>t0, t1 <span class="op">=</span> <span class="fl">6.5</span>, <span class="fl">8.5</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>tramo <span class="op">=</span> <span class="fu">round</span>(<span class="dt">Int</span>, t0 <span class="op">*</span> fs) <span class="op">+</span> <span class="fl">1</span> <span class="op">:</span> <span class="fu">round</span>(<span class="dt">Int</span>, t1 <span class="op">*</span> fs)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size<span class="op">=</span>(<span class="fl">820</span>, <span class="fl">520</span>))</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (k, (canal, color, nota)) <span class="kw">in</span> <span class="fu">enumerate</span>([(<span class="st">"Oz"</span>, AZUL, <span class="st">"ritmo alfa, 10 Hz"</span>),</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>                                            (<span class="st">"Fp2"</span>, NARANJA, <span class="st">"parpadeos"</span>),</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>                                            (<span class="st">"T8"</span>, GRIS, <span class="st">"canal defectuoso"</span>)])</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="fu">findfirst</span>(<span class="op">==</span>(canal), nombres)</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> <span class="fu">Axis</span>(fig[k, <span class="fl">1</span>]; ylabel<span class="op">=</span><span class="st">"µV"</span>, xlabel<span class="op">=</span>k <span class="op">==</span> <span class="fl">3</span> ? <span class="st">"tiempo (s)"</span> <span class="op">:</span> <span class="st">""</span>,</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>              xticklabelsvisible<span class="op">=</span>k <span class="op">==</span> <span class="fl">3</span>, limits<span class="op">=</span>(t0, t1, <span class="op">-</span><span class="fl">170</span>, <span class="fl">170</span>), yticks<span class="op">=</span>[<span class="op">-</span><span class="fl">100</span>, <span class="fl">0</span>, <span class="fl">100</span>])</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines!</span>(ax, reg.times[tramo], reg.data[i, tramo]; color, linewidth<span class="op">=</span><span class="fl">1.1</span>)</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">text!</span>(ax, t0 <span class="op">+</span> <span class="fl">0.03</span>, <span class="fl">150</span>; text<span class="op">=</span><span class="st">"</span><span class="sc">$</span>canal<span class="st"> · </span><span class="sc">$</span>nota<span class="st">"</span>, align<span class="op">=</span>(<span class="op">:</span>left, <span class="op">:</span>top), color, font<span class="op">=:</span>bold, fontsize<span class="op">=</span><span class="fl">14</span>)</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a><span class="fu">rowgap!</span>(fig.layout, <span class="fl">6</span>)</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div id="fig-j4-1-senal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tres trazas apiladas frente al tiempo, de 6,5 a 8,5 segundos. Oz oscila con regularidad diez veces por segundo con una amplitud de unos 15 microvoltios. Fp2 es casi plana salvo una joroba de unos 150 microvoltios que dura tres décimas de segundo. T8 es ruido irregular de unos 100 microvoltios de pico, sin ritmo reconocible.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-j4-1-senal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-j4-1-senal-output-1.svg" class="img-fluid figure-img" alt="Tres trazas apiladas frente al tiempo, de 6,5 a 8,5 segundos. Oz oscila con regularidad diez veces por segundo con una amplitud de unos 15 microvoltios. Fp2 es casi plana salvo una joroba de unos 150 microvoltios que dura tres décimas de segundo. T8 es ruido irregular de unos 100 microvoltios de pico, sin ritmo reconocible.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-j4-1-senal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Dos segundos de tres canales del registro sintético, con la misma escala vertical. Oz lleva el ritmo alfa; Fp2, un parpadeo; T8 es el canal defectuoso.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La misma escala en los tres canales es deliberada: así se ve de un vistazo que un parpadeo es diez veces mayor que el ritmo cerebral más visible, y que el canal defectuoso no se parece a ninguno de los otros dos. Con ese ojo trabajan las etapas de calidad (J4.6) e ICA (J4.8).</p>
+<p>Ahora, en frecuencia. Una señal con una oscilación de 10 Hz debe tener un pico en 10 Hz. Antes de mirar la figura: la ficha declara además una deriva lenta de 0,2 Hz y 6 µV. ¿Dónde caerá en el espectro?</p>
+<div id="cell-fig-j4-1-espectro" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Ver el código de la figura</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="fu">length</span>(x)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="fu">rfftfreq</span>(N, fs)</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> <span class="fl">2</span> <span class="op">.*</span> <span class="fu">abs</span>.(<span class="fu">rfft</span>(x <span class="op">.-</span> <span class="fu">mean</span>(x))) <span class="op">./</span> N</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>sel <span class="op">=</span> f <span class="op">.&lt;=</span> <span class="fl">60</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size<span class="op">=</span>(<span class="fl">820</span>, <span class="fl">330</span>))</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>]; xlabel<span class="op">=</span><span class="st">"frecuencia (Hz)"</span>, ylabel<span class="op">=</span><span class="st">"amplitud (µV)"</span>, xticks<span class="op">=</span><span class="fl">0</span><span class="op">:</span><span class="fl">10</span><span class="op">:</span><span class="fl">60</span>)</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lines!</span>(ax, f[sel], A[sel]; color<span class="op">=</span>AZUL, linewidth<span class="op">=</span><span class="fl">1.3</span>)</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f0, rotulo) <span class="kw">in</span> [(<span class="fl">0.2</span>, <span class="st">"deriva"</span>), (<span class="fl">10.0</span>, <span class="st">"alfa"</span>), (<span class="fl">50.0</span>, <span class="st">"red eléctrica"</span>)]</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="fu">argmin</span>(<span class="fu">abs</span>.(f <span class="op">.-</span> f0))</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">text!</span>(ax, f0 <span class="op">+</span> <span class="fl">1</span>, A[k]; text<span class="op">=</span><span class="st">"</span><span class="sc">$</span>rotulo<span class="sc">\n$</span>(<span class="fu">coma</span>(f[k]; d<span class="op">=</span>f0 <span class="op">&lt;</span> <span class="fl">1</span> ? <span class="fl">1</span> <span class="op">:</span> <span class="fl">0</span>))<span class="st"> Hz · </span><span class="sc">$</span>(<span class="fu">coma</span>(A[k]; d<span class="op">=</span><span class="fl">1</span>))<span class="st"> µV"</span>, align<span class="op">=</span>(<span class="op">:</span>left, <span class="op">:</span>top), fontsize<span class="op">=</span><span class="fl">13</span>)</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div id="fig-j4-1-espectro" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Curva de amplitud en microvoltios frente a frecuencia de 0 a 60 hercios. Tres picos estrechos rotulados: uno de unos 7 microvoltios pegado al origen, «deriva»; el más alto, de 14 microvoltios, en 10 hercios, «alfa»; y uno de 2,5 microvoltios en 50 hercios, «red eléctrica». Entre ellos, un fondo bajo que decrece con la frecuencia.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-j4-1-espectro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-j4-1-espectro-output-1.svg" class="img-fluid figure-img" alt="Curva de amplitud en microvoltios frente a frecuencia de 0 a 60 hercios. Tres picos estrechos rotulados: uno de unos 7 microvoltios pegado al origen, «deriva»; el más alto, de 14 microvoltios, en 10 hercios, «alfa»; y uno de 2,5 microvoltios en 50 hercios, «red eléctrica». Entre ellos, un fondo bajo que decrece con la frecuencia.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-j4-1-espectro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Espectro de amplitud del canal Oz. Los tres picos están donde dice la ficha del registro: deriva lenta a 0,2 Hz, alfa a 10 Hz y red eléctrica a 50 Hz.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="40" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">pico</span>(frecuencias, amplitudes, f0)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="fu">argmin</span>(<span class="fu">abs</span>.(frecuencias <span class="op">.-</span> f0))      <span class="co"># el punto del eje más cercano a f0</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (frecuencia_Hz <span class="op">=</span> <span class="fu">round</span>(frecuencias[k], digits<span class="op">=</span><span class="fl">2</span>), amplitud_uV <span class="op">=</span> <span class="fu">round</span>(amplitudes[k], digits<span class="op">=</span><span class="fl">2</span>))</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pico</span>(f, A, <span class="fl">0.2</span>), <span class="fu">pico</span>(f, A, <span class="fl">10</span>), <span class="fu">pico</span>(f, A, <span class="fl">50</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>((frecuencia_Hz = 0.2, amplitud_uV = 6.79), (frecuencia_Hz = 10.0, amplitud_uV = 14.01), (frecuencia_Hz = 50.0, amplitud_uV = 2.54))</code></pre>
+</div>
+</div>
+<p>Este es el patrón de todo el nivel, en pequeño: la ficha <strong>declara</strong> una verdad (10 Hz y 14 µV; 50 Hz y 3 µV; 0,2 Hz y 6 µV), tú <strong>predices</strong> lo que debe salir, lo <strong>calculas</strong> por un camino que no usa el motor y <strong>comparas</strong>.</p>
+<p>El alfa coincide: 14,0 µV. La red, no: sale 2,5 µV donde la ficha dice 3. Una discrepancia así no se redondea ni se ignora; se persigue hasta poder explicarla. Aquí la explicación está en el generador (<code>scripts/datos/generar_eeg.jl</code>, donde se suma la red eléctrica): los 3 µV son un valor nominal, y cada canal recibe una amplitud algo distinta. Compruébalo calculando el pico de 50 Hz en otros dos canales, y anota en el cuaderno qué habría que cambiar en la ficha para que no engañe.</p>
+<p>La deriva tampoco es exacta (6,8 µV por 6), y esta vez por otra razón: en 0,2 Hz no está sola. ¿Qué otro ingrediente del registro tiene casi toda su energía en las frecuencias más bajas? La descripción de la ficha lo nombra.</p>
+<section id="el-primer-ciclo-con-revise" class="level3 practica">
+<h3 class="anchored" data-anchor-id="el-primer-ciclo-con-revise">6 · El primer ciclo con Revise</h3>
+<p><strong>Dónde.</strong> En Warp, en <code>juliado</code>. <strong>Sal de Julia (<code>exit()</code>) y vuelve a entrar</strong>: <code>Revise</code> debe cargarse antes que el código que va a vigilar.</p>
+<p><strong>Qué abrir.</strong> En Cursor, <code>j4-neuromind/j4-1-metodo/practica/quien_llama.jl</code> (el esqueleto) y <code>practica/test_quien_llama.jl</code> (sus tests).</p>
+<p><strong>Orden.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Revise</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">includet</span>(<span class="st">"j4-neuromind/j4-1-metodo/practica/quien_llama.jl"</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">include</span>(<span class="st">"j4-neuromind/j4-1-metodo/practica/test_quien_llama.jl"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Qué hace.</strong> <code>include</code> ejecuta un fichero una vez. <code>includet</code> (con <em>t</em>, de <em>track</em>) lo ejecuta y además le pide a <code>Revise</code> que lo <strong>vigile</strong>: cada vez que guardes el fichero en Cursor, las funciones que hayas cambiado se redefinen solas en el REPL abierto, sin reiniciar y sin perder las variables. Los tests se lanzan con <code>include</code> normal, porque quieres ejecutarlos cada vez.</p>
+<p><strong>Qué debe salir.</strong> La primera vez, los tests <strong>fallan</strong> con el mensaje <code>Tu turno: …</code>. Es lo correcto: el esqueleto no hace nada todavía.</p>
+<p><strong>El ciclo.</strong></p>
+<ol type="1">
+<li>Edita <code>quien_llama.jl</code> en Cursor y guarda.</li>
+<li>En el REPL, flecha arriba y Intro para repetir el <code>include</code> de los tests.</li>
+<li>Lee qué test falla y por qué. Vuelve al paso 1.</li>
+</ol>
+<p><strong>Errores probables.</strong> <em>Guardas y no cambia nada</em>: cargaste el fichero con <code>include</code> en vez de <code>includet</code>, o hiciste <code>using Revise</code> después. <em><code>invalid redefinition of constant</code></em>: has cambiado un <code>struct</code> o una <code>const</code>; es lo único que <code>Revise</code> no puede sustituir en caliente. Reinicia Julia.</p>
+<p><strong>Puedes seguir si…</strong> Cambias el texto del mensaje de error del esqueleto, guardas, repites los tests y ves el mensaje nuevo <strong>sin haber reiniciado Julia</strong>.</p>
+</section>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Por qué no se usa Revise sobre el motor">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Por qué no se usa Revise sobre el motor
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Revise</code> también vigila los paquetes incorporados por ruta, así que podría recargar el motor al editarlo. En J4 el motor es <strong>solo de lectura</strong>: lo que quieras cambiar lo escribes en tu carpeta <code>practica/</code>, lo pruebas ahí y, si es una mejora, lo anotas en el cuaderno para proponerlo después en el repositorio del motor.</p>
+</div>
+</div>
+<section id="quién-llama-a-esta-rutina" class="level3 tu-turno">
+<h3 class="anchored" data-anchor-id="quién-llama-a-esta-rutina">¿Quién llama a esta rutina?</h3>
+<p>El árbol guarda, para cada rutina, la lista de las que <strong>ella</strong> llama (<code>llama</code>). La pregunta inversa, «¿quién me llama a mí?», no está guardada: hay que calcularla. Es la primera función que escribes en J4, y la usarás en todas las unidades para saber qué se rompe si una rutina cambia.</p>
+<p><strong>El dato.</strong> <code>j4-neuromind/arbol.json</code>, leído con <code>JSON.parsefile</code>. Es un diccionario con la clave <code>"nodos"</code>: un vector en el que cada elemento tiene, entre otros, <code>"id"</code> (por ejemplo <code>"nucleo::stage_load"</code>) y <code>"llama"</code> (un vector de identificadores).</p>
+<p><strong>El contrato.</strong> <code>quien_llama(arbol, id)</code> devuelve un vector <strong>ordenado y sin repetidos</strong> con los identificadores de las rutinas que llaman a <code>id</code>. Si nadie la llama, un vector vacío. Si <code>id</code> no existe en el árbol, lanza un <code>ArgumentError</code>.</p>
+<p><strong>Antes de programar</strong>, escribe en el cuaderno: ¿qué devolverá para una rutina recursiva, que se llama a sí misma? ¿Y para el tronco, <code>nucleo::run_single_subject_pipeline</code>?</p>
+<p><strong>Los tests</strong> están en <code>practica/test_quien_llama.jl</code>. Usan un árbol inventado de cinco nodos (el oráculo: ahí la respuesta se sabe contando con el dedo) y después tres consultas sobre el árbol real, que puedes contrastar con la ficha «La llaman» de la <a href="../../j4-neuromind/arbol.html">página del árbol</a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Pista 1 (ábrela solo si llevas diez minutos atascado)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista 1 (ábrela solo si llevas diez minutos atascado)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Recorre todos los nodos y quédate con aquellos en cuyo <code>"llama"</code> aparezca <code>id</code>. Julia tiene <code>in</code>, comprensiones con <code>if</code> (<code>[… for n in nodos if …]</code>), <code>sort</code> y <code>unique</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Pista 2: el error">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista 2: el error
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>any(n -&gt; n["id"] == id, nodos)</code> dice si el identificador existe; <code>throw(ArgumentError("…"))</code> lanza el error.</p>
+</div>
+</div>
+</div>
+<p>Cuando pasen los tests, usa tu función para responder: ¿cuántas rutinas llaman a <code>nucleo::_filt</code>? ¿Qué te dice eso sobre lo que pasaría si alguien cambiara su firma?</p>
+</section>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Con un registro real">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Con un registro real
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Todo lo anterior funciona igual con un registro de verdad, pero no en esta página. El guion <code>j4-neuromind/j4-1-metodo/real.jl</code> repite las prácticas 2 y 5 sobre el fichero que le indiques y escribe un resumen y una figura <strong>fuera de este repositorio</strong>. Lo lanzas tú:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--project</span><span class="op">=</span>j4-neuromind j4-neuromind/j4-1-metodo/real.jl RUTA/AL/REGISTRO.vhdr sub-XX ses-T1 eyesclosed</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sus resultados no se copian a JuliaDo ni se pegan en una conversación con un asistente.</p>
+</div>
+</div>
+</section>
+<section id="pideselo" class="level2">
+<h2 class="anchored" data-anchor-id="pideselo">«Pídeselo a Claude»</h2>
+<p>En J4, Claude no escribe la solución: te pregunta, te da pistas y revisa lo que has hecho. Este es el modo de pedírselo.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Prompt
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<blockquote class="blockquote">
+<p>Estoy en la unidad J4.1 de JuliaDo. Actúa como tutor, no como programador: no me des código que resuelva el ejercicio. He escrito <code>quien_llama</code> en <code>j4-neuromind/j4-1-metodo/practica/quien_llama.jl</code> y los tests [pasan / fallan en …]. Lee mi función y hazme tres preguntas sobre ella: una sobre un caso límite que quizá no haya considerado, otra sobre su coste cuando el árbol tiene miles de nodos y otra sobre cómo la escribiría alguien con más oficio en Julia. Espera mi respuesta a cada una antes de pasar a la siguiente.</p>
+</blockquote>
+<p><strong>Verifica.</strong></p>
+<ul>
+<li>Que no te ha dado la solución. Si lo hace, díselo y pide una pista más pequeña.</li>
+<li>Que lo que afirma sobre el coste lo puedes comprobar tú: mide con <code>@time</code> (segunda ejecución) tu versión sobre el árbol real.</li>
+<li>Que cualquier «mejora de estilo» que propone sigue pasando los tests.</li>
+<li>Que distingue lo que sabe de lo que supone. Si dice que una rutina del motor «hace» algo, pídele el fichero y la línea, y ábrelos con <code>@edit</code>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="ejercicios" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="ejercicios">Ejercicios</h2>
+<div id="j4-1-canal-malo" class="ejercicio" data-tipo="numerico" data-respuesta="25" data-tol="0%" data-unidad="">
+<p><strong>Reto acumulativo (J1: <em>broadcasting</em> y reducciones).</strong> Calcula la desviación típica de cada canal con <code>std(reg.data; dims=2)</code> y localiza el canal con el valor más alto usando <code>argmax</code>. ¿En qué fila está?</p>
+<div class="pista">
+<p><code>std(…; dims=2)</code> devuelve una matriz de 31×1. <code>vec</code> la convierte en vector y <code>argmax</code> da la posición del máximo.</p>
+</div>
+<div class="solucion">
+<p>La fila 25, que es <code>T8</code>: su desviación típica ronda los 41 µV, frente a los 8–23 µV del resto. Es el canal que la ficha declara como defectuoso. Acabas de hacer, en una línea, una versión rudimentaria de lo que hace <code>stage_qc</code>.</p>
+</div>
+</div>
+<div id="j4-1-modo" class="ejercicio" data-tipo="opcion" data-respuesta="b">
+<p>Estás en el REPL y quieres leer la documentación de <code>load_eeg_brainvision</code> sin salir de él. ¿Qué tecla pulsas al principio de la línea?</p>
+<div class="opciones">
+<ul>
+<li><code>]</code></li>
+<li><code>?</code></li>
+<li><code>;</code></li>
+<li><code>@</code></li>
+</ul>
+</div>
+<div class="solucion">
+<p><code>?</code> entra en el modo ayuda. <code>]</code> es el modo de paquetes y <code>;</code>, el <em>shell</em>. <code>@</code> no cambia de modo: es el prefijo de las macros.</p>
+</div>
+</div>
+<div id="j4-1-prefijo" class="ejercicio" data-tipo="abierta">
+<p>Repite la práctica 2 pasando <code>"sub-SINT01"</code> y <code>"ses-T1"</code> en lugar de <code>"SINT01"</code> y <code>"T1"</code>. Lee con atención el mensaje <code>[ Info: …</code> que aparece y el contenido de <code>reg.meta</code>. ¿Qué convención espera la función para esos dos argumentos? ¿Lo dice su <em>docstring</em> (<code>?</code> y el nombre)? ¿Qué harías tú: documentarlo, validarlo o aceptar las dos formas?</p>
+<div class="criterios">
+<ul>
+<li>Describe lo que se ve en el mensaje y en los metadatos con cada forma de llamar.</li>
+<li>Contrasta con lo que dice (o no dice) la documentación de la función.</li>
+<li>Razona una propuesta y la anota en «mejoras para el motor» del cuaderno.</li>
+</ul>
+</div>
+</div>
+<div id="j4-1-quien-llama" class="ejercicio" data-tipo="programacion" data-respuesta="7" data-tol="0%">
+<p><strong>Tu turno.</strong> Con tu función <code>quien_llama</code> y los tests en verde, ¿cuántas rutinas llaman a <code>nucleo::_filt</code>?</p>
+<div class="pista">
+<p><code>length(quien_llama(arbol, "nucleo::_filt"))</code>, con <code>arbol = JSON.parsefile("j4-neuromind/arbol.json")</code>.</p>
+</div>
+<div class="solucion">
+<p>Siete: las cinco funciones <code>apply_…</code> de filtrado, <code>filter_recording</code> y <code>detect_channels</code>. La última es la sorpresa: la detección de canales defectuosos también filtra. Puedes comprobarlo en la ficha de <code>_filt</code> del árbol.</p>
+</div>
+</div>
+<div id="j4-1-lectura" class="ejercicio page-columns page-full" data-tipo="investigacion">
+<p><strong>Lectura.</strong> Lee en <span class="citation" data-cites="jackson2014">Jackson y Bolger (<a href="#ref-jackson2014" role="doc-biblioref">2014</a>)</span> los apartados que explican por qué solo las neuronas piramidales contribuyen al EEG y qué es la conducción de volumen, y en <span class="citation" data-cites="pernet2019">Pernet et&nbsp;al. (<a href="#ref-pernet2019" role="doc-biblioref">2019</a>)</span> la figura que muestra el árbol de carpetas de un conjunto EEG-BIDS. Compara esa figura con <code>datos/sinteticos/mindem-mini/bids/</code>: ¿qué ficheros tiene el sintético y cuáles le faltan respecto al estándar?</p>
+<div class="no-row-height column-margin column-container"><div id="ref-jackson2014" class="csl-entry" role="listitem">
+Jackson, Alice F., y Donald J. Bolger. 2014. <span>«The Neurophysiological Bases of <span>EEG</span> and <span>EEG</span> Measurement: A Review for the Rest of Us»</span>. <em>Psychophysiology</em> 51 (11): 1061-71. <a href="https://doi.org/10.1111/psyp.12283">https://doi.org/10.1111/psyp.12283</a>.
+</div><div id="ref-pernet2019" class="csl-entry" role="listitem">
+Pernet, Cyril R., Stefan Appelhoff, Krzysztof J. Gorgolewski, et&nbsp;al. 2019. <span>«<span>EEG-BIDS</span>, an Extension to the Brain Imaging Data Structure for Electroencephalography»</span>. <em>Scientific Data</em> 6: 103. <a href="https://doi.org/10.1038/s41597-019-0104-8">https://doi.org/10.1038/s41597-019-0104-8</a>.
+</div></div><div class="criterios">
+<ul>
+<li>Anota en el cuaderno la página y la figura de cada lectura donde está la idea.</li>
+<li>Explica con tus palabras, en tres líneas, por qué un electrodo no «ve» una neurona.</li>
+<li>Enumera los ficheros del conjunto sintético y señala al menos uno que el estándar contempla y que aquí no está.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="superada" class="level2">
+<h2 class="anchored" data-anchor-id="superada">La doy por superada si…</h2>
+<ul>
+<li>Abro Julia en el entorno de J4 y sé comprobar qué motor y qué versiones estoy usando.</li>
+<li>Cargo el registro sintético y explico, campo a campo, qué contiene un <code>EEGRecording</code>.</li>
+<li>Uso <code>@which</code>, <code>methods</code> y <code>@edit</code> para encontrar cualquier función del motor, y sé decir qué demuestra y qué no demuestra cada una.</li>
+<li>Explico la diferencia entre análisis estático, despacho, cobertura de líneas y traza.</li>
+<li>He leído el tronco entero y sé qué entra y qué sale de cada etapa.</li>
+<li>He escrito <code>quien_llama</code> yo mismo, con <code>Revise</code>, y sus tests pasan.</li>
+<li>Mi cuaderno tiene predicciones escritas <strong>antes</strong> de ver los resultados, y al menos una duda y una mejora propuesta para el motor.</li>
+</ul>
+<p><strong>Cierre.</strong> Cuando todo lo anterior sea cierto, y no antes, abre <code>j4-neuromind/progreso.csv</code> y escribe <code>estudiada</code> en la fila de J4.1. La <a href="../../j4-neuromind/index.html">portada de J4</a> lo reflejará en el siguiente render.</p>
+<p><strong>Siguiente:</strong> J4.2 · El registro unificado. Se prepara cuando esta unidad esté estudiada.</p>
+
+
+</section>
+<section id="referencias-unidad" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="referencias-unidad">Referencias</h2>
+<p><em>Son las mismas que aparecen en el margen, junto al texto.</em> La lista completa del curso, con el estado de verificación de cada ficha, está en <code>recursos/bibliografia.bib</code> del repositorio.</p>
+<div id="refs-unidad" class="referencias-unidad">
+<div class="ref-final">
+<p>Bezanson, Jeff, Alan Edelman, Stefan Karpinski, y Viral B. Shah. 2017. <span>«Julia: A Fresh Approach to Numerical Computing»</span>. <em>SIAM Review</em> 59 (1): 65-98. <a href="https://doi.org/10.1137/141000671">https://doi.org/10.1137/141000671</a>.</p>
+</div>
+<div class="ref-final">
+<p>Jackson, Alice F., y Donald J. Bolger. 2014. <span>«The Neurophysiological Bases of <span>EEG</span> and <span>EEG</span> Measurement: A Review for the Rest of Us»</span>. <em>Psychophysiology</em> 51 (11): 1061-71. <a href="https://doi.org/10.1111/psyp.12283">https://doi.org/10.1111/psyp.12283</a>.</p>
+</div>
+<div class="ref-final">
+<p>Pernet, Cyril R., Stefan Appelhoff, Krzysztof J. Gorgolewski, et&nbsp;al. 2019. <span>«<span>EEG-BIDS</span>, an Extension to the Brain Imaging Data Structure for Electroencephalography»</span>. <em>Scientific Data</em> 6: 103. <a href="https://doi.org/10.1038/s41597-019-0104-8">https://doi.org/10.1038/s41597-019-0104-8</a>.</p>
+</div>
+</div>
+<script>(function(){var a=document.getElementById('toc-bibliography');if(a&&a.parentElement)a.parentElement.remove();})();</script>
+</section>
+<section id="bibliography" class="level1 unnumbered">
+<h1 class="unnumbered">Referencias</h1>
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
+// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
+// carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
+(() => {
+  const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
+  const ruta = location.pathname;
+  const nivel = enlaces.find((a) => {
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return false;
+    const dir = u.pathname.replace(/index\.html$/, "");
+    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
+  });
+  if (!nivel) return;
+  for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
+  const dir = new URL(nivel.href, location.href).pathname.replace(/index\.html$/, "");
+  nivel.classList.add("active");
+  nivel.setAttribute("aria-current", ruta === dir || ruta === dir + "index.html" ? "page" : "true");
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/me1catrr\.github\.io\/juliado\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/j4-neuromind/j4-1-metodo/index.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div></div></footer><script>
+/* =============================================================================
+ * ejercicios.js: ejercicios intercalados en el texto (autoevaluación)
+ *
+ * Lo inserta scripts/ejercicios.lua, en línea, solo en las páginas que tienen
+ * ejercicios. Sin dependencias. Todo ocurre en el navegador: las respuestas y
+ * el progreso se guardan en localStorage (nada sale del equipo del alumnado).
+ *
+ * Se escribe en Markdown (véase la guía en CLAUDE.md):
+ *   ::: {.ejercicio tipo="numerico" id="m5-2-zeta" respuesta="0.2" tol="1%" unidad=""}
+ *   Enunciado…
+ *   ::: {.pista}  …  :::
+ *   ::: {.solucion}  …  :::
+ *   :::
+ * En `opcion` puede añadirse `::: {.retro}` con una lista paralela a `.opciones`:
+ * el comentario de cada opción, que se muestra al elegirla (retroalimentación razonada
+ * por distractor). Sin JavaScript o al imprimir se ven todos.
+ * Tipos: vf, opcion, numerico, abierta, programacion, investigacion, encuesta.
+ *
+ * La lógica de corrección (parseNumero, comprobarNumerico, …) es pura y se
+ * prueba con recursos/js/ejercicios.test.mjs.
+ * ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ */
+  /* Lógica pura                                                         */
+  /* ------------------------------------------------------------------ */
+
+  /** Lee un número escrito a la española o a la inglesa: «0,0307», «3.07e-2»,
+   *  «3,07·10^-2», «30,7 mm» (se ignora lo que siga al número). NaN si no hay. */
+  function parseNumero(texto) {
+    if (texto === null || texto === undefined) return NaN;
+    let t = String(texto).trim().replace(/−/g, "-").replace(/\s+/g, "");
+    // 3,07·10^-2 · 3.07x10^-2 · 3,07×10-2  →  3.07e-2
+    t = t.replace(/[x×·*]10\^?\(?(-?\+?\d+)\)?/gi, "e$1");
+    if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+    const m = t.match(/^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?/i);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+
+  /** Interpreta la tolerancia: «1%» (relativa), «0.01» o «abs:0.01» (absoluta). */
+  function parseTolerancia(tol) {
+    const t = String(tol === undefined || tol === null || tol === "" ? "1%" : tol).trim();
+    if (t.endsWith("%")) return { tipo: "rel", valor: parseFloat(t) / 100 };
+    return { tipo: "abs", valor: parseFloat(t.replace(/^abs:/, "")) };
+  }
+
+  /** ¿Es correcta la respuesta numérica? Devuelve {ok, valor, error}. */
+  function comprobarNumerico(entrada, objetivo, tol) {
+    const valor = parseNumero(entrada);
+    if (!Number.isFinite(valor)) return { ok: false, valor, error: null, invalida: true };
+    const o = typeof objetivo === "number" ? objetivo : parseNumero(objetivo);
+    const t = parseTolerancia(tol);
+    const dif = Math.abs(valor - o);
+    const limite = t.tipo === "rel" && o !== 0 ? Math.abs(o) * t.valor : t.tipo === "rel" ? t.valor : t.valor;
+    return { ok: dif <= limite, valor, error: o !== 0 ? dif / Math.abs(o) : dif, invalida: false };
+  }
+
+  /** Normaliza «V», «Verdadero», «cierto», «F», «falso» a "verdadero" | "falso". */
+  function normalizaVF(x) {
+    const t = String(x).trim().toLowerCase();
+    if (["v", "verdadero", "cierto", "si", "sí", "true"].includes(t)) return "verdadero";
+    if (["f", "falso", "no", "false"].includes(t)) return "falso";
+    return t;
+  }
+
+  /** Compara conjuntos de letras para opción múltiple: «a,c» ≡ «c, a». */
+  function mismasOpciones(elegidas, correctas) {
+    const norm = (x) => Array.from(new Set(String(x).toLowerCase().split(/[,\s;]+/).filter(Boolean))).sort().join(",");
+    return norm(elegidas) === norm(correctas);
+  }
+
+  const LETRAS = "abcdefghijklmnopqrstuvwxyz";
+
+  /** Letras elegidas en una respuesta de opción múltiple: «c, a» → ["c", "a"]. */
+  function letrasElegidas(r) {
+    return Array.from(new Set(String(r || "").toLowerCase().split(/[,\s;]+/).filter(Boolean)));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Almacenamiento local (con tolerancia a que no exista)               */
+  /* ------------------------------------------------------------------ */
+  // Prefijo histórico de las claves: se conserva para no borrar las respuestas ya guardadas.
+  const PREFIJO = "resonancia:ej:" +(typeof location !== "undefined" ? location.pathname : "");
+
+  function leer(id) {
+    try {
+      const v = localStorage.getItem(PREFIJO + ":" + id);
+      return v ? JSON.parse(v) : null;
+    } catch (e) { return null; }
+  }
+  function guardar(id, estado) {
+    try { localStorage.setItem(PREFIJO + ":" + id, JSON.stringify(estado)); } catch (e) { /* sin almacenamiento */ }
+  }
+  function borrarTodo() {
+    try {
+      Object.keys(localStorage).filter((k) => k.startsWith(PREFIJO + ":")).forEach((k) => localStorage.removeItem(k));
+    } catch (e) { /* nada */ }
+  }
+  function todos() {
+    const out = {};
+    try {
+      Object.keys(localStorage).filter((k) => k.startsWith(PREFIJO + ":")).forEach((k) => {
+        out[k.slice(PREFIJO.length + 1)] = JSON.parse(localStorage.getItem(k));
+      });
+    } catch (e) { /* nada */ }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Capa DOM                                                            */
+  /* ------------------------------------------------------------------ */
+  const ETIQUETA = {
+    vf: "Verdadero o falso", opcion: "Test", numerico: "Cálculo", abierta: "Respuesta abierta",
+    programacion: "Programación", investigacion: "Investigación", encuesta: "Reflexión (no evaluada)",
+  };
+  const ICONO = { vf: "✓✗", opcion: "◉", numerico: "∑", abierta: "✎", programacion: "⌘", investigacion: "⌕", encuesta: "☰" };
+
+  function el(tag, props, ...hijos) {
+    const e = document.createElement(tag);
+    if (props) for (const k of Object.keys(props)) {
+      if (k === "class") e.className = props[k];
+      else if (k === "text") e.textContent = props[k];
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), props[k]);
+      else e.setAttribute(k, props[k]);
+    }
+    hijos.flat().forEach((h) => h && e.append(h));
+    return e;
+  }
+
+  function sacar(ej, clase) {
+    const n = ej.querySelector(":scope > ." + clase);
+    if (n) n.remove();
+    return n;
+  }
+
+  function mensaje(zona, tipo, texto) {
+    zona.className = "ej-feedback ej-" + tipo;
+    zona.textContent = texto;
+  }
+
+  function construir(ej, indice) {
+    const tipo = ej.dataset.tipo;
+    if (!ETIQUETA[tipo]) return null;
+    const id = ej.id || "ej-" + indice;
+    ej.id = id;
+    ej.classList.add("ej-activo");
+
+    const pista = sacar(ej, "pista");
+    const solucion = sacar(ej, "solucion");
+    const opciones = sacar(ej, "opciones");
+    const rubrica = sacar(ej, "rubrica");
+    const criterios = sacar(ej, "criterios");
+    const retro = sacar(ej, "retro");
+
+    const cab = el("div", { class: "ej-cabecera" },
+      el("span", { class: "ej-icono", "aria-hidden": "true", text: ICONO[tipo] }),
+      el("span", { class: "ej-tipo", text: "Ejercicio · " + ETIQUETA[tipo] }),
+      el("span", { class: "ej-estado", "aria-live": "polite" }));
+    ej.prepend(cab);
+
+    const zona = el("div", { class: "ej-ui" });
+    const fb = el("div", { class: "ej-feedback", role: "status", "aria-live": "polite" });
+    const botones = el("div", { class: "ej-botones" });
+    const estado = leer(id) || { estado: "pendiente", intentos: 0 };
+
+    const marca = () => {
+      const m = { correcto: "✔ Resuelto", hecho: "✔ Hecho", visto: "Solución vista", enviado: "Guardado", pendiente: "" }[estado.estado] || "";
+      cab.querySelector(".ej-estado").textContent = m;
+      ej.dataset.estado = estado.estado;
+      guardar(id, estado);
+      actualizarProgreso();
+    };
+
+    const revelar = (nodo) => { if (nodo) { nodo.classList.remove("ej-oculto"); nodo.hidden = false; } };
+    [pista, solucion].forEach((n) => { if (n) { n.classList.add("ej-oculto"); n.hidden = true; } });
+
+    const btn = (texto, fn, clase) => el("button", { type: "button", class: "ej-btn " + (clase || ""), onclick: fn, text: texto });
+
+    const btnPista = pista ? btn("Pista", () => { revelar(pista); }) : null;
+    const btnSolucion = solucion ? btn("Ver solución", () => {
+      revelar(solucion);
+      if (estado.estado === "pendiente") estado.estado = "visto";
+      marca();
+    }) : null;
+
+    /* ---------- por tipo ---------- */
+    let comprobar = null;
+    let recoger = () => null;
+
+    if (tipo === "vf") {
+      const grupo = el("div", { role: "radiogroup", "aria-label": "Verdadero o falso", class: "ej-vf" });
+      ["verdadero", "falso"].forEach((v) => {
+        grupo.append(el("label", { class: "ej-opcion" },
+          el("input", { type: "radio", name: id, value: v }), el("span", { text: v === "verdadero" ? "Verdadero" : "Falso" })));
+      });
+      zona.append(grupo);
+      recoger = () => (zona.querySelector("input:checked") || {}).value || null;
+      comprobar = () => {
+        const r = recoger();
+        if (!r) return mensaje(fb, "aviso", "Elige una opción.");
+        estado.intentos++;
+        if (r === normalizaVF(ej.dataset.respuesta)) { estado.estado = "correcto"; mensaje(fb, "ok", "Correcto."); revelar(solucion); }
+        else { mensaje(fb, "mal", "No es correcto. Piénsalo otra vez o pide la pista."); }
+        estado.respuesta = r; marca();
+      };
+    }
+
+    if (tipo === "opcion") {
+      const multiple = ej.dataset.multiple === "true";
+      const items = opciones ? Array.from(opciones.querySelectorAll(":scope > ul > li, :scope > ol > li")) : [];
+      const grupo = el("div", { role: multiple ? "group" : "radiogroup", class: "ej-opciones" });
+      items.forEach((li, i) => {
+        const l = LETRAS[i];
+        const input = el("input", { type: multiple ? "checkbox" : "radio", name: id, value: l });
+        const etiqueta = el("label", { class: "ej-opcion" }, input, el("span", { class: "ej-letra", text: l + ")" }), el("span", { class: "ej-texto" }));
+        while (li.firstChild) etiqueta.querySelector(".ej-texto").append(li.firstChild);
+        grupo.append(etiqueta);
+      });
+      zona.append(grupo);
+      const comentarios = retro ? Array.from(retro.querySelectorAll(":scope > ul > li, :scope > ol > li")) : [];
+      comentarios.forEach((li, i) => { li.prepend(el("strong", { text: LETRAS[i] + ") " })); li.hidden = true; });
+      if (retro) { retro.classList.add("ej-oculto"); retro.hidden = true; }
+      const mostrarRetro = (r) => {
+        if (!retro) return;
+        const elegidas = letrasElegidas(r);
+        comentarios.forEach((li, i) => { li.hidden = !elegidas.includes(LETRAS[i]); });
+        if (elegidas.some((l) => comentarios[LETRAS.indexOf(l)])) revelar(retro);
+      };
+      recoger = () => Array.from(zona.querySelectorAll("input:checked")).map((i) => i.value).join(",") || null;
+      comprobar = () => {
+        const r = recoger();
+        if (!r) return mensaje(fb, "aviso", "Elige una opción.");
+        estado.intentos++;
+        if (mismasOpciones(r, ej.dataset.respuesta)) { estado.estado = "correcto"; mensaje(fb, "ok", "Correcto."); revelar(solucion); }
+        else mensaje(fb, "mal", retro ? "No es correcto. Lee el comentario a tu elección." : "No es correcto. Revisa el razonamiento.");
+        mostrarRetro(r);
+        estado.respuesta = r; marca();
+      };
+    }
+
+    if (tipo === "numerico" || tipo === "programacion") {
+      if (ej.dataset.respuesta !== undefined && ej.dataset.respuesta !== "") {
+        const entrada = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", class: "ej-entrada", "aria-label": "Tu resultado", placeholder: "Tu resultado" });
+        zona.append(el("div", { class: "ej-numero" }, entrada, ej.dataset.unidad ? el("span", { class: "ej-unidad", text: ej.dataset.unidad }) : null));
+        entrada.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); comprobar(); } });
+        recoger = () => entrada.value.trim() || null;
+        comprobar = () => {
+          const r = recoger();
+          if (!r) return mensaje(fb, "aviso", "Escribe un valor numérico.");
+          const c = comprobarNumerico(r, ej.dataset.respuesta, ej.dataset.tol);
+          if (c.invalida) return mensaje(fb, "aviso", "No entiendo ese número. Puedes escribir 0,031 o 3.1e-2.");
+          estado.intentos++; estado.respuesta = r;
+          if (c.ok) { estado.estado = "correcto"; mensaje(fb, "ok", "Correcto."); revelar(solucion); }
+          else mensaje(fb, "mal", "Aún no. Revisa las unidades y los pasos (tolerancia " + (ej.dataset.tol || "1%") + ").");
+          marca();
+        };
+        if (estado.respuesta) entrada.value = estado.respuesta;
+      }
+    }
+
+    if (tipo === "abierta" || tipo === "investigacion" || tipo === "programacion" || tipo === "encuesta") {
+      const necesitaTexto = tipo === "abierta" || tipo === "investigacion" || (tipo === "encuesta" && ej.dataset.texto === "true");
+      if (necesitaTexto) {
+        const ta = el("textarea", { class: "ej-texto-libre", rows: tipo === "investigacion" ? "6" : "4", "aria-label": "Tu respuesta", placeholder: "Escribe aquí tu respuesta (se guarda solo en este navegador)." });
+        ta.value = estado.texto || "";
+        ta.addEventListener("input", () => { estado.texto = ta.value; guardar(id, estado); });
+        zona.append(ta);
+      }
+      const lista = rubrica || criterios;
+      if (lista && tipo !== "encuesta") {
+        const titulo = tipo === "investigacion" ? "Criterios (márcalos cuando los cumplas)" : "Autoevalúate: ¿tu respuesta incluye…?";
+        const caja = el("fieldset", { class: "ej-rubrica" }, el("legend", { text: titulo }));
+        const marcados = estado.rubrica || [];
+        Array.from(lista.querySelectorAll("li")).forEach((li, i) => {
+          const cb = el("input", { type: "checkbox", value: String(i) });
+          cb.checked = marcados.includes(i);
+          cb.addEventListener("change", () => {
+            estado.rubrica = Array.from(caja.querySelectorAll("input:checked")).map((x) => Number(x.value));
+            guardar(id, estado);
+          });
+          const l = el("label", { class: "ej-opcion" }, cb, el("span", { class: "ej-texto" }));
+          while (li.firstChild) l.querySelector(".ej-texto").append(li.firstChild);
+          caja.append(l);
+        });
+        zona.append(caja);
+      }
+      if (tipo !== "programacion" || !comprobar) {
+        comprobar = () => {
+          if (tipo === "encuesta") {
+            const r = recoger();
+            estado.estado = "enviado";
+            mensaje(fb, "ok", "Guardado en este navegador. Puedes cambiarlo cuando quieras.");
+            marca(); return;
+          }
+          const hechos = (estado.rubrica || []).length;
+          const total = (lista ? lista.querySelectorAll("li").length : 0);
+          if (total && hechos < total) return mensaje(fb, "aviso", "Marca todos los puntos cuando los cumplas, o mira la solución modelo.");
+          estado.estado = "hecho"; mensaje(fb, "ok", "Hecho. Compara con la solución modelo si quieres."); marca();
+        };
+      }
+    }
+
+    if (tipo === "encuesta") {
+      const items = opciones ? Array.from(opciones.querySelectorAll("li")) : [];
+      if (items.length) {
+        const grupo = el("div", { role: "radiogroup", class: "ej-opciones" });
+        items.forEach((li, i) => {
+          const input = el("input", { type: "radio", name: id, value: String(i) });
+          input.checked = estado.respuesta === String(i);
+          const l = el("label", { class: "ej-opcion" }, input, el("span", { class: "ej-texto" }));
+          while (li.firstChild) l.querySelector(".ej-texto").append(li.firstChild);
+          grupo.append(l);
+        });
+        zona.prepend(grupo);
+        recoger = () => (zona.querySelector("input[type=radio]:checked") || {}).value || null;
+        const previo = comprobar;
+        comprobar = () => { const r = recoger(); estado.respuesta = r; previo(); };
+      }
+    }
+
+    /* restaurar estado visual */
+    if (estado.respuesta && (tipo === "vf" || tipo === "opcion")) {
+      String(estado.respuesta).split(",").forEach((v) => {
+        const i = zona.querySelector('input[value="' + v + '"]'); if (i) i.checked = true;
+      });
+    }
+
+    if (comprobar) botones.append(btn(tipo === "encuesta" ? "Guardar" : tipo === "abierta" || tipo === "investigacion" ? "He terminado" : "Comprobar", comprobar, "ej-btn-principal"));
+    if (btnPista) botones.append(btnPista);
+    if (btnSolucion) botones.append(btnSolucion);
+    botones.append(btn("Reiniciar", () => {
+      estado.estado = "pendiente"; estado.intentos = 0; delete estado.respuesta; delete estado.rubrica; delete estado.texto;
+      zona.querySelectorAll("input").forEach((i) => { if (i.type === "checkbox" || i.type === "radio") i.checked = false; else i.value = ""; });
+      zona.querySelectorAll("textarea").forEach((t) => (t.value = ""));
+      [pista, solucion, retro].forEach((n) => { if (n) { n.classList.add("ej-oculto"); n.hidden = true; } });
+      fb.className = "ej-feedback"; fb.textContent = ""; marca();
+    }, "ej-btn-sec"));
+
+    ej.append(zona, botones, fb);
+    [retro, pista, solucion].forEach((n) => { if (n) ej.append(n); });
+    marca();
+    return ej;
+  }
+
+  /* ---------- panel de progreso ---------- */
+  let panel = null;
+  function actualizarProgreso() {
+    if (!panel) return;
+    const lista = Array.from(document.querySelectorAll(".ejercicio.ej-activo"));
+    const evaluables = lista.filter((e) => e.dataset.tipo !== "encuesta");
+    const hechos = evaluables.filter((e) => ["correcto", "hecho"].includes(e.dataset.estado)).length;
+    const vistos = evaluables.filter((e) => e.dataset.estado === "visto").length;
+    panel.querySelector(".ej-resumen").textContent =
+      "Tu progreso en esta unidad: " + hechos + " de " + evaluables.length + " ejercicios resueltos" + (vistos ? " (" + vistos + " con la solución vista)" : "") + ".";
+    const barra = panel.querySelector("progress");
+    barra.max = Math.max(evaluables.length, 1); barra.value = hechos;
+  }
+
+  function crearPanel(n) {
+    panel = el("div", { class: "ej-progreso", role: "region", "aria-label": "Progreso de los ejercicios" },
+      el("p", { class: "ej-resumen" }),
+      el("progress", { max: "1", value: "0", "aria-hidden": "true" }),
+      el("p", { class: "ej-nota", text: "Tus respuestas y tu progreso se guardan solo en este navegador. No se envían a ningún sitio." }),
+      el("div", { class: "ej-botones" },
+        el("button", { type: "button", class: "ej-btn ej-btn-sec", text: "Descargar mis respuestas", onclick: () => {
+          const blob = new Blob([JSON.stringify({ pagina: location.pathname, fecha: new Date().toISOString(), respuestas: todos() }, null, 2)], { type: "application/json" });
+          const a = el("a", { href: URL.createObjectURL(blob), download: "juliado-respuestas.json" }); a.click();
+        } }),
+        el("button", { type: "button", class: "ej-btn ej-btn-sec", text: "Borrar mis respuestas", onclick: () => {
+          if (confirm("¿Borrar todas tus respuestas y tu progreso en esta página?")) { borrarTodo(); location.reload(); }
+        } })));
+    const primero = document.querySelector(".ejercicio.ej-activo");
+    const hueco = document.querySelector("#quarto-document-content h2, main h2");
+    (hueco || primero).before(panel);
+  }
+
+  function iniciar() {
+    const lista = Array.from(document.querySelectorAll(".ejercicio"));
+    if (!lista.length) return;
+    lista.forEach((e, i) => construir(e, i + 1));
+    crearPanel(lista.length);
+    actualizarProgreso();
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+    else iniciar();
+  }
+
+  if (typeof globalThis !== "undefined" && globalThis.__EJ_TEST__) {
+    globalThis.__EJ_EXPORTS__ = { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas };
+  }
+})();
+
+</script>
+
+
+
+
+</body></html>

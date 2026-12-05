@@ -100,7 +100,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-b18382ccc856cb8d5233d2965eb1a67c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-f07746b528e3999cb87a87f18ca9a457.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -198,6 +198,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="../../j3-computacion/index.html"> 
 <span class="menu-text">J3 · Computación científica</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../j4-neuromind/index.html"> 
+<span class="menu-text">J4 · Un motor de EEG por dentro</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -418,6 +422,23 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../../j3-computacion/j3-9-grafos/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">J3.9 · Grafos y algoritmos (opcional)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j4-neuromind/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J4 · Un motor de EEG por dentro</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j4-neuromind/j4-1-metodo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J4.1 · El mapa y el método</span></a>
   </div>
 </li>
       </ul>
@@ -910,7 +931,7 @@ Figura&nbsp;2: Procesar un día de registros (8,64 millones de muestras) con cua
 </main> <!-- /main -->
 <script>
 // Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
-// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1, J2 o J3) cuya
+// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
 // carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
 (() => {
   const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
@@ -919,7 +940,7 @@ Figura&nbsp;2: Procesar un día de registros (8,64 millones de muestras) con cua
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return false;
     const dir = u.pathname.replace(/index\.html$/, "");
-    return /\/j[123]-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
+    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
   });
   if (!nivel) return;
   for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
