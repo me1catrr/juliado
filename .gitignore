@@ -19,6 +19,7 @@ __pycache__/
 
 # --- Claude Code: ajustes personales (los del proyecto sí se versionan) ---
 .claude/settings.local.json
+.claude/launch.json
 
 /.luarc.json
 _capturas/
