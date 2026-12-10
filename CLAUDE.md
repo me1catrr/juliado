@@ -6,12 +6,29 @@ computación científica con Julia. Responsable único: Rafael Castro Triguero
 (GitHub `me1catrr`). Se publica en https://me1catrr.github.io/juliado/.
 
 Tres niveles en la raíz: `j1-esencial/` (J1.1–J1.8), `j2-datos/` (J2.1–J2.8) y
-`j3-computacion/` (J3.1–J3.9). Hay un cuarto nivel, J4, que se trabaja solo en local:
-véase «Nivel J4» al final.
+`j3-computacion/` (J3.1–J3.9).
 
 Es un proyecto independiente: las páginas hablan solo de JuliaDo y no enlazan ni remiten
 a otros cursos o sitios del autor (Resonancia, matematicado, ClaudeDo). Si una unidad
 necesita teoría, se resume en la propia unidad o se cita bibliografía.
+
+## Trabajo en varios equipos
+El responsable trabaja en varios Mac (despacho, portátil, casa). GitHub es la fuente de verdad
+de `main`; cada equipo tiene su clon en `~/Proyectos/juliado`.
+- **Al empezar.** El hook `SessionStart` (`.claude/hooks/comprobar-sincronizacion.sh`) hace
+  `git fetch` e informa. Si la copia va por detrás, tiene commits sin subir o cambios sin
+  commit, díselo al usuario antes de editar nada y propón cómo resolverlo.
+- **Memoria.** Lo que haya que recordar del proyecto se escribe en `_plan/ESTADO.md`, no en la
+  memoria automática de Claude, que es local de cada equipo.
+- **Al cerrar.** Actualiza `_plan/ESTADO.md`, propón el commit y recuerda que, antes de
+  cambiar de equipo, hace falta el push (que sigue requiriendo petición explícita).
+- **Satélite en iCloud.** Lo que Git no lleva pero debe estar en todos los equipos vive en
+  `iCloud Drive/Claude/juliado/` y se enlaza desde aquí: `docs/` (apuntes de consulta) y
+  `_bandeja.md` (ideas apuntadas desde el iPhone o el iPad). Al empezar una sesión, si
+  `_bandeja.md` tiene entradas, resúmelas y propón dónde llevarlas (`_plan/ESTADO.md`,
+  `temario.yml`…); vacía solo las que el usuario dé por tramitadas.
+- **Lo que no sale de su equipo.** `datos/privados/` no va a iCloud ni a GitHub; `_capturas/`
+  se regenera con las pruebas.
 
 ## Fuente de verdad
 `temario.yml` define identificadores, títulos, carpetas, prerrequisitos, perfiles y
@@ -113,12 +130,6 @@ cuando el usuario lo pida; cita título y página; no enlaces ni copies los PDF.
   `_variables.yml` (`revision.fecha` y `revision.claude-code`) en el mismo commit.
   La versión es la de la sesión (`/status`), que en la extensión de VS Code puede no
   coincidir con `claude --version`. `creacion` no se toca. Lo muestra el colofón de la portada.
-
-## Nivel J4 (solo en local)
-J4 · EEG en Julia vive en la rama **local** `j4`, que no se sube a GitHub ni se publica
-(decisión del autor del 5-12-2026). Sus reglas están en el CLAUDE.md de esa rama. En `main`
-no hay nada de J4: no añadas sus ficheros aquí ni hagas push de la rama `j4`. Para unir
-`main` y `j4` hace falta la autorización expresa del autor.
 
 ## Comandos útiles
 - Vista previa: `quarto preview`

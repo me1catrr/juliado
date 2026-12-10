@@ -1,6 +1,22 @@
 # Estado de la vía J (Julia para ingeniería)
 
-Última actualización: 2026-10-26 (fin de sesión).
+Última actualización: 2026-12-10 (inicio del Proyecto JuliaDo). Las secciones posteriores a
+«Puesta al día» son del 26-10-2026: contrástalas con `git log` antes de fiarte de ellas.
+
+## Puesta al día (10-12-2026)
+Hecho desde el 26-10-2026, según el historial de Git:
+- **Sitio autónomo (2 y 3-11):** la vía J se separó de Resonancia como sitio Quarto propio;
+  el paquete `Resonancia.jl` pasó a llamarse `JuliaDo.jl` (ahora en 0.9.0); nuevo diseño
+  visual, portada sin itinerarios y colofón de créditos de Claude Code.
+- **J3.6 (EDO)** existe y `OrdinaryDiffEq` ya está en `Project.toml`: lo que más abajo figura
+  como pendiente de J3.6 está superado. Todas las unidades de J3 siguen en `estado: borrador`.
+- **J4 no forma parte de JuliaDo** (decisión del autor, 10-12-2026). Se retiró de `main` el
+  5-12-2026 y no se contempla en este proyecto.
+- **Trabajo en varios equipos (10-12-2026):** hook de sincronización al empezar, satélite en
+  `iCloud Drive/Claude/juliado/` (`docs/` y `_bandeja.md`) y rutina de cierre; ver CLAUDE.md.
+
+Siguiente paso propuesto: revisar este documento contra el estado real de cada unidad y
+decidir la ruta hacia `estado: revisado`.
 
 ## Formato adoptado
 Unidades de 60, 90 o 120 min (plantilla de `CLAUDE.md`): objetivos, teoría en 4–5 píldoras, práctica
