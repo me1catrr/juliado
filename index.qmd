@@ -21,12 +21,58 @@ via: J
 
 ::: {.hoy-sesiones}
 
+::: {.hoy-tarjeta data-sesion="J1.1.3"}
+[Continuar aprendiendo · día 1 de 7]{.hoy-rotulo}
+
+[J1.1.3]{.hoy-id} [Del REPL al script]{.hoy-titulo}
+
+[[J1]{.punto .punto-j1} Julia esencial · 25 min · [Empieza por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Convertir lo que pruebas en el REPL en un script que se ejecuta con su entorno y se reutiliza como función.]{.hoy-objetivo}
+
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+using JuliaDo
+r = leer_brainvision("datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+size(r.datos, 2), r.fs   # (31, 500.0): canales y Hz
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 5]{.fase} [Verificar 5]{.fase}
+
+[Empezar la sesión →](j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J1.1.3")`]{.hoy-al-terminar}
+:::
+
+::: {.hoy-tarjeta data-sesion="J1.2.2"}
+[Continuar aprendiendo · día 2 de 7]{.hoy-rotulo}
+
+[J1.2.2]{.hoy-id} [Project.toml, Manifest.toml y reproducibilidad]{.hoy-titulo}
+
+[[J1]{.punto .punto-j1} Julia esencial · 25 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Saber qué guardan `Project.toml` y `Manifest.toml`, y con qué versión exacta se obtuvo un resultado.]{.hoy-objetivo}
+
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+using TOML
+m = TOML.parsefile("Manifest.toml")
+m["julia_version"], length(m["deps"])   # ("1.12.3", 367)
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 5]{.fase} [Verificar 5]{.fase}
+
+[Continuar →](j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J1.2.2")`]{.hoy-al-terminar}
+:::
+
 ::: {.hoy-tarjeta data-sesion="J1.5.1"}
-[Continuar aprendiendo]{.hoy-rotulo}
+[Continuar aprendiendo · día 3 de 7]{.hoy-rotulo}
 
 [J1.5.1]{.hoy-id} [Dimensiones de una señal EEG]{.hoy-titulo}
 
-[[J1]{.punto .punto-j1} Julia esencial · 30 min · [Empieza por aquí.]{.hoy-estado}]{.hoy-detalle}
+[[J1]{.punto .punto-j1} Julia esencial · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Leer un EEG, extraer un canal y un instante, y explicar por qué se guarda como muestras × canales.]{.hoy-objetivo}
 
 [Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
 
@@ -38,15 +84,41 @@ size(r.datos)          # (15000, 31): muestras × canales
 
 [Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
 
-[Empezar la sesión →](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J1.5.1")`]{.hoy-al-terminar}
+[Continuar →](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J1.5.1")`]{.hoy-al-terminar}
+:::
+
+::: {.hoy-tarjeta data-sesion="J1.8.1"}
+[Continuar aprendiendo · día 4 de 7]{.hoy-rotulo}
+
+[J1.8.1]{.hoy-id} [Un tipo para tu registro de EEG]{.hoy-titulo}
+
+[[J1]{.punto .punto-j1} Julia esencial · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Definir un tipo `RegistroEEG` que no se pueda construir mal y funciones que Julia elige por tipo.]{.hoy-objetivo}
+
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+struct Canal
+    nombre::String
+    fs::Float64
+end
+Canal("Oz", 500)       # Canal("Oz", 500.0)
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
+
+[Continuar →](j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J1.8.1")`]{.hoy-al-terminar}
 :::
 
 ::: {.hoy-tarjeta data-sesion="J2.2.1"}
-[Continuar aprendiendo]{.hoy-rotulo}
+[Continuar aprendiendo · día 5 de 7]{.hoy-rotulo}
 
 [J2.2.1]{.hoy-id} [Una semana de actigrafía con DataFrames]{.hoy-titulo}
 
 [[J2]{.punto .punto-j2} Datos y estadística · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Leer una semana de actigrafía, resumirla por días con DataFrames y comprobar las fechas.]{.hoy-objetivo}
 
 [Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
 
@@ -62,12 +134,36 @@ size(a)                # (10080, 5): una semana de epochs de 60 s
 [Continuar →](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J2.2.1")`]{.hoy-al-terminar}
 :::
 
-::: {.hoy-tarjeta data-sesion="J3.8.1"}
-[Continuar aprendiendo]{.hoy-rotulo}
+::: {.hoy-tarjeta data-sesion="J3.2.3"}
+[Continuar aprendiendo · día 6 de 7]{.hoy-rotulo}
 
-[J3.8.1]{.hoy-id} [El espectro de un EEG]{.hoy-titulo}
+[J3.2.3]{.hoy-id} [Pruebas que vigilan tu análisis]{.hoy-titulo}
 
 [[J3]{.punto .punto-j3} Computación científica · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Escribir con `Test` las propiedades que debe cumplir una función de tu análisis.]{.hoy-objetivo}
+
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+using Test
+0.1 + 0.2 == 0.3       # false: redondeo en coma flotante
+@test 0.1 + 0.2 ≈ 0.3  # Test Passed
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
+
+[Continuar →](j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J3.2.3")`]{.hoy-al-terminar}
+:::
+
+::: {.hoy-tarjeta data-sesion="J3.8.4"}
+[Continuar aprendiendo · día 7 de 7]{.hoy-rotulo}
+
+[J3.8.4]{.hoy-id} [El espectro de un EEG]{.hoy-titulo}
+
+[[J3]{.punto .punto-j3} Computación científica · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Estimar el espectro de un canal con Welch, encontrar el alfa y la red, y comprobarlo con Parseval.]{.hoy-objetivo}
 
 [Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
 
@@ -80,7 +176,7 @@ freq(p)[argmax(power(p))]                         # 10.0 Hz: el ritmo alfa
 
 [Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
 
-[Continuar →](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J3.8.1")`]{.hoy-al-terminar}
+[Continuar →](j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J3.8.4")`]{.hoy-al-terminar}
 :::
 
 :::
@@ -88,12 +184,16 @@ freq(p)[argmax(power(p))]                         # 10.0 Hz: el ritmo alfa
 ::: {.hoy-lado}
 
 ::: {.hoy-bloque .hoy-etapa}
-[Etapa 1 · Señales y datos de investigación]{.hoy-bloque-tit}
+[Primera semana · señales, datos y código verificable]{.hoy-bloque-tit} [[Mapa completo →](mapa.qmd)]{.hoy-bloque-mas}
 
 ::: {.mi-progreso .hoy-lista}
-1. [[J1]{.punto .punto-j1} [J1.5.1]{.hoy-lista-id} Dimensiones de una señal EEG](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){data-sesion="J1.5.1"}
-2. [[J2]{.punto .punto-j2} [J2.2.1]{.hoy-lista-id} Una semana de actigrafía](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){data-sesion="J2.2.1"}
-3. [[J3]{.punto .punto-j3} [J3.8.1]{.hoy-lista-id} El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){data-sesion="J3.8.1"}
+1. [[J1]{.punto .punto-j1} [J1.1.3]{.hoy-lista-id} Del REPL al script](j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.qmd){data-sesion="J1.1.3"}
+2. [[J1]{.punto .punto-j1} [J1.2.2]{.hoy-lista-id} Project y Manifest](j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.qmd){data-sesion="J1.2.2"}
+3. [[J1]{.punto .punto-j1} [J1.5.1]{.hoy-lista-id} Dimensiones de una señal EEG](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){data-sesion="J1.5.1"}
+4. [[J1]{.punto .punto-j1} [J1.8.1]{.hoy-lista-id} Un tipo para tu registro de EEG](j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.qmd){data-sesion="J1.8.1"}
+5. [[J2]{.punto .punto-j2} [J2.2.1]{.hoy-lista-id} Una semana de actigrafía](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){data-sesion="J2.2.1"}
+6. [[J3]{.punto .punto-j3} [J3.2.3]{.hoy-lista-id} Pruebas que vigilan tu análisis](j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.qmd){data-sesion="J3.2.3"}
+7. [[J3]{.punto .punto-j3} [J3.8.4]{.hoy-lista-id} El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.qmd){data-sesion="J3.8.4"}
 :::
 :::
 
@@ -148,7 +248,7 @@ del repositorio.
 ```{=html}
 <script>
 // Portada de una pantalla: escala el contenido (todo va en em) para que quepa en el alto
-// disponible, entre 0,72 y 1,5 (0,68 en modo compacto); si ni así cabe, se desplaza en vez de cortarse.
+// disponible, entre 0,72 y 1,5 (0,64 en modo compacto); si ni así cabe, se desplaza en vez de cortarse.
 // Mismo método que la portada de ClaudeDo. En móvil estrecho, desplazamiento normal.
 (() => {
   const pz = document.querySelector(".portada-hoy");
@@ -159,7 +259,7 @@ del repositorio.
   };
   const necesita = () => {
     // Lo que ocupa cada bloque, contando lo que desborda su casilla de la rejilla.
-    const r = [...pz.children, ...pz.querySelectorAll(".hoy-lado > *, .hoy-tarjeta:not([hidden]) > *")].map((c) => { const x = c.getBoundingClientRect(); return { top: x.top, bottom: x.top + Math.max(x.height, c.scrollHeight) }; });
+    const r = [...pz.children, ...pz.querySelectorAll(".hoy-lado > *, .hoy-tarjeta:not([hidden]) > *")].filter((c) => c.getClientRects().length).map((c) => { const x = c.getBoundingClientRect(); return { top: x.top, bottom: x.top + Math.max(x.height, c.scrollHeight) }; });
     const cs = getComputedStyle(pz);
     return Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top))
       + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
@@ -177,7 +277,7 @@ del repositorio.
       if (ratio < 1) f *= Math.min(ratio, 0.99);
       else if (ratio > 1.06 && f < 1.5) f = Math.min(1.5, f * Math.min(ratio, 1.1) * 0.99);
       else break;
-      f = Math.max(pz.classList.contains("hoy-compacta") ? 0.68 : 0.72, Math.min(1.5, f));
+      f = Math.max(pz.classList.contains("hoy-compacta") ? 0.64 : 0.72, Math.min(1.5, f));
     }
     // Ventana muy baja: antes de desplazar, se ocultan los detalles secundarios.
     if (necesita() > pz.clientHeight + 1 && !pz.classList.contains("hoy-compacta")) {

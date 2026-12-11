@@ -785,13 +785,15 @@ body.hoy main.content { max-width: none; padding-bottom: 0; grid-column: screen-
 .hoy-empieza { font-size: .72em; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #fff; margin-right: .6em; }
 .hoy-empieza-nota { font-size: .8em; color: #b5d8c3; }
 .hoy-empieza-nota code { color: #e6f6ec !important; background: rgba(255, 255, 255, .1) !important; font-size: .95em; }
-.hoy-tarjeta > p:nth-of-type(4) { margin-top: .5em; }
+.hoy-tarjeta > p:nth-of-type(5) { margin-top: .5em; }
+.hoy-objetivo { display: block; font-size: 1.08em; line-height: 1.45; color: #eef8f1; max-width: 36em; }
+.hoy-objetivo code { color: #fff !important; background: rgba(255, 255, 255, .12) !important; }
 /* El bloque «Empieza aquí»: código real de la sesión, con el botón Copiar de Quarto */
 .hoy-tarjeta div.sourceCode {
   margin: 0 !important; background: #0b1510 !important; border: 1px solid rgba(255, 255, 255, .14) !important;
   border-left: .28em solid var(--julia-morado) !important; border-radius: 0 .6em .6em 0;
 }
-.hoy-tarjeta div.sourceCode pre.sourceCode { font-size: .82em !important; line-height: 1.65; padding: .75em 1em; color: #e3efe7; }
+.hoy-tarjeta div.sourceCode pre.sourceCode { font-size: .88em !important; line-height: 1.65; padding: .75em 1em; color: #e3efe7; }
 .hoy-tarjeta div.sourceCode code span { color: #e3efe7; }
 .hoy-tarjeta div.sourceCode code span.co { color: #8fb7a0; font-style: normal; }
 .hoy-tarjeta div.sourceCode code span.st { color: #9fe0b5; }
@@ -820,7 +822,7 @@ a.hoy-boton:focus-visible { outline: 3px solid #a7e8c0; outline-offset: 2px; }
 .hoy-lista ol { margin: 0; padding: 0 !important; list-style: none; counter-reset: etapa; }
 .hoy-lista li { counter-increment: etapa; }
 .hoy-lista li > a {
-  display: flex; align-items: center; gap: .3em; min-height: 2.6em; padding: .3em .5em .3em 2.3em; position: relative;
+  display: flex; align-items: center; gap: .3em; min-height: 2.1em; padding: .2em .5em .2em 2.3em; position: relative;
   border-radius: .55em; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: .93em; line-height: 1.25;
 }
 .hoy-lista li > a::before {
@@ -870,6 +872,16 @@ body.quarto-dark .necesidad-form button { color: #06140c; }
 .hoy-pie-actual { font-weight: 700; color: var(--verde-600); }
 body.hoy .creditos { max-width: 76em; margin: 2rem auto 1rem; border-top: 0; padding-top: 0; font-size: .8rem; color: var(--texto-tenue); }
 
+/* Escritorio: la tarjeta comparte fila con la semana y «Resolver una necesidad» sube bajo
+   la tarjeta, junto a «Julia al día»; así las dos columnas quedan equilibradas y la tarjeta
+   no se estira con hueco vacío. */
+@media (min-width: 900px) {
+  .portada-hoy { grid-template-areas: "cab cab" "hoy etapa" "necesidad aldia" "pie pie"; grid-template-rows: auto auto auto auto; }
+  .hoy-lado { display: contents; }
+  .hoy-lado > .hoy-etapa { grid-area: etapa; }
+  .hoy-lado > .hoy-necesidad { grid-area: necesidad; }
+  .hoy-lado > .hoy-al-dia { grid-area: aldia; }
+}
 /* Tableta vertical: una columna, sigue cabiendo gracias a --ajuste */
 @media (max-width: 899.98px) {
   .portada-hoy { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "hoy" "lado" "pie"; grid-template-rows: auto auto auto auto; }
@@ -979,3 +991,74 @@ details.receta-como ol { margin: .5rem 0 .4rem; padding-left: 1.3rem; }
   .hoy-lista-id { display: none; }
   .hoy-lista .prog-chip { font-size: .66em; padding-inline: .45em; }
 }
+
+/* -----------------------------------------------------------------------------
+ * Mapa del itinerario (mapa.qmd): 125 píldoras, sesiones disponibles y previstas
+ * -------------------------------------------------------------------------- */
+.mapa-leyenda > p { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .9rem; color: var(--texto-suave); }
+.mapa-l-disponible { color: var(--sitio-acento); font-weight: 600; }
+.mapa-resumen { font-size: 1.05rem; margin: .4rem 0 1.4rem; }
+.mapa-nivel h2 { display: flex; align-items: center; gap: .55rem; border: 0; margin-top: 2rem; }
+.mapa-unidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem; }
+.mapa-unidad { border: 1px solid var(--borde); border-top: .2rem solid var(--punto, var(--borde-fuerte)); border-radius: var(--radio-s); background: var(--sup); padding: .7rem .9rem .5rem; }
+.mapa-nivel.nivel-j1 .mapa-unidad { --punto: var(--punto-j1); }
+.mapa-nivel.nivel-j2 .mapa-unidad { --punto: var(--punto-j2); }
+.mapa-nivel.nivel-j3 .mapa-unidad { --punto: var(--punto-j3); }
+.mapa-unidad h3 { font-size: .98rem; margin: 0 0 .45rem; line-height: 1.3; }
+.mapa-unidad h3 a { color: var(--tinta); text-decoration: none; }
+.mapa-unidad h3 a:hover { color: var(--sitio-acento); }
+.mapa-uid, .mapa-pid { font-family: var(--bs-font-monospace, ui-monospace, monospace); font-size: .8em; color: var(--texto-tenue); margin-right: .25rem; }
+.mapa-unidad ol { list-style: none; margin: 0; padding: 0; }
+.mapa-unidad li { font-size: .86rem; line-height: 1.35; padding: .22rem 0 .22rem 1.2rem; position: relative; }
+.mapa-unidad li::before { position: absolute; left: 0; top: .2rem; }
+.mapa-unidad li a { text-decoration: none; }
+.mapa-prevista::before { content: "○"; color: var(--texto-tenue); }
+.mapa-prevista a { color: var(--texto-suave); }
+.mapa-prevista a:hover { color: var(--sitio-acento); }
+.mapa-disponible::before { content: "●"; color: var(--sitio-acento); }
+.mapa-disponible a { color: var(--tinta); font-weight: 600; }
+.mapa-disponible a:hover { color: var(--sitio-acento); }
+.mapa-disponible .mapa-pid { color: var(--sitio-acento); }
+.mapa-min { font-weight: 400; font-size: .8em; color: var(--texto-tenue); white-space: nowrap; }
+.mapa-unidad code { font-size: .92em; background: none; padding: 0; color: inherit; }
+
+/* -----------------------------------------------------------------------------
+ * Laboratorio: índice de ejemplos y ficha de cada ejemplo
+ * -------------------------------------------------------------------------- */
+.lab-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; margin: 1.2rem 0 2rem; }
+.lab-tarjeta { border: 1px solid var(--borde); border-top: .25rem solid var(--punto-lab); border-radius: var(--radio); background: var(--sup); padding: 1rem 1.2rem .6rem; box-shadow: var(--sombra); }
+.lab-tarjeta h3 { margin: .3rem 0 .5rem; font-size: 1.15rem; border: 0; }
+.lab-tarjeta h3 a { color: var(--tinta); text-decoration: none; }
+.lab-tarjeta h3 a:hover { color: var(--sitio-acento); }
+.lab-tema { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--julia-azul-texto); }
+.lab-requiere, .lab-datos, .lab-evidencia { font-size: .85rem; color: var(--texto-suave); }
+.lab-ficha > p { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: baseline; padding: .55rem .9rem; border: 1px solid var(--borde); border-left: .3rem solid var(--punto-lab); border-radius: 0 var(--radio-s) var(--radio-s) 0; background: var(--sup-2); margin: 0 0 1.4rem; }
+.portada-hoy.hoy-compacta .hoy-objetivo { display: none; }
+.portada-hoy.hoy-compacta .hoy-lista li > a { min-height: 1.8em; padding-block: .1em; }
+
+/* -----------------------------------------------------------------------------
+ * Anchura de sesiones y ejemplos del Laboratorio en pantallas intermedias
+ * (iPad apaisado, portátiles de 13"): sin columna de margen, el cuerpo ocupa el
+ * ancho disponible (hasta 62rem) y las referencias marginales pasan al texto.
+ * -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  body.sesion #quarto-content, body.laboratorio-ejemplo #quarto-content,
+  body.sesion main.content.page-columns, body.laboratorio-ejemplo main.content.page-columns,
+  body.sesion main.content .page-columns, body.laboratorio-ejemplo main.content .page-columns {
+    grid-template-columns:
+      [screen-start] minmax(1.5rem, 1fr)
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0, 62rem)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset] minmax(1.5rem, 1fr)
+      [screen-end] !important;
+  }
+  body.sesion #quarto-margin-sidebar, body.laboratorio-ejemplo #quarto-margin-sidebar { display: none; }
+  body.sesion main .column-margin, body.laboratorio-ejemplo main .column-margin,
+  body.sesion main aside, body.laboratorio-ejemplo main aside {
+    grid-column: body-content-start / body-content-end !important; float: none; width: auto;
+    margin: .4rem 0 1rem; padding: .35rem .8rem; font-size: .84rem; color: var(--texto-suave);
+    border-left: .2rem solid var(--borde-fuerte); background: var(--sup-2);
+  }
+  body.sesion main .no-row-height, body.laboratorio-ejemplo main .no-row-height { height: auto !important; margin-bottom: 1rem !important; }
+}
+/* Pies de figura y de tabla con la tipografía del texto, aunque estén dentro de una salida */
+.cell-output figcaption, .cell-output .figure-caption, figure figcaption, .quarto-float-caption { font-family: var(--bs-body-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif); }
