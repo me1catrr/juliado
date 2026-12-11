@@ -494,6 +494,8 @@ function navegacion(d, vias, niveles, unidades)
         if !any(u -> u["via"] == v["id"] && get(u, "en_portada", false) == true, unidades)
             println(io, "        - text: ", en_raiz(v) ? "Biblioteca" : "Vista general")
             println(io, "          href: ", v["ruta"])
+            # El mapa del itinerario (mapa.qmd) se lee de temario.yml y de las píldoras al compilar.
+            en_raiz(v) && println(io, "        - text: Mapa del itinerario\n          href: mapa.qmd")
         end
         if haskey(v, "niveles")
             for n in niveles

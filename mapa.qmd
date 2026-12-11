@@ -1,0 +1,63 @@
+---
+title: "Mapa del itinerario"
+subtitle: "Todo lo que puedes llegar a estudiar: 125 píldoras, y las sesiones que ya están listas"
+toc: false
+page-layout: full
+engine: julia
+execute:
+  echo: false
+  warning: false
+body-classes: mapa-pagina
+---
+
+```{julia}
+#| include: false
+using YAML
+temario = YAML.load_file("temario.yml")
+niveles = temario["vias"][1]["niveles"]
+sesiones = Dict(s["id"] => (s, u) for n in niveles for u in n["unidades"] for s in get(u, "sesiones", []))
+esc(s) = replace(s, "&" => "&amp;", "<" => "&lt;", ">" => "&gt;")
+codigo(s) = replace(replace(esc(s), r"`([^`]+)`" => s"<code>\1</code>"), r"\*([^*]+)\*" => s"<em>\1</em>")
+function pildoras(n, u)
+    f = joinpath(n["carpeta"], u["slug"], "index.qmd")
+    [(m[1], strip(m[2]), m[3]) for m in eachmatch(r"^### (J\d\.\d+\.\d+) (.+?) \{#([\w-]+)\}"m, read(f, String))]
+end
+total = sum(length(pildoras(n, u)) for n in niveles for u in n["unidades"])
+```
+
+Cada unidad de la [Biblioteca](aprender.qmd) se divide en píldoras de teoría. De cada píldora
+puede salir una **sesión** de 15 a 30 minutos (Comprender, Ejecutar, Experimentar, Verificar).
+Las sesiones se escriben conforme avanzas, no todas de antemano: este mapa te deja ver desde el
+principio todo el camino posible.
+
+::: {.mapa-leyenda}
+[● Sesión disponible]{.mapa-l-disponible} [○ Prevista: de momento, solo la píldora de teoría]{.mapa-l-prevista}
+:::
+
+```{julia}
+#| output: asis
+let io = IOBuffer()
+    nses = length(sesiones)
+    println(io, "<p class=\"mapa-resumen\"><strong>$(total)</strong> píldoras · <strong>$(nses)</strong> sesiones disponibles · $(total - nses) previstas</p>")
+    for n in niveles
+        println(io, "<section class=\"mapa-nivel nivel-$(lowercase(n["id"]))\">")
+        println(io, "<h2 id=\"mapa-$(lowercase(n["id"]))\"><span class=\"punto punto-$(lowercase(n["id"]))\">$(n["id"])</span> $(esc(n["titulo"]))</h2>")
+        println(io, "<div class=\"mapa-unidades\">")
+        for u in n["unidades"]
+            base = "$(n["carpeta"])/$(u["slug"])/"
+            println(io, "<div class=\"mapa-unidad\"><h3><a href=\"$(base)index.html\"><span class=\"mapa-uid\">$(u["id"])</span> $(esc(u["titulo"]))</a></h3><ol>")
+            for (id, tit, ancla) in pildoras(n, u)
+                if haskey(sesiones, id)
+                    s, _ = sesiones[id]
+                    println(io, "<li class=\"mapa-disponible\"><a href=\"$(base)sesiones/$(s["slug"]).html\"><span class=\"mapa-pid\">$id</span> $(esc(s["titulo"])) <span class=\"mapa-min\">$(s["minutos"]) min</span></a></li>")
+                else
+                    println(io, "<li class=\"mapa-prevista\"><a href=\"$(base)index.html#$(ancla)\"><span class=\"mapa-pid\">$id</span> $(codigo(tit))</a></li>")
+                end
+            end
+            println(io, "</ol></div>")
+        end
+        println(io, "</div></section>")
+    end
+    println("```{=html}\n", String(take!(io)), "```")
+end
+```
