@@ -87,21 +87,37 @@ publicado) y `verificado` (versión de Julia con la que se comprobó).
   para código, REPL y resultados (`--codigo-fuente` en `styles.css`).
 - La portada «Hoy» (`index.qmd`, `.portada-hoy`) cabe en una pantalla y se autoajusta a la
   ventana (`--ajuste` y `.hoy-compacta`, script al final de `index.qmd`): tarjeta de la
-  sesión con su bloque «Empieza aquí», `.hoy-lado` (Etapa 1, «Resolver una necesidad»,
-  `.hoy-al-dia`) y `.hoy-pie`. Las salidas de «Empieza aquí» son reales: compruébalas si
+  sesión con su objetivo y su bloque «Empieza aquí», la primera semana, «Resolver una
+  necesidad», `.hoy-al-dia` y `.hoy-pie`. Las salidas de «Empieza aquí» son reales: compruébalas si
   cambian los datos. La Biblioteca (índice de unidades) está en `aprender.qmd`.
+- Sesiones y Laboratorio en pantallas intermedias (768–1279 px): sin columna de margen, el
+  cuerpo ocupa el ancho y las referencias pasan al texto (`styles.css`).
 - Modo claro y oscuro: `marca.scss` y `marca-oscuro.scss`; en `styles.css` el modo oscuro
   (`body.quarto-dark`) solo cambia variables.
-- Sesiones de 30 minutos: `<unidad>/sesiones/<slug>.qmd`, declaradas en `temario.yml`
-  (`sesiones:`) y en `JuliaDo.SESIONES`. El registro común a los equipos lo llevan
-  `hecho`, `comprendida`, `hoy`, `progreso` y `deshacer` (`JuliaDo.jl/src/progreso.jl`):
+- Sesiones (15–30 min, Comprender · Ejecutar · Experimentar · Verificar):
+  `<unidad>/sesiones/<slug>.qmd`, declaradas en `temario.yml` (`sesiones:`) y en
+  `JuliaDo.SESIONES`, en el mismo orden (lo comprueba `generar_estructura.jl --comprobar`).
+  Cada sesión nace de una píldora y lleva **su mismo identificador** (la sesión de la píldora
+  J3.8.4 es J3.8.4). Se escriben conforme avanza el aprendizaje, no por adelantado; el pie
+  `.siguiente` las encadena en el orden del temario. `mapa.qmd` lee `temario.yml` y las
+  píldoras al compilar y marca cuáles tienen sesión.
+- Progreso: `hecho`, `comprendida`, `hoy`, `progreso` y `deshacer` (`JuliaDo.jl/src/progreso.jl`):
   un fichero de eventos por equipo en `iCloud Drive/Claude/juliado/progreso/`, nunca en el
-  repositorio. En la web, `recursos/js/progreso.js` (claves `juliado:v1:…`, insertado por
-  `scripts/progreso.lua`) es solo una comodidad de cada navegador.
-- «¿Cómo hago…?» (`necesidades.qmd`): recetas breves, ejecutables y verificables, ligadas
-  a un problema real y añadidas solo cuando aparece (formato en la propia página).
-- «Julia al día» (`al-dia/novedades.yml`): solo hechos con fuente primaria enlazada y
-  contrastada; incluye paquetes y recursos de formación por descubrir.
+  repositorio; tolera copias en conflicto, ficheros dañados y ficheros aún sin descargar. En la
+  web, `recursos/js/progreso.js` (claves `juliado:v1:…`, insertado por `scripts/progreso.lua`)
+  es solo una comodidad de cada navegador. Sin servidores, bases de datos ni dependencias.
+- Copia de seguridad: `sh scripts/copia.sh` (repositorio con `git bundle` y registro de
+  progreso, verificados, en `iCloud Drive/Claude/juliado/copias/<fecha>/`; conserva 10).
+- «¿Cómo hago…?» (`necesidades.qmd`): recetas **independientes** (cada bloque carga sus
+  paquetes y datos) con Problema, código, Resultado esperado, Por qué, Limitaciones,
+  referencia y enlace; añadidas solo cuando aparece un problema real. El buscador
+  (`recursos/js/necesidad.js`, compartido con la portada) admite raíces y sinónimos.
+- Laboratorio (`laboratorio/`): ejemplos autocontenidos que reproducen un patrón de los
+  códigos de investigación con datos sintéticos y terminan en una verificación numérica.
+  No es un motor de análisis ni duplica los de los proyectos de investigación.
+- «Julia al día» (`al-dia/novedades.yml`): cada ficha con fecha, autoría, fuente primaria,
+  utilidad y `nivel` (anunciado · documentado · ejecutado · verificado). Los paquetes se
+  prueban en un entorno aparte, nunca en el del curso. Claude prepara las fichas al revisar.
 - `recursos/js/navbar-activo.html` marca en la barra superior la sección de la página
   («Aprender» en niveles, unidades y sesiones).
 

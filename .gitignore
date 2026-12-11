@@ -6,14 +6,10 @@
 
 # --- Datos privados: nunca salen de este equipo ---
 /datos/privados/
-# Versión local de J4 con registros reales: los códigos (real.toml) y todo lo que se
-# genera se quedan en este equipo. Las fuentes de la carpeta sí se versionan.
-/j4-neuromind/_real/real.toml
-/j4-neuromind/_real/_site/
-/j4-neuromind/_real/_freeze/
-/j4-neuromind/_real/.quarto/
-/j4-neuromind/_real/*_files/
-/j4-neuromind/_real/*.html
+# Cualquier carpeta o fichero «_real» (registros reales de investigación) se queda en
+# este equipo, esté donde esté.
+**/_real/
+*_real.*
 # --- Satélite en iCloud (enlaces simbólicos a iCloud Drive/Claude/juliado/) ---
 # Sin barra final: con «/docs/» Git no ignoraría el enlace, solo una carpeta real.
 # Apuntes de consulta: nunca se publican.
