@@ -1,0 +1,22 @@
+origen = "Sintético: generado por scripts/datos/generar_actigrafia.jl (semilla 20261212)"
+descripcion = "Una semana inventada de actigrafía de muñeca (del lunes 02-11-2026 al domingo 08-11-2026): horario de oficina entre semana, paseos, fines de semana más tardíos y sueño nocturno"
+sensor = "métricas por epoch de un acelerómetro de muñeca simulado (no hay señal bruta)"
+epoch = "60 s, alineados a medianoche"
+duracion = "7 días (10080 epochs)"
+zona_horaria = "timestamp en hora local del dispositivo, sin zona; desfase respecto de UTC en tz_offset"
+tz_offset = "+01:00"
+separador = ";"
+unidades = "timestamp ISO 8601 sin zona; enmo_mg y mad_mg en mg; lux en lx; pasos por epoch"
+defectos_deliberados = "ninguno; no hay huecos ni periodos sin llevar el dispositivo"
+licencia = "CC BY-SA 4.0"
+publicable = true
+
+[control]
+# Calculados en Julia sobre los valores tal como están en el CSV.
+filas = 10080
+enmo_medio_mg = 19.6977
+enmo_medio_por_dia_mg = [18.1777, 17.7519, 18.0838, 17.8796, 17.8915, 23.8823, 24.2174]
+dia_mas_activo = "2026-11-08"
+hora_mas_activa = 18
+enmo_hora_mas_activa_mg = 42.9462
+pasos_por_dia = [12450, 12331, 12474, 12419, 12575, 18966, 19093]

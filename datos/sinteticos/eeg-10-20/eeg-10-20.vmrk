@@ -1,0 +1,11 @@
+Brain Vision Data Exchange Marker File, Version 1.0
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=eeg-10-20.eeg
+
+[Marker Infos]
+; Mk<n>=<tipo>,<descripción>,<posición (muestra, desde 1)>,<duración>,<canal (0 = todos)>
+Mk1=New Segment,,1,1,0
+Mk2=Comment,parpadeo,4001,1,0
+Mk3=Comment,parpadeo,9501,1,0

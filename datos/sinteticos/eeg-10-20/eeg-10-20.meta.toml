@@ -1,0 +1,21 @@
+origen = "Sintético: generado por scripts/datos/generar_eeg.jl (semilla 20261211)"
+descripcion = "Registro de EEG en reposo inventado: ruido de fondo 1/f, ritmo alfa de 10 Hz más intenso en los occipitales, interferencia de red de 50 Hz y dos parpadeos marcados en el .vmrk"
+sensor = "31 electrodos del sistema 10-20 ampliado; formato BrainVision MULTIPLEXED en IEEE_FLOAT_32 con 0.0488281 µV por unidad del fichero"
+fs = "500 Hz"
+duracion = "30 s (15000 muestras)"
+unidades = "el .eeg guarda unidades del fichero; microvoltios = valor × resolución (la aplica leer_brainvision)"
+estructura = "eeg-10-20.vhdr (cabecera), eeg-10-20.vmrk (marcadores) y eeg-10-20.eeg (señal, canales intercalados muestra a muestra)"
+canales = ["Fp1", "Fp2", "F7", "F3", "Fz", "F4", "F8", "FC5", "FC1", "FC2", "FC6", "T7", "C3", "Cz", "C4", "T8", "TP9", "CP5", "CP1", "CP2", "CP6", "TP10", "P7", "P3", "Pz", "P4", "P8", "PO9", "O1", "Oz", "O2"]
+defectos_deliberados = "interferencia de red de 3.0 µV a 50 Hz en todos los canales; parpadeos de 150.0 µV en Fp1 y Fp2 a los 8.0 y 19.0 s"
+licencia = "CC BY-SA 4.0"
+publicable = true
+
+[control]
+# Valores calculados al releer el fichero con JuliaDo.leer_brainvision (convención muestras × canales).
+tamano = [15000, 31]
+alfa_pico_oz_hz = 10.00
+red_pico_fp1_hz = 50.00
+rms_oz_uv = 10.239
+rms_c3_uv = 6.615
+maximo_fp1_uv = 155.130
+muestra_maximo_fp1 = 9502
