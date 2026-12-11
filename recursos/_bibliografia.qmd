@@ -337,7 +337,7 @@ Welch, P. D. (1967). The use of fast Fourier transform for the estimation of pow
 
 [Enlace](https://doi.org/10.1109/TAU.1967.1161901){.ref-enlace target="_blank"} · 
 <span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha redactada de memoria, pendiente de cotejar con el original</span>
-<br><span class="ref-citada">Citada en: [J3.8.1](../j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd)</span>
+<br><span class="ref-citada">Citada en: [J3.8.4](../j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.qmd)</span>
 :::
 
 ## Datos
@@ -348,5 +348,15 @@ van Hees, V. T., Gorzelniak, L., Dean León, E. C., Eder, M., Pias, M., Taherian
 [Enlace](https://doi.org/10.1371/journal.pone.0061691){.ref-enlace target="_blank"} · 
 <span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha redactada de memoria, pendiente de cotejar con el original</span>
 <br><span class="ref-citada">Citada en: [J2.2.1](../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd)</span>
+:::
+
+## Actigrafia
+
+::: {#ref-vanSomeren1999 .ref-ficha}
+Van Someren, E. J. W., Swaab, D. F., Colenda, C. C., Cohen, W., McCall, W. V. y Rosenquist, P. B. (1999). Bright light therapy: improved sensitivity to its effects on rest-activity rhythms in Alzheimer patients by application of nonparametric methods. *Chronobiology International*, 16(4), 505–518.
+
+[Enlace](https://doi.org/10.3109/07420529908998724){.ref-enlace target="_blank"} · 
+<span class="ref-estado">✔ Verificada</span> <span class="ref-detalle">· título, revista, volumen, páginas y DOI cotejados en Crossref el 11-12-2026</span>
+<br><span class="ref-citada">Citada en: aún no.</span>
 :::
 

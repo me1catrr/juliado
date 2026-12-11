@@ -1,0 +1,111 @@
+---
+title: "Quitar la red de 50 Hz en todos los canales"
+subtitle: "Laboratorio · EEG · un patrón de preprocesado, de la versión que funciona a la que se entiende"
+engine: julia
+execute:
+  warning: false
+toc: false
+citation-location: margin
+body-classes: laboratorio-ejemplo
+---
+
+```{julia}
+#| include: false
+using JuliaDo, DSP, Statistics, BenchmarkTools, Printf
+RAIZ = "../"
+coma(x; d=1) = replace(Printf.format(Printf.Format("%." * string(d) * "f"), x), "." => ",")
+```
+
+::: {.lab-ficha}
+[EEG]{.lab-tema} [Datos: EEG sintético 10-20, 31 canales, 500 Hz, 30 s]{.lab-datos} [Requiere: J1.5.1 y J3.8.4]{.lab-requiere} [Evidencia: ejecutado con Julia 1.12.3]{.lab-evidencia}
+:::
+
+**El patrón.** En el preprocesado de EEG de un proyecto de investigación hay casi siempre un bucle
+que recorre los canales y aplica el mismo filtro a cada uno. Funciona, pero a menudo
+rediseña el filtro en cada vuelta y hace crecer la matriz de salida con `hcat`. Aquí se
+comprueba qué cuesta de verdad, cómo se reescribe y cómo se verifica que el resultado no
+cambia. Se usan solo datos sintéticos y funciones del entorno del curso: no es un motor de
+análisis, es un ejercicio para leer mejor tu propio código.
+
+## 1. La versión de partida
+
+```{julia}
+r = leer_brainvision(RAIZ * "datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+X, fs = r.datos, r.fs                       # muestras × canales, µV
+
+function limpiar_v1(X, fs)
+    Y = zeros(size(X, 1), 0)
+    for j in 1:size(X, 2)
+        f = digitalfilter(Bandstop(48, 52), Butterworth(4); fs)   # se diseña 31 veces
+        y = filtfilt(f, X[:, j])                                  # X[:, j] copia el canal
+        Y = hcat(Y, y)                                            # Y crece y se copia entera
+    end
+    return Y
+end
+Y1 = limpiar_v1(X, fs);
+```
+
+`filtfilt` filtra hacia delante y hacia atrás: la fase queda en cero y las ondas no se
+desplazan en el tiempo, que es lo que interesa antes de medir latencias.
+
+## 2. La versión reescrita
+
+Tres cambios: el filtro se diseña una vez, la salida se reserva antes del bucle y cada canal
+se lee con `@view`, sin copiarlo.
+
+```{julia}
+function limpiar_v2(X, fs)
+    f = digitalfilter(Bandstop(48, 52), Butterworth(4); fs)
+    Y = similar(X)
+    for j in axes(X, 2)
+        Y[:, j] = filtfilt(f, @view X[:, j])
+    end
+    return Y
+end
+Y2 = limpiar_v2(X, fs)
+Y1 ≈ Y2
+```
+
+## 3. Medir antes de opinar
+
+::: {.prediccion}
+¿Cuánto más rápida crees que es la segunda versión: el doble, diez veces o apenas nada?
+
+::: {.callout-note collapse="true" title="Ver la medida"}
+```{julia}
+t1, t2 = @belapsed(limpiar_v1($X, $fs)), @belapsed(limpiar_v2($X, $fs))
+m1, m2 = @allocated(limpiar_v1(X, fs)), @allocated(limpiar_v2(X, fs))
+(veces_mas_rapida = round(t1 / t2; digits=1), MiB_v1 = round(m1 / 2^20; digits=1), MiB_v2 = round(m2 / 2^20; digits=1))
+```
+
+Apenas `{julia} coma(t1 / t2)` veces: el tiempo se va en filtrar, no en el diseño del filtro
+ni en copiar. Lo que sí cambia es la memoria, unas `{julia} coma(m1 / m2; d=0)` veces menos,
+y eso pesa con registros de horas. La reescritura vale sobre todo porque **se lee mejor**:
+cada línea hace una cosa. Si el bucle fuera lento de verdad, el siguiente paso sería repartir
+los canales entre hilos, no ajustar detalles.
+:::
+:::
+
+## 4. Verificar que filtra lo que debe
+
+Un filtro de banda eliminada debe quitar la red y dejar intacto el resto. Se comprueba con el
+espectro de Welch (J3.8.4) en dos frecuencias:
+
+```{julia}
+potencia_en(x, f0) = (p = welch_pgram(x, 1000; fs); power(p)[findfirst(==(f0), freq(p))])
+fp1, oz = findfirst(==("Fp1"), r.canales), findfirst(==("Oz"), r.canales)
+(atenuacion_50Hz_dB = round(10log10(potencia_en(X[:, fp1], 50.0) / potencia_en(Y2[:, fp1], 50.0)); digits=1),
+ alfa_10Hz_conservado = round(potencia_en(Y2[:, oz], 10.0) / potencia_en(X[:, oz], 10.0); digits=3))
+```
+
+La red baja unos 25 dB y el ritmo alfa de Oz queda igual (cociente 1,000). Si el segundo
+número se alejara de 1, el filtro estaría recortando también la señal que interesa.
+
+**Limitaciones.** Un *notch* fijo supone que la red está exactamente en 50 Hz y no quita sus
+armónicos (100, 150 Hz). En registros reales conviene mirar antes el espectro y decidir.
+
+::: {.aplicalo}
+**Llévalo a tu código.** Busca el bucle por canales de tu preprocesado y responde tres
+preguntas: ¿se diseña el filtro dentro del bucle?, ¿crece la salida con `hcat` o `push!`?,
+¿hay una comprobación de que la banda de interés queda intacta? La tercera es la importante.
+:::

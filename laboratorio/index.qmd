@@ -1,29 +1,42 @@
 ---
 title: "Laboratorio"
-subtitle: "Ejemplos pequeños y autocontenidos para entender los patrones de tus códigos científicos"
+subtitle: "Ejemplos pequeños y autocontenidos para entender y mejorar tus códigos científicos"
 toc: false
 body-classes: laboratorio-pagina
 ---
 
-::: {.en-preparacion}
-**En preparación.** Esta sección todavía no tiene contenido: se abrirá cuando las primeras
-sesiones demuestren que el formato funciona.
+El Laboratorio no es un nivel más ni un motor de análisis paralelo. Cada ejemplo toma **un
+patrón concreto** de los códigos de investigación, lo reproduce con datos sintéticos y el
+entorno del curso, y termina con una **verificación numérica**. Sirve para entender el patrón
+con calma y llevar la mejora a tu propio código, no para sustituirlo.
+
+::: {.lab-lista}
+::: {.lab-tarjeta}
+[EEG · 20 min]{.lab-tema}
+
+### [Quitar la red de 50 Hz en todos los canales](red-50hz.qmd)
+
+El bucle por canales de un preprocesado: qué cuesta de verdad, cómo se reescribe para que se
+lea mejor y cómo se comprueba que quita la red sin tocar el ritmo alfa.
+
+[Requiere J1.5.1 y J3.8.4]{.lab-requiere}
 :::
 
-## Qué habrá aquí
+::: {.lab-tarjeta}
+[Actigrafía · 20 min]{.lab-tema}
 
-El Laboratorio no es un nivel más ni un motor de análisis paralelo. Son **ejemplos cortos,
-independientes y con datos sintéticos** que reproducen un patrón concreto de los códigos de
-investigación, para entenderlo con calma antes de tocar el código real:
+### [Del CSV al perfil circadiano](perfil-circadiano.qmd)
 
-- **EEG.** Leer BrainVision, comprobar canales y marcadores, filtrar la red, recortar épocas
-  y estimar espectros con la convención muestras × canales.
-- **Actigrafía.** *Epochs* por días y por noches, huecos y periodos sin llevar el dispositivo,
-  perfiles circadianos.
-- **Dinámica estructural.** Matrices M, C y K, modos propios y su comparación con medidas.
+Una semana de *epochs* resumida hora a hora, con L5, M10 y amplitud relativa calculadas de
+forma circular, y cada número verificado contra la ficha de los datos.
 
-Cada ejemplo cabe en una sesión de 30 minutos, se ejecuta con el entorno del curso y termina
-con una comprobación numérica. Mientras tanto, las tres primeras sesiones ya usan estos datos:
-[J1.5.1](../j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd),
-[J2.2.1](../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd) y
-[J3.8.1](../j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd).
+[Requiere J2.2.1]{.lab-requiere}
+:::
+:::
+
+## Cómo crece
+
+Se añade un ejemplo cuando un patrón aparece en un código real y merece entenderse aparte:
+procesado de señales, estadística, métodos numéricos, dinámica estructural, rendimiento o
+verificación. Cada uno cabe en una sesión, usa solo datos sintéticos de `datos/sinteticos/`
+y nunca publica rutas, datos ni resultados de los proyectos reales.
