@@ -479,7 +479,7 @@ details.code-fold > summary:focus-visible { outline: 2px solid var(--sitio-acent
 /* =============================================================================
    Portada (index.qmd). Se activa solo si la página contiene .niveles.
    Cabecera verde con una franja inferior en los cuatro colores de Julia; tarjetas
-   de nivel con su identificador escrito (J1, J2, J3, J4), así que el color nunca es
+   de nivel con su identificador escrito (J1, J2, J3), así que el color nunca es
    la única señal. Texto blanco sobre #134e2c: 10:1.
    ========================================================================== */
 body:has(.niveles) .quarto-title-banner {
