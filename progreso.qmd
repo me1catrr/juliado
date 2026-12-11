@@ -17,11 +17,11 @@ Distingue dos cosas:
 En el REPL que ya tienes abierto en la carpeta del curso:
 
 ```julia
-hecho("J1.5.1")          # la he estudiado
-comprendida("J1.5.1")    # he superado su Verificar
+hecho("J1.1.3")          # la he estudiado
+comprendida("J1.1.3")    # he superado su Verificar
 hoy()                    # qué toca, su enlace y cuántas llevo de cada
 progreso()               # tabla: cuándo y en qué equipo, sesión a sesión
-deshacer("J1.5.1")       # anula la última anotación de esa sesión
+deshacer("J1.1.3")       # anula la última anotación de esa sesión
 ```
 
 Se guarda en `iCloud Drive/Claude/juliado/progreso/`, así que el Mac del despacho, el
@@ -32,6 +32,22 @@ y las líneas repetidas se descartan. El estado se reconstruye cada vez a partir
 eventos, así que nada se pierde al cambiar de ordenador y `deshacer` corrige sin borrar. Con
 la variable `JULIADO_PROGRESO` se lleva a otra carpeta. Nunca está dentro del repositorio.
 
+Si un fichero está dañado o iCloud todavía no lo ha descargado en este equipo, `hoy()` y
+`progreso()` lo avisan y siguen con los demás: no se pierde lo que dicen los otros.
+
+## Copia de seguridad
+
+Una orden, desde la carpeta del curso, guarda el repositorio entero y el registro de progreso
+en `iCloud Drive/Claude/juliado/copias/<fecha>/` y comprueba que se pueden restaurar:
+
+```sh
+sh scripts/copia.sh               # crea la copia del día y la verifica
+sh scripts/copia.sh --comprobar   # verifica la última sin crear otra
+```
+
+Conserva las diez más recientes. Restaurar es `git clone <copia>/juliado.bundle` y
+`tar -xzf <copia>/progreso.tar.gz`; las instrucciones están al principio del propio script.
+
 ## En este navegador
 
 Los botones del final de cada sesión y la lista de abajo son una comodidad de **este
@@ -39,7 +55,11 @@ navegador** (`localStorage`): la web publicada no puede leer iCloud, así que ca
 guarda lo suyo. Si un equipo dice otra cosa, manda lo que diga `hoy()`.
 
 ::: {.mi-progreso}
-1. [J1.5.1 · Dimensiones de una señal EEG](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){data-sesion="J1.5.1"}
-2. [J2.2.1 · Una semana de actigrafía con DataFrames](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){data-sesion="J2.2.1"}
-3. [J3.8.1 · El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){data-sesion="J3.8.1"}
+1. [J1.1.3 · Del REPL al script](j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.qmd){data-sesion="J1.1.3"}
+2. [J1.2.2 · Project.toml, Manifest.toml y reproducibilidad](j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.qmd){data-sesion="J1.2.2"}
+3. [J1.5.1 · Dimensiones de una señal EEG](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){data-sesion="J1.5.1"}
+4. [J1.8.1 · Un tipo para tu registro de EEG](j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.qmd){data-sesion="J1.8.1"}
+5. [J2.2.1 · Una semana de actigrafía con DataFrames](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){data-sesion="J2.2.1"}
+6. [J3.2.3 · Pruebas que vigilan tu análisis](j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.qmd){data-sesion="J3.2.3"}
+7. [J3.8.4 · El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.qmd){data-sesion="J3.8.4"}
 :::

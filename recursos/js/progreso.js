@@ -124,7 +124,7 @@
     if (aviso) {
       const hechas = ids.filter((id) => estados[id] !== "pendiente").length;
       aviso.textContent = hechas === 0 ? "Empieza por aquí."
-        : siguienteSesion(ids, estados) === null ? "Has comprendido todas las sesiones del prototipo: repasa la que quieras."
+        : siguienteSesion(ids, estados) === null ? "Has comprendido todas las sesiones disponibles: repasa la que quieras o mira el mapa."
         : `Sigue por aquí · ${hechas} de ${ids.length} sesiones estudiadas.`;
     }
   }

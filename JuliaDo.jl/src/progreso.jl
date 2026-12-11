@@ -20,12 +20,20 @@ Sesiones del curso, en orden: `(id, titulo, ruta)`, con `ruta` relativa a la ra�
 Debe coincidir con `temario.yml` (lo comprueba `scripts/generar_estructura.jl --comprobar`).
 """
 const SESIONES = [
+    (id = "J1.1.3", titulo = "Del REPL al script",
+     ruta = "j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.html"),
+    (id = "J1.2.2", titulo = "Project.toml, Manifest.toml y reproducibilidad",
+     ruta = "j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.html"),
     (id = "J1.5.1", titulo = "Dimensiones de una señal EEG",
      ruta = "j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.html"),
+    (id = "J1.8.1", titulo = "Un tipo para tu registro de EEG",
+     ruta = "j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.html"),
     (id = "J2.2.1", titulo = "Una semana de actigrafía con DataFrames",
      ruta = "j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.html"),
-    (id = "J3.8.1", titulo = "El espectro de un EEG",
-     ruta = "j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.html"),
+    (id = "J3.2.3", titulo = "Pruebas que vigilan tu análisis",
+     ruta = "j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.html"),
+    (id = "J3.8.4", titulo = "El espectro de un EEG",
+     ruta = "j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.html"),
 ]
 
 const WEB = "https://me1catrr.github.io/juliado/"
@@ -77,8 +85,19 @@ function eventos(; ruta::AbstractString = ruta_progreso())
     vistas = Set{String}()
     ev = NamedTuple{(:momento, :equipo, :tipo, :id),Tuple{DateTime,String,String,String}}[]
     for f in sort(readdir(ruta; join = true))
+        if endswith(f, ".tsv.icloud")      # iCloud aún no ha descargado el fichero de otro equipo
+            @warn "iCloud no ha descargado todavía $(basename(f)): ábrelo en el Finder y repite."
+            continue
+        end
         endswith(f, ".tsv") && isfile(f) || continue
-        for l in eachline(f)
+        lineas = try
+            readlines(f)
+        catch err                          # fichero ilegible: se avisa y se siguen leyendo los demás
+            @warn "No se puede leer $(basename(f)): $(sprint(showerror, err))"
+            continue
+        end
+        for l in lineas
+            isvalid(l) || (@warn "Línea dañada ignorada en $(basename(f))"; continue)
             l = strip(l)
             (isempty(l) || startswith(l, '#') || l in vistas) && continue
             push!(vistas, l)
