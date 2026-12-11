@@ -2,10 +2,11 @@
     JuliaDo
 
 Funciones reutilizables del curso JuliaDo: lectura de registros reales de
-`datos/reales-publicables/` y análisis espectral básico (FFT y densidad
-espectral de potencia por el método de Welch).
+`datos/reales-publicables/` y de registros BrainVision (`leer_brainvision`), y análisis espectral básico (FFT y densidad
+espectral de potencia por el método de Welch). También lleva el registro de aprendizaje compartido
+entre equipos (`hecho`, `comprendida`, `hoy`, `progreso`, `deshacer`), guardado en iCloud Drive.
 
-Solo usa las bibliotecas estándar de Julia (`LinearAlgebra` y `SparseArrays`): la FFT es propia
+Solo usa las bibliotecas estándar de Julia (`LinearAlgebra`, `SparseArrays` y `Dates`): la FFT es propia
 (radix-2) y está comprobada con pruebas frente a la DFT directa. Incluye también las matrices
 estructuradas (Toeplitz, Hankel, circulantes), la autocorrelación, Yule–Walker, SSA, los
 modelos de masas y muelles y de edificio de cortante, los modos propios y el MAC; la DFT de longitud arbitraria (Bluestein), el periodograma, el
@@ -64,5 +65,10 @@ include("ssicov.jl")
 
 export semiespectro, corregir_amortiguamiento_exponencial
 include("semiespectro.jl")
+
+export leer_brainvision
+export hecho, comprendida, hoy, progreso, deshacer
+include("brainvision.jl")
+include("progreso.jl")
 
 end # module

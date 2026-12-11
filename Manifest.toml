@@ -1276,10 +1276,10 @@ uuid = "aacddb02-875f-59d6-b918-886e6ef4fbf8"
 version = "3.2.0+1"
 
 [[deps.JuliaDo]]
-deps = ["LinearAlgebra", "SparseArrays"]
+deps = ["Dates", "LinearAlgebra", "SparseArrays"]
 path = "JuliaDo.jl"
 uuid = "556d901c-f090-45c9-8277-e1f809c78e56"
-version = "0.9.0"
+version = "0.10.0"
 
 [[deps.JuliaSyntaxHighlighting]]
 deps = ["StyledStrings"]
