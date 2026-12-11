@@ -17,14 +17,23 @@ const NOV = YAML.load_file("novedades.yml"; dicttype=Dict{String,Any})
 esc(s) = replace(string(s), "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
 # `código` → <code>código</code> (las fichas solo usan ese marcado)
 marcado(s) = replace(esc(strip(s)), r"`([^`]+)`" => s"<code>\1</code>")
+const NIVELES = ["anunciado", "documentado", "ejecutado", "verificado"]
 fecha(d) = Dates.format(d isa Date ? d : Date(string(d)), "dd-mm-yyyy")
 ```
 
 ::: {.al-dia-intro}
 Una selección razonada, no un agregador: solo entra lo que puede mejorar tus códigos de EEG,
 actigrafía, procesamiento de señales, métodos numéricos o dinámica estructural. Cada ficha
-dice qué es, para qué te sirve, de dónde sale y qué se ha comprobado. Claude busca, contrasta
-y prepara las fichas; tú lees y decides si alguna merece una sesión práctica.
+dice qué es, quién lo publica, para qué te sirve, de dónde sale y hasta dónde se ha
+comprobado. Claude busca, contrasta y prepara las fichas al revisar el proyecto; tú solo lees
+y decides si alguna merece una sesión práctica.
+:::
+
+::: {.al-dia-niveles}
+**Nivel de comprobación**, de menos a más: [▮▯▯▯ Anunciado]{.nivel-anunciado} solo lo afirma su
+anuncio · [▮▮▯▯ Documentado]{.nivel-documentado} figura en la documentación o el repositorio ·
+[▮▮▮▯ Ejecutado]{.nivel-ejecutado} lo hemos ejecutado y funciona · [▮▮▮▮ Verificado]{.nivel-verificado}
+ejecutado y contrastado con una referencia.
 :::
 
 ```{julia}
@@ -38,6 +47,12 @@ for f in sort(NOV["fichas"]; by = f -> string(f["fecha"]), rev = true)
     println(io, "<p class=\"ficha-meta\"><time datetime=\"", f["fecha"], "\">", fecha(f["fecha"]), "</time>",
             "<span class=\"ficha-cat\">", esc(NOV["categorias"][cat]), "</span></p>")
     println(io, "<h2>", marcado(f["titulo"]), "</h2>")
+    niv = f["nivel"]
+    println(io, "<p class=\"ficha-autoria\">", marcado(f["autoria"]),
+            " <span class=\"ficha-nivel nivel-", niv, "\" title=\"", esc(NOV["niveles"][niv]), "\">",
+            "<span class=\"ficha-nivel-barras\" aria-hidden=\"true\">",
+            join(("<i class=\"" * (i <= findfirst(==(niv), NIVELES) ? "on" : "") * "\"></i>" for i in 1:4)),
+            "</span>", esc(first(split(NOV["niveles"][niv], ':'))), "</span></p>")
     println(io, "<p>", marcado(f["que_es"]), "</p>")
     println(io, "<p class=\"ficha-para-ti\"><strong>Para ti.</strong> ", marcado(f["para_ti"]), "</p>")
     haskey(f, "aviso") && println(io, "<p class=\"ficha-aviso\">", marcado(f["aviso"]), "</p>")
@@ -63,6 +78,8 @@ print(String(take!(io)))
 ::: {.al-dia-fuentes}
 **Fuentes que se consultan.** Documentación oficial y blog de [julialang.org](https://julialang.org/blog/),
 [Julia Discourse](https://discourse.julialang.org/) (con su boletín mensual), JuliaCon, JuliaHub,
-los repositorios de GitHub de los paquetes y publicaciones de computación científica. Cada
-ficha enlaza su fuente original; los textos están redactados con palabras propias.
+los repositorios de GitHub de los paquetes, blogs especializados y publicaciones de computación
+científica. Cada ficha enlaza su fuente original y cita a sus autores; los textos están redactados
+con palabras propias. Los paquetes se prueban en un entorno aparte, nunca en el del curso, hasta
+que una sesión los incorpore.
 :::

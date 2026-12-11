@@ -217,11 +217,11 @@ freq(p)[argmax(power(p))]                         # 10.0 Hz: el ritmo alfa
 :::
 
 ::: {.hoy-bloque .hoy-al-dia}
-[Julia al día]{.hoy-bloque-tit} [[Seis novedades →](al-dia/index.qmd)]{.hoy-bloque-mas}
+[Julia al día]{.hoy-bloque-tit} [[Nueve fichas →](al-dia/index.qmd)]{.hoy-bloque-mas}
 
 [[10-12-2026]{.hoy-fecha} **Unfold.jl** · regresión sobre EEG con potenciales solapados](al-dia/index.qmd)
 
-[[10-09-2026]{.hoy-fecha} **Julia 1.13 arranca y precompila más deprisa** · cifras del anuncio, sin medir aún](al-dia/index.qmd)
+[[05-12-2026]{.hoy-fecha} **Modern Julia Workflows** · guía abierta: del script al paquete probado](al-dia/index.qmd)
 :::
 
 :::

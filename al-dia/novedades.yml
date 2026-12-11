@@ -1,12 +1,18 @@
 # =============================================================================
 # Julia al día: selección razonada de novedades (no un agregador).
 #
-# Cada ficha: fecha (de la fuente), categoría, título, qué es (una o dos frases con
-# palabras propias), para_ti (cómo aprovecharlo en EEG, actigrafía, señales, métodos
-# numéricos o dinámica estructural), fuente (URL original), comprobado (qué se ha
-# verificado y cómo), contraste (segunda fuente primaria, si la hay) y, si procede, aviso.
+# Cada ficha: fecha (de la fuente), categoría, título, autoria (quién lo publica o lo
+# mantiene), qué es (una o dos frases con palabras propias), para_ti (cómo aprovecharlo en
+# EEG, actigrafía, señales, métodos numéricos o dinámica estructural), fuente (URL
+# original), nivel (véase abajo), comprobado (qué se ha hecho y cómo), contraste (segunda
+# fuente primaria, si la hay) y, si procede, aviso.
+# Niveles de comprobación, de menos a más:
+#   anunciado   solo lo afirma un anuncio, blog o boletín;
+#   documentado figura en la documentación oficial, el NEWS o el repositorio;
+#   ejecutado   lo hemos ejecutado nosotros, en un entorno aparte, y funciona;
+#   verificado  además, su resultado coincide con una referencia independiente.
 # Categorías: lenguaje, herramientas, paquetes, rendimiento, buenas-practicas,
-#             paquete-por-descubrir.
+#             paquete-por-descubrir, recurso-formativo.
 # La página al-dia/index.qmd lee este fichero con YAML.jl. Revisión: 11-12-2026.
 # Línea de trabajo: novedades del lenguaje contrastadas con su fuente primaria y, además,
 # paquetes, bibliotecas y recursos de formación por descubrir, útiles en nuestros proyectos.
@@ -19,6 +25,13 @@ categorias:
   rendimiento: Rendimiento
   buenas-practicas: Buenas prácticas
   paquete-por-descubrir: Paquete por descubrir
+  recurso-formativo: Recurso de formación
+
+niveles:
+  anunciado: "Anunciado: solo lo afirma su anuncio"
+  documentado: "Documentado: figura en la documentación o el repositorio"
+  ejecutado: "Ejecutado: lo hemos ejecutado y funciona"
+  verificado: "Verificado: ejecutado y contrastado con una referencia"
 
 descubrir: >-
   Paquetes, bibliotecas y recursos de formación que todavía no usas y que podrían mejorar
@@ -28,9 +41,72 @@ descubrir: >-
   práctica.
 
 fichas:
+  - fecha: 2026-10-28
+    categoria: paquete-por-descubrir
+    titulo: "DimensionalData.jl: matrices que saben qué es cada dimensión"
+    autoria: "Rafael Schouten y colaboradores (rafaqz/DimensionalData.jl)"
+    que_es: >-
+      Envuelve un array con dimensiones con nombre y coordenadas: en vez de recordar que la
+      columna 30 es Oz, se escribe `A[canal=At("Oz")]`, y `A[Ti=1.0 .. 2.0]` selecciona por
+      tiempo en segundos. Las operaciones como `mean(A; dims=Ti)` conservan los nombres.
+    para_ti: >-
+      Ataca de raíz el error de J1.5.1 (confundir muestras × canales con canales × muestras)
+      en EEG y actigrafía. Antes de adoptarlo en un código real, conviene medir que no
+      ralentiza los bucles críticos.
+    fuente: https://github.com/rafaqz/DimensionalData.jl
+    nivel: verificado
+    comprobado: >-
+      Ejecutado el 11-12-2026 con la versión 0.30.3 en un entorno aparte, sobre el EEG sintético
+      del curso: `A[canal=At("Oz")]` coincide con `r.datos[:, 30]`, `A[Ti=1.0 .. 2.0]` da
+      501 muestras × 31 canales y la media por canal coincide con la de `Statistics`.
+    contraste:
+      texto: "Repositorio con licencia MIT, activo (último cambio el 11-11-2026) y con documentación propia."
+      url: https://rafaqz.github.io/DimensionalData.jl/stable/
+
+  - fecha: 2026-10-26
+    categoria: paquete-por-descubrir
+    titulo: "OhMyThreads.jl: paralelizar un bucle por canales sin pelearse con los hilos"
+    autoria: "JuliaFolds2 (Carsten Bauer, Mason Protter y colaboradores)"
+    que_es: >-
+      Funciones de alto nivel para repartir trabajo entre hilos (`tmap`, `tforeach`,
+      `tmapreduce`) que eligen por ti cómo dividir la tarea y evitan las trampas habituales
+      de `Threads.@threads` con variables compartidas.
+    para_ti: >-
+      El paso natural cuando un bucle por canales o por participante es lento de verdad
+      (véase el Laboratorio de la red de 50 Hz). Arranca Julia con `julia -t auto` para tener
+      varios hilos.
+    fuente: https://github.com/JuliaFolds2/OhMyThreads.jl
+    nivel: verificado
+    comprobado: >-
+      Ejecutado el 11-12-2026 con la versión 0.8.9 y 4 hilos en un entorno aparte: la
+      potencia media de los 31 canales con `tmap` coincide con la del bucle en serie.
+    contraste:
+      texto: "Es la base sobre la que se construye ThreadTeams.jl (ficha más abajo); licencia MIT, activo."
+      url: https://juliafolds2.github.io/OhMyThreads.jl/
+
+  - fecha: 2026-12-05
+    categoria: recurso-formativo
+    titulo: "Modern Julia Workflows: buenas prácticas para pasar del script al paquete"
+    autoria: "Guillaume Dalle, Jacobus Smit y Adrian Hill"
+    que_es: >-
+      Guía abierta en cuatro partes de dificultad creciente: escribir, probar, compartir y
+      optimizar código Julia. No enseña sintaxis: reúne las herramientas y costumbres que
+      hacen el trabajo diario más cómodo (entornos, Revise, pruebas, perfilado, estabilidad
+      de tipos).
+    para_ti: >-
+      Complementa la primera semana: su parte «Testing» amplía J3.2.3 y la de «Optimizing»
+      prepara J3.1. Léela por partes, cuando la sesión correspondiente te deje una duda.
+    fuente: https://modernjuliaworkflows.org/
+    nivel: documentado
+    comprobado: "Portada e índice leídos el 11-12-2026; repositorio con licencia MIT y último cambio el 05-12-2026."
+    contraste:
+      texto: "Repositorio público de la guía, con sus autores entre los principales contribuidores."
+      url: https://github.com/modernjuliaworkflows/modernjuliaworkflows.github.io
+
   - fecha: 2026-12-10
     categoria: paquete-por-descubrir
     titulo: "Unfold.jl: regresión sobre EEG con corrección de solapamiento"
+    autoria: "Benedikt Ehinger y colaboradores (unfoldtoolbox)"
     que_es: >-
       Paquete para ajustar modelos de regresión (lineales, GAM, mixtos y de deconvolución)
       directamente sobre señales biológicas continuas como el EEG: estima la respuesta a
@@ -40,6 +116,7 @@ fichas:
       superponen, promediar épocas sesga el resultado. Prueba antes con el EEG sintético del
       curso y sus marcadores; si encaja, merecería una sesión práctica.
     fuente: https://github.com/unfoldtoolbox/Unfold.jl
+    nivel: documentado
     comprobado: "Repositorio leído el 11-12-2026: licencia MIT, versión 0.8.14 del 10-12-2026, activo y no archivado."
     contraste:
       texto: "Método descrito en Ehinger y Dimigen (2019), PeerJ, que el propio paquete pide citar."
@@ -48,6 +125,7 @@ fichas:
   - fecha: 2026-09-10
     categoria: rendimiento
     titulo: "Julia 1.13 arranca y precompila más deprisa"
+    autoria: "Equipo de desarrollo de Julia (julialang.org)"
     que_es: >-
       El anuncio de Julia 1.13 da un arranque en vacío un 20 % más rápido que 1.12
       (69,1 frente a 56,7 ms) y en torno a un 30 % menos de tiempo de precompilación
@@ -57,12 +135,14 @@ fichas:
       actigrafía desde la terminal. Antes de migrar, compruébalo con tus propios scripts:
       la ganancia depende de qué paquetes cargues.
     fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    nivel: anunciado
     comprobado: "Cifras leídas en el anuncio el 11-12-2026 (hyperfine, 20 ejecuciones; 39 flujos TTFX)."
     aviso: "Cifras del anuncio, sin medir aún en nuestros equipos."
 
   - fecha: 2026-09-10
     categoria: herramientas
     titulo: "Ctrl-C vuelve a parar scripts largos y llega --trace-eval"
+    autoria: "Equipo de desarrollo de Julia (julialang.org)"
     que_es: >-
       En 1.13, Ctrl-C vuelve a interrumpir el código de usuario aunque esté esperando en
       `sleep` o en lectura de ficheros, y el REPL aguanta pulsaciones repetidas. La nueva
@@ -72,6 +152,7 @@ fichas:
       Útil con los procesamientos por lotes que tardan horas: puedes cortar uno sin perder
       la sesión y, si un script parece colgado, `--trace-eval` te dice en qué línea está.
     fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    nivel: documentado
     comprobado: "Apartados «Scheduler and interrupt fixes» y «Tracing top-level evaluation» del anuncio (11-12-2026)."
     contraste:
       texto: "NEWS.md de Julia 1.13 recoge --trace-eval; el arreglo de Ctrl-C solo figura en el anuncio."
@@ -80,6 +161,7 @@ fichas:
   - fecha: 2026-09-10
     categoria: lenguaje
     titulo: "@which y @code_typed aceptan tipos en lugar de valores"
+    autoria: "Equipo de desarrollo de Julia (julialang.org)"
     que_es: >-
       Las macros de introspección `@which`, `@code_typed` y `@edit` admiten
       argumentos anotados solo con su tipo, como `@which push!(::Vector{Int}, 1)`, sin
@@ -89,6 +171,7 @@ fichas:
       tipo propio del modelo estructural sin cargar los datos: basta con escribir
       `::Matrix{Float64}`.
     fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    nivel: documentado
     comprobado: "Apartado «Introspection with type annotations» del anuncio (11-12-2026)."
     contraste:
       texto: "Confirmado en NEWS.md de Julia 1.13, apartado InteractiveUtils."
@@ -97,6 +180,7 @@ fichas:
   - fecha: 2026-09-10
     categoria: buenas-practicas
     titulo: "El Manifest recuerda de qué registro viene cada paquete"
+    autoria: "Equipo de desarrollo de Julia (julialang.org)"
     que_es: >-
       Pkg guarda en `Manifest.toml` el registro de origen de cada paquete y lo instala solo
       al hacer `Pkg.instantiate()`. Antes había que añadir a mano los registros que no eran
@@ -105,6 +189,7 @@ fichas:
       Si algún proyecto usa un registro propio, el entorno se reproduce en otro Mac sin
       pasos manuales. Con el registro general, no cambia nada.
     fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    nivel: anunciado
     comprobado: "Apartado «Registries for packages tracked in the manifest» del anuncio (11-12-2026)."
     contraste:
       texto: "No figura en el CHANGELOG de Pkg 1.13: comprobarlo antes de contar con ello."
@@ -114,6 +199,7 @@ fichas:
   - fecha: 2026-11-01
     categoria: paquetes
     titulo: "ThreadTeams.jl: hilos baratos sobre OhMyThreads.jl"
+    autoria: "Valentin Churavy"
     que_es: >-
       Paquete nuevo de Valentin Churavy (licencia MIT, creado el 14-10-2026): un conjunto
       de hilos de trabajo que esperan aparcados para lanzar bucles paralelos cortos con poco
@@ -123,6 +209,7 @@ fichas:
       métricas por epoch). Es muy reciente: pruébalo primero en un ejemplo sintético y mide
       frente a `Threads.@threads`.
     fuente: https://discourse.julialang.org/t/this-month-in-julia-world-2026-10/141631
+    nivel: documentado
     comprobado: "Boletín «This month in Julia World» de octubre de 2026 (publicado el 01-11-2026)."
     contraste:
       texto: "Repositorio consultado el 11-12-2026: activo, MIT, último cambio el 16-11-2026."
