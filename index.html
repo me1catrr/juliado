@@ -6,10 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Rafael Castro Triguero">
-<meta name="description" content="Curso de autoformación en programación y computación científica con Julia, con ejemplos de ingeniería: escribir, comprobar y mantener código científico reproducible.">
+<meta name="description" content="Autoformación en Julia para investigar: treinta minutos al día con problemas científicos reales, código que se ejecuta y resultados que se verifican.">
 
-<title>JuliaDo</title>
+<title>JuliaDo · Hoy – JuliaDo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -28,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -45,10 +79,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-dbd1c2118d0d6c6d1617f804f14510ee.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f07746b528e3999cb87a87f18ca9a457.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1df8d651eaacaaf05848f32f152118f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -61,7 +99,6 @@ ul.task-list li input[type="checkbox"] {
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -81,10 +118,181 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-fixed hoy quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+  <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -104,19 +312,27 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Inicio</span></a>
+<span class="menu-text">Hoy</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./j1-esencial/index.html"> 
-<span class="menu-text">J1 · Julia esencial</span></a>
+    <a class="nav-link" href="./aprender.html"> 
+<span class="menu-text">Aprender</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./j2-datos/index.html"> 
-<span class="menu-text">J2 · Datos y estadística</span></a>
+    <a class="nav-link" href="./necesidades.html"> 
+<span class="menu-text">¿Cómo hago…?</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./j3-computacion/index.html"> 
-<span class="menu-text">J3 · Computación científica</span></a>
+    <a class="nav-link" href="./laboratorio/index.html"> 
+<span class="menu-text">Laboratorio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./al-dia/index.html"> 
+<span class="menu-text">Julia al día</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./progreso.html"> 
+<span class="menu-text">Mi progreso</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -132,554 +348,263 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Vista general</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-    </div>
-  </nav>
 </header>
 <!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body">
-      <h1 class="title">JuliaDo</h1>
-            <p class="subtitle lead">Aprende Julia haciendo</p>
-                  <div>
-        <div class="description">
-          Curso de autoformación en programación y computación científica con Julia, con ejemplos de ingeniería: escribir, comprobar y mantener código científico reproducible.
-        </div>
-      </div>
-                          <div class="quarto-categories">
-                <div class="quarto-category">Julia</div>
-                <div class="quarto-category">Computación científica</div>
-                <div class="quarto-category">Autoformación</div>
-              </div>
-                  </div>
-  </div>
-    
-  <div class="quarto-title-meta-author">
-    <div class="quarto-title-meta-heading">Autor/a</div>
-    <div class="quarto-title-meta-heading">Afiliación</div>
-    
-      <div class="quarto-title-meta-contents">
-      <p class="author">Rafael Castro Triguero </p>
-    </div>
-    <div class="quarto-title-meta-contents">
-          <p class="affiliation">
-              Universidad de Córdoba
-            </p>
-        </div>
-    </div>
-
-  <div class="quarto-title-meta">
-
-        
-    
-      <div>
-      <div class="quarto-title-meta-heading">Fecha de última modificación</div>
-      <div class="quarto-title-meta-contents">
-        <p class="date-modified">10 de diciembre de 2026</p>
-      </div>
-    </div>
-      
-    </div>
-    
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Vista general</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./j1-esencial/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1 · Julia esencial</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-1-entorno/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.1 · Instalación y entorno</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.2 · Paquetes y reproducibilidad</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-3-tipos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.3 · Tipos, variables y control de flujo</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-4-funciones/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.4 · Funciones</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-5-arrays/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.5 · Arrays y álgebra lineal</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-6-datos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.6 · Datos tabulares</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-7-visualizacion/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.7 · Visualización</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j1-esencial/j1-8-tipos-propios/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.8 · Tipos propios y despacho múltiple</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./j2-datos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2 · Datos y estadística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-1-proyectos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.1 · Organización de proyectos de análisis</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-2-dataframes/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.2 · DataFrames a fondo con fechas</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-3-limpieza/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.3 · Limpieza de datos</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-4-makie/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.4 · Makie avanzado</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-5-montecarlo/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.5 · Distribuciones y Monte Carlo</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-6-inferencia/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.6 · Inferencia estadística</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-7-regresion/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.7 · Regresión</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j2-datos/j2-8-ml/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.8 · Aprendizaje automático: clasificación de estados</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="./j3-computacion/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3 · Computación científica</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-1-rendimiento/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.1 · Rendimiento</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.2 · Módulos y paquetes</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-3-algebra-numerica/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.3 · Álgebra lineal numérica</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-4-raices/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.4 · Raíces e interpolación</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-5-integracion-ad/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.5 · Integración numérica y diferenciación automática</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-6-edos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.6 · Ecuaciones diferenciales ordinarias</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-7-optimizacion/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.7 · Optimización</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-8-senales/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.8 · Señales</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./j3-computacion/j3-9-grafos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.9 · Grafos y algoritmos (opcional)</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">En esta página</h2>
-   
-  <ul>
-  <li><a href="#tres-niveles" id="toc-tres-niveles" class="nav-link active" data-scroll-target="#tres-niveles">Tres niveles</a></li>
-  <li><a href="#cómo-es-cada-unidad" id="toc-cómo-es-cada-unidad" class="nav-link" data-scroll-target="#cómo-es-cada-unidad">Cómo es cada unidad</a></li>
-  <li><a href="#todas-las-unidades" id="toc-todas-las-unidades" class="nav-link" data-scroll-target="#todas-las-unidades">Todas las unidades</a>
-  <ul class="collapse">
-  <li><a href="#j1-julia-esencial" id="toc-j1-julia-esencial" class="nav-link" data-scroll-target="#j1-julia-esencial">J1 · Julia esencial</a></li>
-  <li><a href="#j2-datos-y-estadística" id="toc-j2-datos-y-estadística" class="nav-link" data-scroll-target="#j2-datos-y-estadística">J2 · Datos y estadística</a></li>
-  <li><a href="#j3-computación-científica" id="toc-j3-computación-científica" class="nav-link" data-scroll-target="#j3-computación-científica">J3 · Computación científica</a></li>
-  </ul></li>
-  <li><a href="#sobre-el-proyecto" id="toc-sobre-el-proyecto" class="nav-link" data-scroll-target="#sobre-el-proyecto">Sobre el proyecto</a></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
-    </div>
+    
 <!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
 
-<p>JuliaDo enseña Julia escribiendo código desde la primera unidad. Cada unidad plantea un problema técnico (una señal de vibración, un registro con huecos, un modelo que ajustar), lo resuelve paso a paso con código que se ejecuta y se comprueba, y termina con ejercicios para practicar lo aprendido.</p>
-<div class="acciones">
-<p><a href="./j1-esencial/j1-1-entorno/index.html" class="btn btn-primary">Empezar por J1.1</a> <a href="#todas-las-unidades" class="btn btn-outline-primary">Ver todas las unidades</a></p>
+<div class="portada-hoy">
+<div class="hoy-cab">
+<p><span class="hoy-antetitulo">Autoformación · 30 minutos al día</span></p>
+<p><span class="hoy-marca">Julia<span class="hoy-marca-do">Do</span></span> <span class="hoy-lema"><span>Comprende</span> <span>Ejecuta</span> <span>Verifica</span></span></p>
+<p><span class="hoy-entradilla">Julia aprendida sobre tus propios problemas científicos: EEG, actigrafía, métodos numéricos y dinámica estructural.</span></p>
 </div>
-<section id="tres-niveles" class="level2">
-<h2 class="anchored" data-anchor-id="tres-niveles">Tres niveles</h2>
-<div class="niveles">
-<div class="nivel nivel-1">
-<p><span class="nivel-id">J1</span> <a href="./j1-esencial/index.html" class="nivel-titulo">Julia esencial</a></p>
-<p>Del primer arranque de Julia a un tipo propio que valida sus datos: entorno, funciones, arrays, tablas y gráficas.</p>
-<p><span class="nivel-meta">8 unidades · 10,5 h</span></p>
+<div class="hoy-sesiones">
+<div class="hoy-tarjeta" data-sesion="J1.1.3">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 1 de 7</span></p>
+<p><span class="hoy-id">J1.1.3</span> <span class="hoy-titulo">Del REPL al script</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j1">J1</span> Julia esencial · 25 min · <span class="hoy-estado">Empieza por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Convertir lo que pruebas en el REPL en un script que se ejecuta con su entorno y se reutiliza como función.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">size</span>(r.datos, <span class="fl">2</span>), r.fs   <span class="co"># (31, 500.0): canales y Hz</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 5</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.html" class="hoy-boton">Empezar la sesión →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J1.1.3")</code></span></p>
 </div>
-<div class="nivel nivel-2">
-<p><span class="nivel-id">J2</span> <a href="./j2-datos/index.html" class="nivel-titulo">Datos y estadística</a></p>
-<p>Leer, limpiar, dibujar y analizar datos reales con criterio estadístico, de la inferencia a la clasificación.</p>
-<p><span class="nivel-meta">8 unidades · 12 h</span></p>
+<div class="hoy-tarjeta" data-sesion="J1.2.2">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 2 de 7</span></p>
+<p><span class="hoy-id">J1.2.2</span> <span class="hoy-titulo">Project.toml, Manifest.toml y reproducibilidad</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j1">J1</span> Julia esencial · 25 min · <span class="hoy-estado">Sigue por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Saber qué guardan <code>Project.toml</code> y <code>Manifest.toml</code>, y con qué versión exacta se obtuvo un resultado.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TOML</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="bu">TOML</span>.<span class="fu">parsefile</span>(<span class="st">"Manifest.toml"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>m[<span class="st">"julia_version"</span>], <span class="fu">length</span>(m[<span class="st">"deps"</span>])   <span class="co"># ("1.12.3", 367)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 5</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.html" class="hoy-boton">Continuar →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J1.2.2")</code></span></p>
 </div>
-<div class="nivel nivel-3">
-<p><span class="nivel-id">J3</span> <a href="./j3-computacion/index.html" class="nivel-titulo">Computación científica</a></p>
-<p>Rendimiento, paquetes y métodos numéricos (álgebra lineal, raíces, EDO, optimización, señales), con los resultados verificados.</p>
-<p><span class="nivel-meta">9 unidades, una opcional · 14,5 h</span></p>
+<div class="hoy-tarjeta" data-sesion="J1.5.1">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 3 de 7</span></p>
+<p><span class="hoy-id">J1.5.1</span> <span class="hoy-titulo">Dimensiones de una señal EEG</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j1">J1</span> Julia esencial · 30 min · <span class="hoy-estado">Sigue por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Leer un EEG, extraer un canal y un instante, y explicar por qué se guarda como muestras × canales.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">size</span>(r.datos)          <span class="co"># (15000, 31): muestras × canales</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 10</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.html" class="hoy-boton">Continuar →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J1.5.1")</code></span></p>
+</div>
+<div class="hoy-tarjeta" data-sesion="J1.8.1">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 4 de 7</span></p>
+<p><span class="hoy-id">J1.8.1</span> <span class="hoy-titulo">Un tipo para tu registro de EEG</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j1">J1</span> Julia esencial · 30 min · <span class="hoy-estado">Sigue por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Definir un tipo <code>RegistroEEG</code> que no se pueda construir mal y funciones que Julia elige por tipo.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Canal</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    nombre<span class="op">::</span><span class="dt">String</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    fs<span class="op">::</span><span class="dt">Float64</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Canal</span>(<span class="st">"Oz"</span>, <span class="fl">500</span>)       <span class="co"># Canal("Oz", 500.0)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 10</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.html" class="hoy-boton">Continuar →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J1.8.1")</code></span></p>
+</div>
+<div class="hoy-tarjeta" data-sesion="J2.2.1">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 5 de 7</span></p>
+<p><span class="hoy-id">J2.2.1</span> <span class="hoy-titulo">Una semana de actigrafía con DataFrames</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j2">J2</span> Datos y estadística · 30 min · <span class="hoy-estado">Sigue por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Leer una semana de actigrafía, resumirla por días con DataFrames y comprobar las fechas.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Dates</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"datos/sinteticos/actigrafia-7d/actigrafia-7d.csv"</span>, DataFrame;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>             delim<span class="op">=</span><span class="ch">';'</span>, types<span class="op">=</span><span class="fu">Dict</span>(<span class="op">:</span>timestamp <span class="op">=&gt;</span> <span class="dt">DateTime</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">size</span>(a)                <span class="co"># (10080, 5): una semana de epochs de 60 s</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 10</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.html" class="hoy-boton">Continuar →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J2.2.1")</code></span></p>
+</div>
+<div class="hoy-tarjeta" data-sesion="J3.2.3">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 6 de 7</span></p>
+<p><span class="hoy-id">J3.2.3</span> <span class="hoy-titulo">Pruebas que vigilan tu análisis</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j3">J3</span> Computación científica · 30 min · <span class="hoy-estado">Sigue por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Escribir con <code>Test</code> las propiedades que debe cumplir una función de tu análisis.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Test</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">==</span> <span class="fl">0.3</span>       <span class="co"># false: redondeo en coma flotante</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="pp">@test</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">≈</span> <span class="fl">0.3</span>  <span class="co"># Test Passed</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 10</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.html" class="hoy-boton">Continuar →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J3.2.3")</code></span></p>
+</div>
+<div class="hoy-tarjeta" data-sesion="J3.8.4">
+<p><span class="hoy-rotulo">Continuar aprendiendo · día 7 de 7</span></p>
+<p><span class="hoy-id">J3.8.4</span> <span class="hoy-titulo">El espectro de un EEG</span></p>
+<p><span class="hoy-detalle"><span class="punto punto-j3">J3</span> Computación científica · 30 min · <span class="hoy-estado">Sigue por aquí.</span></span></p>
+<p><span class="hoy-objetivo">Estimar el espectro de un canal con Welch, encontrar el alfa y la red, y comprobarlo con Parseval.</span></p>
+<p><span class="hoy-empieza">Empieza aquí</span> <span class="hoy-empieza-nota">Pega estas líneas en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code></span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span>, <span class="bu">DSP</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fu">welch_pgram</span>(r.datos[<span class="op">:</span>, <span class="fl">30</span>], <span class="fl">1000</span>; fs<span class="op">=</span>r.fs)   <span class="co"># canal Oz</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">freq</span>(p)[<span class="fu">argmax</span>(<span class="fu">power</span>(p))]                         <span class="co"># 10.0 Hz: el ritmo alfa</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="fase">Comprender 5</span> <span class="fase">Ejecutar 10</span> <span class="fase">Experimentar 10</span> <span class="fase">Verificar 5</span></p>
+<p><a href="./j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.html" class="hoy-boton">Continuar →</a> <span class="hoy-al-terminar">Al terminar, en el REPL: <code>hecho("J3.8.4")</code></span></p>
 </div>
 </div>
-</section>
-<section id="cómo-es-cada-unidad" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-es-cada-unidad">Cómo es cada unidad</h2>
-<div class="piezas">
-<div class="pieza">
-<p><strong>Teoría breve.</strong> Objetivos, prerrequisitos y los conceptos justos, en píldoras cortas.</p>
-</div>
-<div class="pieza">
-<p><strong>Práctica guiada.</strong> Código Julia que se ejecuta, con su resultado a la vista; en 16 unidades, también en una pestaña de Python.</p>
-</div>
-<div class="pieza">
-<p><strong>«Pídeselo a Claude».</strong> Un encargo para un asistente de programación y cómo verificar lo que entrega.</p>
-</div>
-<div class="pieza">
-<p><strong>Ejercicios.</strong> 227 preguntas de autoevaluación dentro del texto; las respuestas se guardan solo en tu navegador.</p>
-</div>
-<div class="pieza">
-<p><strong>Diapositivas.</strong> Un resumen de cada unidad, enlazado desde su página.</p>
-</div>
-<div class="pieza">
-<p><strong>Datos abiertos.</strong> Registros sintéticos con semilla fija y ficha de metadatos, en <a href="https://github.com/me1catrr/juliado/tree/main/datos/sinteticos"><code>datos/sinteticos</code></a>.</p>
+<div class="hoy-lado">
+<div class="hoy-bloque hoy-etapa">
+<p><span class="hoy-bloque-tit">Primera semana · señales, datos y código verificable</span> <span class="hoy-bloque-mas"><a href="./mapa.html">Mapa completo →</a></span></p>
+<div class="mi-progreso hoy-lista">
+<ol type="1">
+<li><a href="./j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.html" data-sesion="J1.1.3"><span class="punto punto-j1">J1</span> <span class="hoy-lista-id">J1.1.3</span> Del REPL al script</a></li>
+<li><a href="./j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.html" data-sesion="J1.2.2"><span class="punto punto-j1">J1</span> <span class="hoy-lista-id">J1.2.2</span> Project y Manifest</a></li>
+<li><a href="./j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.html" data-sesion="J1.5.1"><span class="punto punto-j1">J1</span> <span class="hoy-lista-id">J1.5.1</span> Dimensiones de una señal EEG</a></li>
+<li><a href="./j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.html" data-sesion="J1.8.1"><span class="punto punto-j1">J1</span> <span class="hoy-lista-id">J1.8.1</span> Un tipo para tu registro de EEG</a></li>
+<li><a href="./j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.html" data-sesion="J2.2.1"><span class="punto punto-j2">J2</span> <span class="hoy-lista-id">J2.2.1</span> Una semana de actigrafía</a></li>
+<li><a href="./j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.html" data-sesion="J3.2.3"><span class="punto punto-j3">J3</span> <span class="hoy-lista-id">J3.2.3</span> Pruebas que vigilan tu análisis</a></li>
+<li><a href="./j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.html" data-sesion="J3.8.4"><span class="punto punto-j3">J3</span> <span class="hoy-lista-id">J3.8.4</span> El espectro de un EEG</a></li>
+</ol>
 </div>
 </div>
-</section>
-<section id="todas-las-unidades" class="level2">
-<h2 class="anchored" data-anchor-id="todas-las-unidades">Todas las unidades</h2>
-<section id="j1-julia-esencial" class="level3">
-<h3 class="anchored" data-anchor-id="j1-julia-esencial"><a href="./j1-esencial/index.html">J1 · Julia esencial</a></h3>
-<!-- INDICE:J1:inicio -->
-<div class="indice-unidades">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Id</th>
-<th>Unidad</th>
-<th>Duración estimada</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>J1.1</td>
-<td><a href="./j1-esencial/j1-1-entorno/index.html">Instalación y entorno</a></td>
-<td>60 min <span class="dur-detalle">lectura 17 min · práctica 43 min</span></td>
-</tr>
-<tr class="even">
-<td>J1.2</td>
-<td><a href="./j1-esencial/j1-2-paquetes/index.html">Paquetes y reproducibilidad</a></td>
-<td>60 min <span class="dur-detalle">lectura 17 min · práctica 43 min</span></td>
-</tr>
-<tr class="odd">
-<td>J1.3</td>
-<td><a href="./j1-esencial/j1-3-tipos/index.html">Tipos, variables y control de flujo</a></td>
-<td>60 min <span class="dur-detalle">lectura 17 min · práctica 43 min</span></td>
-</tr>
-<tr class="even">
-<td>J1.4</td>
-<td><a href="./j1-esencial/j1-4-funciones/index.html">Funciones</a></td>
-<td>60 min <span class="dur-detalle">lectura 17 min · práctica 43 min</span></td>
-</tr>
-<tr class="odd">
-<td>J1.5</td>
-<td><a href="./j1-esencial/j1-5-arrays/index.html">Arrays y álgebra lineal</a></td>
-<td>120 min <span class="dur-detalle">lectura 35 min · práctica 85 min</span></td>
-</tr>
-<tr class="even">
-<td>J1.6</td>
-<td><a href="./j1-esencial/j1-6-datos/index.html">Datos tabulares</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="odd">
-<td>J1.7</td>
-<td><a href="./j1-esencial/j1-7-visualizacion/index.html">Visualización</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="even">
-<td>J1.8</td>
-<td><a href="./j1-esencial/j1-8-tipos-propios/index.html">Tipos propios y despacho múltiple</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-</tbody>
-</table>
+<div class="hoy-bloque hoy-necesidad necesidad">
+<p><span class="hoy-bloque-tit">Resolver una necesidad</span> <span class="hoy-bloque-mas"><a href="./necesidades.html">Todas las recetas →</a></span></p>
+<form class="necesidad-form" role="search" action="necesidades.html">
+  <label class="visually-hidden" for="necesidad">¿Qué necesitas hacer?</label>
+  <input id="necesidad" name="q" type="search" autocomplete="off" placeholder="¿Qué necesitas hacer?">
+  <button type="submit">Buscar</button>
+</form>
+<ul class="necesidad-resultados" aria-live="polite"></ul>
+<p class="necesidad-chips">
+  <a href="necesidades.html#receta-brainvision">leer un BrainVision</a>
+  <a href="necesidades.html#receta-notch">quitar la red de 50 Hz</a>
+  <a href="necesidades.html#receta-agrupar">agrupar actigrafía por día</a>
+  <a href="necesidades.html#receta-rendimiento">medir el rendimiento</a>
+</p>
 </div>
-<!-- INDICE:J1:fin -->
-</section>
-<section id="j2-datos-y-estadística" class="level3">
-<h3 class="anchored" data-anchor-id="j2-datos-y-estadística"><a href="./j2-datos/index.html">J2 · Datos y estadística</a></h3>
-<!-- INDICE:J2:inicio -->
-<div class="indice-unidades">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Id</th>
-<th>Unidad</th>
-<th>Duración estimada</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>J2.1</td>
-<td><a href="./j2-datos/j2-1-proyectos/index.html">Organización de proyectos de análisis</a></td>
-<td>60 min <span class="dur-detalle">lectura 17 min · práctica 43 min</span></td>
-</tr>
-<tr class="even">
-<td>J2.2</td>
-<td><a href="./j2-datos/j2-2-dataframes/index.html">DataFrames a fondo con fechas</a></td>
-<td>120 min <span class="dur-detalle">lectura 35 min · práctica 85 min</span></td>
-</tr>
-<tr class="odd">
-<td>J2.3</td>
-<td><a href="./j2-datos/j2-3-limpieza/index.html">Limpieza de datos</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="even">
-<td>J2.4</td>
-<td><a href="./j2-datos/j2-4-makie/index.html">Makie avanzado</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="odd">
-<td>J2.5</td>
-<td><a href="./j2-datos/j2-5-montecarlo/index.html">Distribuciones y Monte Carlo</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="even">
-<td>J2.6</td>
-<td><a href="./j2-datos/j2-6-inferencia/index.html">Inferencia estadística</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="odd">
-<td>J2.7</td>
-<td><a href="./j2-datos/j2-7-regresion/index.html">Regresión</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="even">
-<td>J2.8</td>
-<td><a href="./j2-datos/j2-8-ml/index.html">Aprendizaje automático: clasificación de estados</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-</tbody>
-</table>
+<div class="hoy-bloque hoy-al-dia">
+<p><span class="hoy-bloque-tit">Julia al día</span> <span class="hoy-bloque-mas"><a href="./al-dia/index.html">Nueve fichas →</a></span></p>
+<p><a href="./al-dia/index.html"><span class="hoy-fecha">10-12-2026</span> <strong>Unfold.jl</strong> · regresión sobre EEG con potenciales solapados</a></p>
+<p><a href="./al-dia/index.html"><span class="hoy-fecha">05-12-2026</span> <strong>Modern Julia Workflows</strong> · guía abierta: del script al paquete probado</a></p>
 </div>
-<!-- INDICE:J2:fin -->
-</section>
-<section id="j3-computación-científica" class="level3">
-<h3 class="anchored" data-anchor-id="j3-computación-científica"><a href="./j3-computacion/index.html">J3 · Computación científica</a></h3>
-<!-- INDICE:J3:inicio -->
-<div class="indice-unidades">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Id</th>
-<th>Unidad</th>
-<th>Duración estimada</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>J3.1</td>
-<td><a href="./j3-computacion/j3-1-rendimiento/index.html">Rendimiento</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="even">
-<td>J3.2</td>
-<td><a href="./j3-computacion/j3-2-paquetes/index.html">Módulos y paquetes</a></td>
-<td>60 min <span class="dur-detalle">lectura 17 min · práctica 43 min</span></td>
-</tr>
-<tr class="odd">
-<td>J3.3</td>
-<td><a href="./j3-computacion/j3-3-algebra-numerica/index.html">Álgebra lineal numérica</a></td>
-<td>120 min <span class="dur-detalle">lectura 35 min · práctica 85 min</span></td>
-</tr>
-<tr class="even">
-<td>J3.4</td>
-<td><a href="./j3-computacion/j3-4-raices/index.html">Raíces e interpolación</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="odd">
-<td>J3.5</td>
-<td><a href="./j3-computacion/j3-5-integracion-ad/index.html">Integración numérica y diferenciación automática</a></td>
-<td>90 min <span class="dur-detalle">lectura 24 min · práctica 66 min</span></td>
-</tr>
-<tr class="even">
-<td>J3.6</td>
-<td><a href="./j3-computacion/j3-6-edos/index.html">Ecuaciones diferenciales ordinarias</a></td>
-<td>120 min <span class="dur-detalle">lectura 36 min · práctica 84 min</span></td>
-</tr>
-<tr class="odd">
-<td>J3.7</td>
-<td><a href="./j3-computacion/j3-7-optimizacion/index.html">Optimización</a></td>
-<td>120 min <span class="dur-detalle">lectura 45 min · práctica 75 min</span></td>
-</tr>
-<tr class="even">
-<td>J3.8</td>
-<td><a href="./j3-computacion/j3-8-senales/index.html">Señales</a></td>
-<td>120 min <span class="dur-detalle">lectura 35 min · práctica 85 min</span></td>
-</tr>
-<tr class="odd">
-<td>J3.9</td>
-<td><a href="./j3-computacion/j3-9-grafos/index.html">Grafos y algoritmos (opcional)</a> <em>(opcional)</em></td>
-<td>60 min <span class="dur-detalle">lectura 20 min · práctica 40 min</span></td>
-</tr>
-</tbody>
-</table>
 </div>
-<!-- INDICE:J3:fin -->
-</section>
-</section>
-<section id="sobre-el-proyecto" class="level2">
-<h2 class="anchored" data-anchor-id="sobre-el-proyecto">Sobre el proyecto</h2>
-<p><strong>Autoría.</strong> Rafael Castro Triguero, Universidad de Córdoba.</p>
-<p><strong>Repositorio.</strong> Código, textos e historial de cambios en <a href="https://github.com/me1catrr/juliado">github.com/me1catrr/juliado</a>; los errores y sugerencias, en sus <a href="https://github.com/me1catrr/juliado/issues">issues</a>.</p>
-<p><strong>Recursos abiertos.</strong> Textos, diapositivas y figuras con licencia CC BY-SA 4.0, código con licencia MIT y datos con la licencia de su ficha. Más detalles en <a href="./about.html">Acerca de</a>.</p>
-<div class="creditos">
-<p>Este proyecto docente ha sido diseñado y desarrollado con apoyo de Claude Code (Anthropic), como herramienta de asistencia para programación, edición y producción de contenidos interactivos. La selección, revisión y responsabilidad académica de los materiales corresponden al autor. Creación: octubre de 2026, con Claude Code 2.1.300 a 2.1.311. Última revisión de la web: 4 de diciembre de 2026, con Claude Code 2.1.317. Los modelos utilizados constan en el historial de commits del repositorio.</p>
+<div class="hoy-pie">
+<p><span class="hoy-pie-biblio">Biblioteca: <a href="./j1-esencial/index.html"><span class="punto punto-j1">J1</span> Julia esencial</a> <a href="./j2-datos/index.html"><span class="punto punto-j2">J2</span> Datos</a> <a href="./j3-computacion/index.html"><span class="punto punto-j3">J3</span> Computación</a> <a href="./laboratorio/index.html"><span class="punto punto-lab">Lab</span> Laboratorio</a></span></p>
+<p><span class="hoy-pie-familia">Familia Do: <a href="https://me1catrr.github.io/claudedo/">ClaudeDo</a> · <a href="https://me1catrr.github.io/toolsdo/">ToolsDo</a> · <span class="hoy-pie-actual">JuliaDo</span> · Contenido CC BY-SA 4.0 · Código MIT · <a href="#creditos" class="hoy-creditos-enlace">Créditos</a></span></p>
 </div>
+</div>
+<div id="creditos" class="creditos">
+<p>Este proyecto docente ha sido diseñado y desarrollado con apoyo de Claude Code (Anthropic), como herramienta de asistencia para programación, edición y producción de contenidos interactivos. La selección, revisión y responsabilidad académica de los materiales corresponden al autor, Rafael Castro Triguero (Universidad de Córdoba). Creación: octubre de 2026, con Claude Code 2.1.300 a 2.1.311. Última revisión de la web: 11 de diciembre de 2026, con Claude Code 2.1.345. Los modelos utilizados constan en el historial de commits del repositorio.</p>
+</div>
+<script>
+// Portada de una pantalla: escala el contenido (todo va en em) para que quepa en el alto
+// disponible, entre 0,72 y 1,5 (0,64 en modo compacto); si ni así cabe, se desplaza en vez de cortarse.
+// Mismo método que la portada de ClaudeDo. En móvil estrecho, desplazamiento normal.
+(() => {
+  const pz = document.querySelector(".portada-hoy");
+  if (!pz) return;
+  const medirBarra = () => {
+    const nb = document.querySelector("#quarto-header");
+    document.documentElement.style.setProperty("--barra", (nb ? nb.offsetHeight : 64) + "px");
+  };
+  const necesita = () => {
+    // Lo que ocupa cada bloque, contando lo que desborda su casilla de la rejilla.
+    const r = [...pz.children, ...pz.querySelectorAll(".hoy-lado > *, .hoy-tarjeta:not([hidden]) > *")].filter((c) => c.getClientRects().length).map((c) => { const x = c.getBoundingClientRect(); return { top: x.top, bottom: x.top + Math.max(x.height, c.scrollHeight) }; });
+    const cs = getComputedStyle(pz);
+    return Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top))
+      + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  };
+  function ajustar() {
+    medirBarra();
+    pz.classList.remove("hoy-desplazable", "hoy-compacta");
+    if (!matchMedia("(min-width: 768px) and (min-height: 560px)").matches) { pz.style.setProperty("--ajuste", "1"); return; }
+    return ajustarDesde(1);
+  }
+  function ajustarDesde(f) {
+    for (let i = 0; i < 8; i++) {
+      pz.style.setProperty("--ajuste", String(f));
+      const ratio = pz.clientHeight / necesita();
+      if (ratio < 1) f *= Math.min(ratio, 0.99);
+      else if (ratio > 1.06 && f < 1.5) f = Math.min(1.5, f * Math.min(ratio, 1.1) * 0.99);
+      else break;
+      f = Math.max(pz.classList.contains("hoy-compacta") ? 0.64 : 0.72, Math.min(1.5, f));
+    }
+    // Ventana muy baja: antes de desplazar, se ocultan los detalles secundarios.
+    if (necesita() > pz.clientHeight + 1 && !pz.classList.contains("hoy-compacta")) {
+      pz.classList.add("hoy-compacta"); return ajustarDesde(f);
+    }
+    pz.classList.toggle("hoy-desplazable", necesita() > pz.clientHeight + 1);
+  }
+  // Cualquier cambio de tamaño (ventana, Split View del iPad, giro): reajustar.
+  let reloj, ancho = 0, alto = 0;
+  const programar = () => {
+    if (innerWidth === ancho && innerHeight === alto) return;
+    ancho = innerWidth; alto = innerHeight;
+    clearTimeout(reloj); reloj = setTimeout(ajustar, 60);
+  };
+  addEventListener("resize", programar, { passive: true });
+  new ResizeObserver(programar).observe(document.documentElement);
+  ajustar();
+  document.fonts && document.fonts.ready.then(ajustar);
+  // progreso.js cambia la tarjeta visible: volver a ajustar cuando lo haga.
+  new MutationObserver(() => ajustar()).observe(pz.querySelector(".hoy-sesiones"), { attributes: true, subtree: true, attributeFilter: ["hidden", "class"] });
+})();
+</script>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
-// Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
-// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
-// carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
+// Enlace activo de la barra superior. Quarto marca el primer enlace en muchas páginas
+// porque la barra lateral única empieza en aprender.qmd. Aquí se marca la sección cuya
+// carpeta contiene la página: las páginas de nivel, unidad y sesión (/jN-…/) marcan
+// «Aprender»; Laboratorio y Julia al día, su carpeta; el resto queda como lo pone Quarto.
 (() => {
   const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
   const ruta = location.pathname;
-  const nivel = enlaces.find((a) => {
-    const u = new URL(a.href, location.href);
-    if (u.origin !== location.origin) return false;
-    const dir = u.pathname.replace(/index\.html$/, "");
-    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
-  });
-  if (!nivel) return;
+  const propio = (a) => { const u = new URL(a.href, location.href); return u.origin === location.origin ? u : null; };
+  const raiz = (() => { const h = enlaces.map(propio).find((u) => u && /\/aprender\.html$/.test(u.pathname));
+    return h ? h.pathname.replace(/aprender\.html$/, "") : null; })();
+  let activo = null;
+  if (raiz && /^\/?j\d+-[^/]+\//.test(ruta.slice(raiz.length))) {
+    activo = enlaces.find((a) => /\/aprender\.html$/.test(propio(a)?.pathname || ""));
+  } else {
+    activo = enlaces.find((a) => {
+      const u = propio(a); if (!u) return false;
+      const dir = u.pathname.replace(/index\.html$/, "");
+      return dir.endsWith("/") && dir !== raiz && ruta.startsWith(dir);
+    }) || enlaces.find((a) => propio(a)?.pathname === ruta);
+  }
+  if (!activo) return;
   for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
-  const dir = new URL(nivel.href, location.href).pathname.replace(/index\.html$/, "");
-  nivel.classList.add("active");
-  nivel.setAttribute("aria-current", ruta === dir || ruta === dir + "index.html" ? "page" : "true");
+  activo.classList.add("active");
+  activo.setAttribute("aria-current", propio(activo).pathname === ruta ? "page" : "true");
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1079,8 +1004,314 @@ ul.task-list li input[type="checkbox"] {
   });
   </script>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div></div></footer><script>
+/* =============================================================================
+ * progreso.js: registro mínimo de lo estudiado (sesiones de JuliaDo)
+ *
+ * Lo inserta scripts/progreso.lua, en línea, solo en las páginas que lo usan:
+ *   - pie de sesión     ::: {.sesion-pie data-sesion="J1.5.1"}
+ *   - portada «Hoy»     ::: {.hoy-sesiones}  con tarjetas .hoy-tarjeta[data-sesion]
+ *   - «Mi progreso»     ::: {.mi-progreso}   con elementos [data-sesion]
+ *
+ * Una clave por sesión en localStorage: «juliado:v1:sesion:<id>», con el JSON
+ * {"estado": "estudiada" | "comprendida", "fecha": "AAAA-MM-DD"}. Sin clave, la
+ * sesión está pendiente. Nada sale del navegador y no hay que exportar nada.
+ * La lógica pura (siguienteSesion, normalizar…) se prueba con progreso.test.mjs.
+ * ========================================================================== */
+(function () {
+  "use strict";
+
+  const PREFIJO = "juliado:v1:sesion:";
+  const ESTADOS = ["pendiente", "estudiada", "comprendida"];
+  const ROTULO = { pendiente: "Pendiente", estudiada: "Estudiada", comprendida: "Comprendida" };
+  const SIMBOLO = { pendiente: "○", estudiada: "◐", comprendida: "●" };
+
+  /* ---------------------------- lógica pura ---------------------------- */
+
+  /** Valor guardado → {estado, fecha}. Admite el estado como texto suelto. */
+  function normalizar(valor) {
+    if (valor === null || valor === undefined || valor === "") return { estado: "pendiente", fecha: null };
+    let v = valor;
+    if (typeof v === "string") {
+      try { v = JSON.parse(v); } catch (e) { v = { estado: v }; }
+    }
+    if (typeof v === "string") v = { estado: v };
+    const estado = ESTADOS.includes(v && v.estado) ? v.estado : "pendiente";
+    return { estado, fecha: (v && typeof v.fecha === "string") ? v.fecha : null };
+  }
+
+  /** Primera sesión de `ids` sin estudiar; si todas lo están, la primera sin comprender;
+   *  si todas están comprendidas, null. `estados` es {id: estado}. */
+  function siguienteSesion(ids, estados) {
+    const de = (id) => (estados && estados[id]) || "pendiente";
+    return ids.find((id) => de(id) === "pendiente") ?? ids.find((id) => de(id) !== "comprendida") ?? null;
+  }
+
+  /** Fecha local AAAA-MM-DD → «11-12-2026». */
+  function fechaCorta(f) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f || "");
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+  }
+
+  function hoyISO(d = new Date()) {
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+
+  /* --------------------------- almacenamiento -------------------------- */
+
+  function leer(id) {
+    try { return normalizar(localStorage.getItem(PREFIJO + id)); } catch (e) { return normalizar(null); }
+  }
+  function fijar(id, estado) {
+    try {
+      if (estado === "pendiente") localStorage.removeItem(PREFIJO + id);
+      else localStorage.setItem(PREFIJO + id, JSON.stringify({ estado, fecha: hoyISO() }));
+    } catch (e) { /* sin almacenamiento: no se guarda */ }
+  }
+
+  /* ------------------------------- DOM --------------------------------- */
+
+  function el(tag, props, ...hijos) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    hijos.flat().forEach((h) => h && e.append(h));
+    return e;
+  }
+
+  function chip(estado, fecha) {
+    return el("span", { class: `prog-chip prog-${estado}`, text: `${SIMBOLO[estado]} ${ROTULO[estado]}${fecha ? " · " + fechaCorta(fecha) : ""}` });
+  }
+
+  /** Pie de sesión: dos botones de estado y una línea con lo guardado. */
+  function pieSesion(pie) {
+    const id = pie.dataset.sesion;
+    if (!id) return;
+    const caja = el("div", { class: "prog-botones", role: "group", "aria-label": "Registro de la sesión" });
+    const linea = el("p", { class: "prog-linea", "aria-live": "polite" });
+    const b1 = el("button", { type: "button", class: "prog-btn" });
+    const b2 = el("button", { type: "button", class: "prog-btn prog-btn-sec" });
+    function pintar() {
+      const { estado, fecha } = leer(id);
+      b1.textContent = estado === "pendiente" ? "Marcar como estudiada" : "✓ Estudiada";
+      b1.setAttribute("aria-pressed", String(estado !== "pendiente"));
+      b2.textContent = estado === "comprendida" ? "● La he comprendido" : "La he comprendido";
+      b2.setAttribute("aria-pressed", String(estado === "comprendida"));
+      linea.textContent = estado === "pendiente"
+        ? "Marca de este navegador. El registro común a tus equipos, en el REPL: hecho() al estudiarla, comprendida() al superar su Verificar."
+        : `${ROTULO[estado]} el ${fechaCorta(fecha)} en este navegador. En el REPL, hecho() o comprendida() lo dejan en iCloud.`;
+    }
+    b1.addEventListener("click", () => { fijar(id, leer(id).estado === "pendiente" ? "estudiada" : "pendiente"); pintar(); });
+    b2.addEventListener("click", () => { fijar(id, leer(id).estado === "comprendida" ? "estudiada" : "comprendida"); pintar(); });
+    caja.append(b1, b2);
+    pie.prepend(caja, linea);
+    pintar();
+  }
+
+  /** Portada: muestra la tarjeta de la sesión por la que seguir. */
+  function portada(bloque) {
+    const tarjetas = Array.from(bloque.querySelectorAll(".hoy-tarjeta[data-sesion]"));
+    if (!tarjetas.length) return;
+    const ids = tarjetas.map((t) => t.dataset.sesion);
+    const estados = Object.fromEntries(ids.map((id) => [id, leer(id).estado]));
+    const elegida = siguienteSesion(ids, estados) ?? ids[0];
+    bloque.classList.add("prog-listo");
+    for (const t of tarjetas) {
+      const es = t.dataset.sesion === elegida;
+      t.hidden = !es;
+      t.classList.toggle("hoy-activa", es);
+    }
+    for (const a of document.querySelectorAll(".hoy-lista [data-sesion]")) a.classList.toggle("hoy-actual", a.dataset.sesion === elegida);
+    const aviso = tarjetas.find((t) => t.dataset.sesion === elegida)?.querySelector(".hoy-estado");
+    if (aviso) {
+      const hechas = ids.filter((id) => estados[id] !== "pendiente").length;
+      aviso.textContent = hechas === 0 ? "Empieza por aquí."
+        : siguienteSesion(ids, estados) === null ? "Has comprendido todas las sesiones disponibles: repasa la que quieras o mira el mapa."
+        : `Sigue por aquí · ${hechas} de ${ids.length} sesiones estudiadas.`;
+    }
+  }
+
+  /** «Mi progreso»: estado y fecha de cada sesión de la lista. */
+  function miProgreso(bloque) {
+    for (const item of bloque.querySelectorAll("[data-sesion]")) {
+      const { estado, fecha } = leer(item.dataset.sesion);
+      item.querySelector(".prog-chip")?.remove();
+      item.dataset.estado = estado;
+      item.append(chip(estado, fecha));
+    }
+  }
+
+  function iniciar() {
+    document.querySelectorAll(".sesion-pie[data-sesion]").forEach(pieSesion);
+    document.querySelectorAll(".hoy-sesiones").forEach(portada);
+    document.querySelectorAll(".mi-progreso").forEach(miProgreso);
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+    else iniciar();
+  }
+
+  if (typeof globalThis !== "undefined" && globalThis.__PROG_TEST__) {
+    globalThis.__PROG_EXPORTS__ = { normalizar, siguienteSesion, fechaCorta, hoyISO, PREFIJO };
+  }
+})();
+
+</script>
+<script>
+/* =============================================================================
+ * necesidad.js: buscador «Resolver una necesidad» de la portada.
+ *
+ * Busca en el índice que Quarto genera para su propio buscador (search.json), así
+ * que encuentra sesiones, píldoras y secciones de todas las unidades sin mantener
+ * otra lista. Prioriza las recetas («¿Cómo hago…?», necesidades.html), luego las
+ * sesiones, y dentro de cada una los títulos. Sin JavaScript, el formulario abre la
+ * página de recetas filtrada. Admite sinónimos y raíces («filtrar» encuentra «filtro»,
+ * «más rápido» encuentra «rendimiento»).
+ * ========================================================================== */
+(function () {
+  "use strict";
+
+  /** Texto sin tildes y en minúsculas, para comparar. */
+  const esReceta = (href) => /(^|\/)necesidades\.html#receta-/.test(href);
+  const esSesion = (href) => /\/sesiones\//.test(href);
+
+  function plano(t) {
+    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  /** Sinónimos y formas habituales: una palabra de la consulta vale si aparece ella o
+   *  cualquiera de su grupo. Se amplía cuando una búsqueda real no encuentra lo que debía. */
+  const GRUPOS = [
+    ["red", "50", "notch", "linea", "interferencia"],
+    ["espectro", "espectral", "welch", "psd", "frecuencia", "frecuencias", "potencia"],
+    ["filtrar", "filtro", "filtros", "filtrado", "filtfilt"],
+    ["fecha", "fechas", "hora", "horas", "utc", "zona", "datetime", "timestamp"],
+    ["rapido", "rapida", "lento", "lenta", "rendimiento", "velocidad", "tarda", "benchmark", "memoria"],
+    ["test", "tests", "prueba", "pruebas", "verificar", "comprobar", "contrato"],
+    ["leer", "cargar", "abrir", "importar", "lectura"],
+    ["actigrafia", "acelerometro", "enmo", "epoch", "epochs", "actividad"],
+    ["eeg", "brainvision", "vhdr", "electroencefalograma", "canal", "canales"],
+    ["agrupar", "groupby", "combine", "resumir", "dia", "dias", "diario", "media"],
+    ["trasponer", "traspuesta", "permutedims", "orientacion", "dimensiones", "size"],
+  ].map((g) => g.map(plano));
+
+  /** Formas aceptables de una palabra: ella, su raíz (las 5 primeras letras si es larga)
+   *  y su grupo de sinónimos. */
+  function formas(w) {
+    const f = new Set([w]);
+    if (w.length > 5) f.add(w.slice(0, 5));
+    for (const g of GRUPOS) if (g.includes(w)) g.forEach((x) => f.add(x));
+    return [...f];
+  }
+  const palabraEntera = (texto, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(texto);
+
+  /** Puntuación de un título y un texto para una lista de palabras ya normalizadas.
+   *  Todas las palabras (o un sinónimo) deben aparecer; pesan más en el título, y más
+   *  si la coincidencia es exacta y como palabra entera. */
+  function puntuarTexto(titulo, texto, palabras) {
+    titulo = plano(titulo); texto = plano(texto);
+    let p = 0;
+    for (const w of palabras) {
+      const fs = formas(w);
+      if (palabraEntera(titulo, w)) p += 8;
+      else if (fs.some((x) => titulo.includes(x))) p += 5;
+      else if (palabraEntera(texto, w)) p += 2;
+      else if (fs.some((x) => texto.includes(x))) p += 1;
+      else return 0;          // todas las palabras deben aparecer
+    }
+    return p;
+  }
+
+  /** Puntuación de una entrada del índice de Quarto. */
+  function puntuar(entrada, palabras) {
+    let p = puntuarTexto(entrada.title + " " + (entrada.section || ""), entrada.text, palabras);
+    if (!p) return 0;
+    if (esReceta(entrada.href)) p += 6;
+    else if (esSesion(entrada.href)) p += 4;
+    else if (/(^|\/)laboratorio\//.test(entrada.href)) p += 3;
+    return p;
+  }
+
+  /** Palabras vacías: no ayudan a distinguir una receta de otra. */
+  const VACIAS = new Set(["como", "hago", "hacer", "quiero", "puedo", "mas", "muy", "una", "uno", "unos", "unas", "los", "las", "del", "con", "sin", "por", "para", "que", "mis", "mi", "de", "la", "el", "en", "un", "y", "o", "a", "al", "se", "lo", "su", "sus"]);
+  const palabrasDe = (consulta) => plano(consulta).split(/[^a-z0-9]+/).filter((w) => (w.length > 1 || /\d/.test(w)) && !VACIAS.has(w));
+
+  function buscar(indice, consulta, max = 6) {
+    const palabras = palabrasDe(consulta);
+    if (!palabras.length) return [];
+    const vistos = new Set();
+    return indice
+      .map((e) => ({ e, p: puntuar(e, palabras) }))
+      .filter((x) => x.p > 0)
+      .sort((a, b) => b.p - a.p)
+      .filter((x) => { const k = esReceta(x.e.href) ? x.e.href : x.e.href.split("#")[0]; if (vistos.has(k)) return false; vistos.add(k); return true; })
+      .slice(0, max)
+      .map((x) => x.e);
+  }
+
+  function iniciar() {
+    const caja = document.querySelector(".necesidad");
+    if (!caja || !caja.querySelector(".necesidad-resultados")) return;
+    const form = caja.querySelector("form");
+    const entrada = caja.querySelector("input[type=search]");
+    const lista = caja.querySelector(".necesidad-resultados");
+    let indice = null;
+    const raiz = new URL(document.querySelector('meta[name="quarto:offset"]')?.content || "./", location.href);
+
+    async function cargar() {
+      if (indice) return indice;
+      try { indice = await (await fetch(new URL("search.json", raiz))).json(); } catch (e) { indice = []; }
+      return indice;
+    }
+
+    async function mostrar(q) {
+      const res = buscar(await cargar(), q);
+      lista.replaceChildren(...res.map((e) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = new URL(e.href, raiz).href;
+        const t = document.createElement("strong");
+        const tipo = esReceta(e.href) ? "receta" : esSesion(e.href) ? "sesión" : "";
+        if (tipo) { const s = document.createElement("span"); s.className = "necesidad-tipo" + (tipo === "receta" ? " necesidad-tipo-receta" : ""); s.textContent = tipo; a.append(s); }
+        t.textContent = esReceta(e.href) && e.section ? e.section : e.title;
+        a.append(t);
+        li.append(a);
+        return li;
+      }));
+      if (!res.length && q.trim()) {
+        const li = document.createElement("li");
+        li.className = "necesidad-nada";
+        li.textContent = "Nada todavía. Prueba con otras palabras o con el buscador de la barra superior.";
+        lista.append(li);
+      }
+    }
+
+    let espera;
+    entrada.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(() => mostrar(entrada.value), 150); });
+    form.addEventListener("submit", (ev) => { ev.preventDefault(); mostrar(entrada.value); });
+    // Esc o un clic fuera cierran la lista de resultados.
+    entrada.addEventListener("keydown", (ev) => { if (ev.key === "Escape") lista.replaceChildren(); });
+    document.addEventListener("click", (ev) => { if (!caja.contains(ev.target)) lista.replaceChildren(); });
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+    else iniciar();
+  }
+  // La página de recetas usa la misma puntuación para ordenar y filtrar (necesidades.qmd).
+  if (typeof window !== "undefined") window.JuliaDoBuscador = { plano, puntuarTexto, palabrasDe };
+  if (typeof globalThis !== "undefined" && globalThis.__NEC_TEST__) globalThis.__NEC_EXPORTS__ = { plano, puntuar, puntuarTexto, palabrasDe, buscar, esReceta };
+})();
+
+</script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div></div></footer></body></html>
+</body></html>

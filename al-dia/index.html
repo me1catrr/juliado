@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Julia al día – JuliaDo</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../recursos/identidad/fig/marca.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-dbd1c2118d0d6c6d1617f804f14510ee.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1df8d651eaacaaf05848f32f152118f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed al-dia fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../recursos/identidad/fig/marca.svg" alt="JuliaDo" class="navbar-logo light-content">
+    <img src="../recursos/identidad/fig/marca.svg" alt="JuliaDo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">JuliaDo</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Hoy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../aprender.html"> 
+<span class="menu-text">Aprender</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../necesidades.html"> 
+<span class="menu-text">¿Cómo hago…?</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../laboratorio/index.html"> 
+<span class="menu-text">Laboratorio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../al-dia/index.html" aria-current="page"> 
+<span class="menu-text">Julia al día</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../progreso.html"> 
+<span class="menu-text">Mi progreso</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Acerca de</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1catrr/juliado"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Julia al día</h1>
+<p class="subtitle lead">Cinco minutos para empezar: lo nuevo de Julia que puede servirte, explicado y fechado</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="al-dia-intro">
+<p>Una selección razonada, no un agregador: solo entra lo que puede mejorar tus códigos de EEG, actigrafía, procesamiento de señales, métodos numéricos o dinámica estructural. Cada ficha dice qué es, quién lo publica, para qué te sirve, de dónde sale y hasta dónde se ha comprobado. Claude busca, contrasta y prepara las fichas al revisar el proyecto; tú solo lees y decides si alguna merece una sesión práctica.</p>
+</div>
+<div class="al-dia-niveles">
+<p><strong>Nivel de comprobación</strong>, de menos a más: <span class="nivel-anunciado">▮▯▯▯ Anunciado</span> solo lo afirma su anuncio · <span class="nivel-documentado">▮▮▯▯ Documentado</span> figura en la documentación o el repositorio · <span class="nivel-ejecutado">▮▮▮▯ Ejecutado</span> lo hemos ejecutado y funciona · <span class="nivel-verificado">▮▮▮▮ Verificado</span> ejecutado y contrastado con una referencia.</p>
+</div>
+<div class="al-dia-fichas">
+<article class="ficha-al-dia" data-categoria="paquete-por-descubrir">
+<p class="ficha-meta"><time datetime="2026-12-10">10-12-2026</time><span class="ficha-cat">Paquete por descubrir</span></p>
+<h2 class="anchored">Unfold.jl: regresión sobre EEG con corrección de solapamiento</h2>
+<p class="ficha-autoria">Benedikt Ehinger y colaboradores (unfoldtoolbox) <span class="ficha-nivel nivel-documentado" title="Documentado: figura en la documentación o el repositorio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Documentado</span></p>
+<p>Paquete para ajustar modelos de regresión (lineales, GAM, mixtos y de deconvolución) directamente sobre señales biológicas continuas como el EEG: estima la respuesta a cada tipo de evento aunque las respuestas de eventos próximos se solapen.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Cuando los marcadores de un registro están tan juntos que los potenciales evocados se superponen, promediar épocas sesga el resultado. Prueba antes con el EEG sintético del curso y sus marcadores; si encaja, merecería una sesión práctica.</p>
+<p class="ficha-fuente"><a href="https://github.com/unfoldtoolbox/Unfold.jl">Fuente original</a> · <span>Repositorio leído el 11-12-2026: licencia MIT, versión 0.8.14 del 10-12-2026, activo y no archivado.</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://doi.org/10.7717/peerj.7838">la fuente primaria</a>: Método descrito en Ehinger y Dimigen (2019), PeerJ, que el propio paquete pide citar.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="recurso-formativo">
+<p class="ficha-meta"><time datetime="2026-12-05">05-12-2026</time><span class="ficha-cat">Recurso de formación</span></p>
+<h2 class="anchored">Modern Julia Workflows: buenas prácticas para pasar del script al paquete</h2>
+<p class="ficha-autoria">Guillaume Dalle, Jacobus Smit y Adrian Hill <span class="ficha-nivel nivel-documentado" title="Documentado: figura en la documentación o el repositorio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Documentado</span></p>
+<p>Guía abierta en cuatro partes de dificultad creciente: escribir, probar, compartir y optimizar código Julia. No enseña sintaxis: reúne las herramientas y costumbres que hacen el trabajo diario más cómodo (entornos, Revise, pruebas, perfilado, estabilidad de tipos).</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Complementa la primera semana: su parte «Testing» amplía J3.2.3 y la de «Optimizing» prepara J3.1. Léela por partes, cuando la sesión correspondiente te deje una duda.</p>
+<p class="ficha-fuente"><a href="https://modernjuliaworkflows.org/">Fuente original</a> · <span>Portada e índice leídos el 11-12-2026; repositorio con licencia MIT y último cambio el 05-12-2026.</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://github.com/modernjuliaworkflows/modernjuliaworkflows.github.io">la fuente primaria</a>: Repositorio público de la guía, con sus autores entre los principales contribuidores.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="paquetes">
+<p class="ficha-meta"><time datetime="2026-11-01">01-11-2026</time><span class="ficha-cat">Paquetes</span></p>
+<h2 class="anchored">ThreadTeams.jl: hilos baratos sobre OhMyThreads.jl</h2>
+<p class="ficha-autoria">Valentin Churavy <span class="ficha-nivel nivel-documentado" title="Documentado: figura en la documentación o el repositorio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Documentado</span></p>
+<p>Paquete nuevo de Valentin Churavy (licencia MIT, creado el 14-10-2026): un conjunto de hilos de trabajo que esperan aparcados para lanzar bucles paralelos cortos con poco coste, al estilo de Polyester.jl pero sin depender de detalles internos de Julia.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Candidato para paralelizar bucles cortos por canal o por participante (espectros, métricas por epoch). Es muy reciente: pruébalo primero en un ejemplo sintético y mide frente a <code>Threads.@threads</code>.</p>
+<p class="ficha-aviso">Paquete muy reciente: sin probar aún en el curso.</p>
+<p class="ficha-fuente"><a href="https://discourse.julialang.org/t/this-month-in-julia-world-2026-10/141631">Fuente original</a> · <span>Boletín «This month in Julia World» de octubre de 2026 (publicado el 01-11-2026).</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://github.com/vchuravy/ThreadTeams.jl">la fuente primaria</a>: Repositorio consultado el 11-12-2026: activo, MIT, último cambio el 16-11-2026.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="paquete-por-descubrir">
+<p class="ficha-meta"><time datetime="2026-10-28">28-10-2026</time><span class="ficha-cat">Paquete por descubrir</span></p>
+<h2 class="anchored">DimensionalData.jl: matrices que saben qué es cada dimensión</h2>
+<p class="ficha-autoria">Rafael Schouten y colaboradores (rafaqz/DimensionalData.jl) <span class="ficha-nivel nivel-verificado" title="Verificado: ejecutado y contrastado con una referencia"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Verificado</span></p>
+<p>Envuelve un array con dimensiones con nombre y coordenadas: en vez de recordar que la columna 30 es Oz, se escribe <code>A[canal=At("Oz")]</code>, y <code>A[Ti=1.0 .. 2.0]</code> selecciona por tiempo en segundos. Las operaciones como <code>mean(A; dims=Ti)</code> conservan los nombres.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Ataca de raíz el error de J1.5.1 (confundir muestras × canales con canales × muestras) en EEG y actigrafía. Antes de adoptarlo en un código real, conviene medir que no ralentiza los bucles críticos.</p>
+<p class="ficha-fuente"><a href="https://github.com/rafaqz/DimensionalData.jl">Fuente original</a> · <span>Ejecutado el 11-12-2026 con la versión 0.30.3 en un entorno aparte, sobre el EEG sintético del curso: <code>A[canal=At("Oz")]</code> coincide con <code>r.datos[:, 30]</code>, <code>A[Ti=1.0 .. 2.0]</code> da 501 muestras × 31 canales y la media por canal coincide con la de <code>Statistics</code>.</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://rafaqz.github.io/DimensionalData.jl/stable/">la fuente primaria</a>: Repositorio con licencia MIT, activo (último cambio el 11-11-2026) y con documentación propia.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="paquete-por-descubrir">
+<p class="ficha-meta"><time datetime="2026-10-26">26-10-2026</time><span class="ficha-cat">Paquete por descubrir</span></p>
+<h2 class="anchored">OhMyThreads.jl: paralelizar un bucle por canales sin pelearse con los hilos</h2>
+<p class="ficha-autoria">JuliaFolds2 (Carsten Bauer, Mason Protter y colaboradores) <span class="ficha-nivel nivel-verificado" title="Verificado: ejecutado y contrastado con una referencia"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Verificado</span></p>
+<p>Funciones de alto nivel para repartir trabajo entre hilos (<code>tmap</code>, <code>tforeach</code>, <code>tmapreduce</code>) que eligen por ti cómo dividir la tarea y evitan las trampas habituales de <code>Threads.@threads</code> con variables compartidas.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> El paso natural cuando un bucle por canales o por participante es lento de verdad (véase el Laboratorio de la red de 50 Hz). Arranca Julia con <code>julia -t auto</code> para tener varios hilos.</p>
+<p class="ficha-fuente"><a href="https://github.com/JuliaFolds2/OhMyThreads.jl">Fuente original</a> · <span>Ejecutado el 11-12-2026 con la versión 0.8.9 y 4 hilos en un entorno aparte: la potencia media de los 31 canales con <code>tmap</code> coincide con la del bucle en serie.</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://juliafolds2.github.io/OhMyThreads.jl/">la fuente primaria</a>: Es la base sobre la que se construye ThreadTeams.jl (ficha más abajo); licencia MIT, activo.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="rendimiento">
+<p class="ficha-meta"><time datetime="2026-09-10">10-09-2026</time><span class="ficha-cat">Rendimiento</span></p>
+<h2 class="anchored">Julia 1.13 arranca y precompila más deprisa</h2>
+<p class="ficha-autoria">Equipo de desarrollo de Julia (julialang.org) <span class="ficha-nivel nivel-anunciado" title="Anunciado: solo lo afirma su anuncio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>Anunciado</span></p>
+<p>El anuncio de Julia 1.13 da un arranque en vacío un 20 % más rápido que 1.12 (69,1 frente a 56,7 ms) y en torno a un 30 % menos de tiempo de precompilación de paquetes, medido sobre 39 flujos de trabajo de la comunidad.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Menos espera cada vez que abres el REPL o lanzas un script de análisis de EEG o actigrafía desde la terminal. Antes de migrar, compruébalo con tus propios scripts: la ganancia depende de qué paquetes cargues.</p>
+<p class="ficha-aviso">Cifras del anuncio, sin medir aún en nuestros equipos.</p>
+<p class="ficha-fuente"><a href="https://julialang.org/blog/2026/09/julia-1.13-highlights/">Fuente original</a> · <span>Cifras leídas en el anuncio el 11-12-2026 (hyperfine, 20 ejecuciones; 39 flujos TTFX).</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="herramientas">
+<p class="ficha-meta"><time datetime="2026-09-10">10-09-2026</time><span class="ficha-cat">Herramientas</span></p>
+<h2 class="anchored">Ctrl-C vuelve a parar scripts largos y llega --trace-eval</h2>
+<p class="ficha-autoria">Equipo de desarrollo de Julia (julialang.org) <span class="ficha-nivel nivel-documentado" title="Documentado: figura en la documentación o el repositorio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Documentado</span></p>
+<p>En 1.13, Ctrl-C vuelve a interrumpir el código de usuario aunque esté esperando en <code>sleep</code> o en lectura de ficheros, y el REPL aguanta pulsaciones repetidas. La nueva opción <code>julia --trace-eval script.jl</code> va mostrando qué expresión de nivel superior se está evaluando.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Útil con los procesamientos por lotes que tardan horas: puedes cortar uno sin perder la sesión y, si un script parece colgado, <code>--trace-eval</code> te dice en qué línea está.</p>
+<p class="ficha-fuente"><a href="https://julialang.org/blog/2026/09/julia-1.13-highlights/">Fuente original</a> · <span>Apartados «Scheduler and interrupt fixes» y «Tracing top-level evaluation» del anuncio (11-12-2026).</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://github.com/JuliaLang/julia/blob/release-1.13/NEWS.md">la fuente primaria</a>: NEWS.md de Julia 1.13 recoge --trace-eval; el arreglo de Ctrl-C solo figura en el anuncio.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="lenguaje">
+<p class="ficha-meta"><time datetime="2026-09-10">10-09-2026</time><span class="ficha-cat">Lenguaje</span></p>
+<h2 class="anchored">@which y @code_typed aceptan tipos en lugar de valores</h2>
+<p class="ficha-autoria">Equipo de desarrollo de Julia (julialang.org) <span class="ficha-nivel nivel-documentado" title="Documentado: figura en la documentación o el repositorio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Documentado</span></p>
+<p>Las macros de introspección <code>@which</code>, <code>@code_typed</code> y <code>@edit</code> admiten argumentos anotados solo con su tipo, como <code>@which push!(::Vector{Int}, 1)</code>, sin tener que construir un valor de ejemplo.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Para averiguar qué método se ejecuta con una matriz de EEG de 31 canales o con un tipo propio del modelo estructural sin cargar los datos: basta con escribir <code>::Matrix{Float64}</code>.</p>
+<p class="ficha-fuente"><a href="https://julialang.org/blog/2026/09/julia-1.13-highlights/">Fuente original</a> · <span>Apartado «Introspection with type annotations» del anuncio (11-12-2026).</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://github.com/JuliaLang/julia/blob/release-1.13/NEWS.md">la fuente primaria</a>: Confirmado en NEWS.md de Julia 1.13, apartado InteractiveUtils.</span>
+</p>
+</article>
+<article class="ficha-al-dia" data-categoria="buenas-practicas">
+<p class="ficha-meta"><time datetime="2026-09-10">10-09-2026</time><span class="ficha-cat">Buenas prácticas</span></p>
+<h2 class="anchored">El Manifest recuerda de qué registro viene cada paquete</h2>
+<p class="ficha-autoria">Equipo de desarrollo de Julia (julialang.org) <span class="ficha-nivel nivel-anunciado" title="Anunciado: solo lo afirma su anuncio"><span class="ficha-nivel-barras" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>Anunciado</span></p>
+<p>Pkg guarda en <code>Manifest.toml</code> el registro de origen de cada paquete y lo instala solo al hacer <code>Pkg.instantiate()</code>. Antes había que añadir a mano los registros que no eran el general.</p>
+<p class="ficha-para-ti"><strong>Para ti.</strong> Si algún proyecto usa un registro propio, el entorno se reproduce en otro Mac sin pasos manuales. Con el registro general, no cambia nada.</p>
+<p class="ficha-aviso">Solo en el anuncio; sin confirmar en el registro de cambios de Pkg.</p>
+<p class="ficha-fuente"><a href="https://julialang.org/blog/2026/09/julia-1.13-highlights/">Fuente original</a> · <span>Apartado «Registries for packages tracked in the manifest» del anuncio (11-12-2026).</span>
+<br><span class="ficha-contraste">Contrastado con <a href="https://github.com/JuliaLang/Pkg.jl/blob/release-1.13/CHANGELOG.md">la fuente primaria</a>: No figura en el CHANGELOG de Pkg 1.13: comprobarlo antes de contar con ello.</span>
+</p>
+</article>
+<article class="ficha-al-dia ficha-vacia" data-categoria="paquete-por-descubrir">
+<p class="ficha-meta"><span class="ficha-cat">Paquete por descubrir</span></p>
+<h2 class="anchored">El siguiente descubrimiento</h2>
+<p>Paquetes, bibliotecas y recursos de formación que todavía no usas y que podrían mejorar uno de tus códigos: qué problema resuelve, un ejemplo mínimo con datos sintéticos del curso y qué habría que comprobar antes de adoptarlo (licencia, mantenimiento y pruebas). La ficha la prepara Claude a partir de las fuentes habituales; tú decides si merece una sesión práctica.</p>
+</article>
+</div>
+<div class="al-dia-fuentes">
+<p><strong>Fuentes que se consultan.</strong> Documentación oficial y blog de <a href="https://julialang.org/blog/">julialang.org</a>, <a href="https://discourse.julialang.org/">Julia Discourse</a> (con su boletín mensual), JuliaCon, JuliaHub, los repositorios de GitHub de los paquetes, blogs especializados y publicaciones de computación científica. Cada ficha enlaza su fuente original y cita a sus autores; los textos están redactados con palabras propias. Los paquetes se prueban en un entorno aparte, nunca en el del curso, hasta que una sesión los incorpore.</p>
+</div>
+
+
+
+</main> <!-- /main -->
+<script>
+// Enlace activo de la barra superior. Quarto marca el primer enlace en muchas páginas
+// porque la barra lateral única empieza en aprender.qmd. Aquí se marca la sección cuya
+// carpeta contiene la página: las páginas de nivel, unidad y sesión (/jN-…/) marcan
+// «Aprender»; Laboratorio y Julia al día, su carpeta; el resto queda como lo pone Quarto.
+(() => {
+  const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
+  const ruta = location.pathname;
+  const propio = (a) => { const u = new URL(a.href, location.href); return u.origin === location.origin ? u : null; };
+  const raiz = (() => { const h = enlaces.map(propio).find((u) => u && /\/aprender\.html$/.test(u.pathname));
+    return h ? h.pathname.replace(/aprender\.html$/, "") : null; })();
+  let activo = null;
+  if (raiz && /^\/?j\d+-[^/]+\//.test(ruta.slice(raiz.length))) {
+    activo = enlaces.find((a) => /\/aprender\.html$/.test(propio(a)?.pathname || ""));
+  } else {
+    activo = enlaces.find((a) => {
+      const u = propio(a); if (!u) return false;
+      const dir = u.pathname.replace(/index\.html$/, "");
+      return dir.endsWith("/") && dir !== raiz && ruta.startsWith(dir);
+    }) || enlaces.find((a) => propio(a)?.pathname === ruta);
+  }
+  if (!activo) return;
+  for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
+  activo.classList.add("active");
+  activo.setAttribute("aria-current", propio(activo).pathname === ruta ? "page" : "true");
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/me1catrr\.github\.io\/juliado\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/al-dia/index.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div></div></footer></body></html>

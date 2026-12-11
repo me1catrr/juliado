@@ -78,10 +78,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-dbd1c2118d0d6c6d1617f804f14510ee.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f07746b528e3999cb87a87f18ca9a457.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1df8d651eaacaaf05848f32f152118f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,7 +98,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
@@ -143,7 +146,178 @@ window.Quarto = {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -165,20 +339,28 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="../../index.html" aria-current="page"> 
-<span class="menu-text">Inicio</span></a>
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Hoy</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../j1-esencial/index.html"> 
-<span class="menu-text">J1 · Julia esencial</span></a>
+    <a class="nav-link active" href="../../aprender.html" aria-current="page"> 
+<span class="menu-text">Aprender</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../j2-datos/index.html"> 
-<span class="menu-text">J2 · Datos y estadística</span></a>
+    <a class="nav-link" href="../../necesidades.html"> 
+<span class="menu-text">¿Cómo hago…?</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../j3-computacion/index.html"> 
-<span class="menu-text">J3 · Computación científica</span></a>
+    <a class="nav-link" href="../../laboratorio/index.html"> 
+<span class="menu-text">Laboratorio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../al-dia/index.html"> 
+<span class="menu-text">Julia al día</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../progreso.html"> 
+<span class="menu-text">Mi progreso</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -194,6 +376,7 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -216,8 +399,14 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Vista general</span></a>
+  <a href="../../aprender.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Biblioteca</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../mapa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mapa del itinerario</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -229,18 +418,40 @@ window.Quarto = {
           </a> 
       </div>
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../j1-esencial/j1-1-entorno/index.html" class="sidebar-item-text sidebar-link">
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j1-esencial/j1-1-entorno/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">J1.1 · Instalación y entorno</span></a>
-  </div>
-</li>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../j1-esencial/j1-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.2 · Paquetes y reproducibilidad</span></a>
+  <a href="../../j1-esencial/j1-1-entorno/sesiones/j1-1-3-del-repl-al-script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J1.1.3 · Del REPL al script</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j1-esencial/j1-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.2 · Paquetes y reproducibilidad</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../j1-esencial/j1-2-paquetes/sesiones/j1-2-2-reproducibilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J1.2.2 · Project.toml, Manifest.toml y reproducibilidad</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j1-esencial/j1-3-tipos/index.html" class="sidebar-item-text sidebar-link">
@@ -253,12 +464,23 @@ window.Quarto = {
  <span class="menu-text">J1.4 · Funciones</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j1-esencial/j1-5-arrays/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.5 · Arrays y álgebra lineal</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../j1-esencial/j1-5-arrays/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.5 · Arrays y álgebra lineal</span></a>
+  <a href="../../j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J1.5.1 · Dimensiones de una señal EEG</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j1-esencial/j1-6-datos/index.html" class="sidebar-item-text sidebar-link">
@@ -271,35 +493,57 @@ window.Quarto = {
  <span class="menu-text">J1.7 · Visualización</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j1-esencial/j1-8-tipos-propios/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J1.8 · Tipos propios y despacho múltiple</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../j1-esencial/j1-8-tipos-propios/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J1.8 · Tipos propios y despacho múltiple</span></a>
+  <a href="../../j1-esencial/j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J1.8.1 · Un tipo para tu registro de EEG</span></a>
   </div>
 </li>
+      </ul>
+  </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../j2-datos/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">J2 · Datos y estadística</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j2-datos/j2-1-proyectos/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">J2.1 · Organización de proyectos de análisis</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j2-datos/j2-2-dataframes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J2.2 · DataFrames a fondo con fechas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../j2-datos/j2-2-dataframes/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J2.2 · DataFrames a fondo con fechas</span></a>
+  <a href="../../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J2.2.1 · Una semana de actigrafía con DataFrames</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j2-datos/j2-3-limpieza/index.html" class="sidebar-item-text sidebar-link">
@@ -342,23 +586,34 @@ window.Quarto = {
       <div class="sidebar-item-container"> 
             <a href="../../j3-computacion/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">J3 · Computación científica</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j3-computacion/j3-1-rendimiento/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">J3.1 · Rendimiento</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j3-computacion/j3-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.2 · Módulos y paquetes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../j3-computacion/j3-2-paquetes/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.2 · Módulos y paquetes</span></a>
+  <a href="../../j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J3.2.3 · Pruebas que vigilan tu análisis</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j3-computacion/j3-3-algebra-numerica/index.html" class="sidebar-item-text sidebar-link">
@@ -389,12 +644,23 @@ window.Quarto = {
  <span class="menu-text">J3.7 · Optimización</span></a>
   </div>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../j3-computacion/j3-8-senales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J3.8 · Señales</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../j3-computacion/j3-8-senales/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">J3.8 · Señales</span></a>
+  <a href="../../j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sesión J3.8.4 · El espectro de un EEG</span></a>
   </div>
 </li>
+      </ul>
+  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../j3-computacion/j3-9-grafos/index.html" class="sidebar-item-text sidebar-link">
@@ -432,6 +698,7 @@ window.Quarto = {
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../j1-esencial/index.html">J1 · Julia esencial</a></li><li class="breadcrumb-item"><a href="../../j1-esencial/j1-7-visualizacion/index.html">J1.7 · Visualización</a></li></ol></nav>
 <div class="quarto-title">
@@ -776,27 +1043,47 @@ Figura&nbsp;2: Registro y espectro de la planta 3 del edificio. Arriba, los 10 p
 
 </main> <!-- /main -->
 <script>
-// Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
-// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
-// carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
+// Enlace activo de la barra superior. Quarto marca el primer enlace en muchas páginas
+// porque la barra lateral única empieza en aprender.qmd. Aquí se marca la sección cuya
+// carpeta contiene la página: las páginas de nivel, unidad y sesión (/jN-…/) marcan
+// «Aprender»; Laboratorio y Julia al día, su carpeta; el resto queda como lo pone Quarto.
 (() => {
   const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
   const ruta = location.pathname;
-  const nivel = enlaces.find((a) => {
-    const u = new URL(a.href, location.href);
-    if (u.origin !== location.origin) return false;
-    const dir = u.pathname.replace(/index\.html$/, "");
-    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
-  });
-  if (!nivel) return;
+  const propio = (a) => { const u = new URL(a.href, location.href); return u.origin === location.origin ? u : null; };
+  const raiz = (() => { const h = enlaces.map(propio).find((u) => u && /\/aprender\.html$/.test(u.pathname));
+    return h ? h.pathname.replace(/aprender\.html$/, "") : null; })();
+  let activo = null;
+  if (raiz && /^\/?j\d+-[^/]+\//.test(ruta.slice(raiz.length))) {
+    activo = enlaces.find((a) => /\/aprender\.html$/.test(propio(a)?.pathname || ""));
+  } else {
+    activo = enlaces.find((a) => {
+      const u = propio(a); if (!u) return false;
+      const dir = u.pathname.replace(/index\.html$/, "");
+      return dir.endsWith("/") && dir !== raiz && ruta.startsWith(dir);
+    }) || enlaces.find((a) => propio(a)?.pathname === ruta);
+  }
+  if (!activo) return;
   for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
-  const dir = new URL(nivel.href, location.href).pathname.replace(/index\.html$/, "");
-  nivel.classList.add("active");
-  nivel.setAttribute("aria-current", ruta === dir || ruta === dir + "index.html" ? "page" : "true");
+  activo.classList.add("active");
+  activo.setAttribute("aria-current", propio(activo).pathname === ruta ? "page" : "true");
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1279,8 +1566,31 @@ Figura&nbsp;2: Registro y espectro de la planta 3 del edificio. Arriba, los 10 p
   /* ------------------------------------------------------------------ */
   /* Almacenamiento local (con tolerancia a que no exista)               */
   /* ------------------------------------------------------------------ */
-  // Prefijo histórico de las claves: se conserva para no borrar las respuestas ya guardadas.
-  const PREFIJO = "resonancia:ej:" +(typeof location !== "undefined" ? location.pathname : "");
+  // Claves «juliado:v1:ej:<ruta>:<id>». Las guardadas con el prefijo histórico
+  // «resonancia:ej:» se trasladan en silencio la primera vez (véase migrarClaves).
+  const PREFIJO_ANTIGUO = "resonancia:ej:";
+  const PREFIJO_BASE = "juliado:v1:ej:";
+  const PREFIJO = PREFIJO_BASE + (typeof location !== "undefined" ? location.pathname : "");
+
+  /** Copia cada clave «resonancia:ej:…» a «juliado:v1:ej:…» (sin pisar una nueva que ya
+   *  exista) y borra la antigua. `almacen` es localStorage o cualquier objeto con su misma
+   *  interfaz (length, key, getItem, setItem, removeItem). Devuelve cuántas trasladó. */
+  function migrarClaves(almacen) {
+    let n = 0;
+    try {
+      const antiguas = [];
+      for (let i = 0; i < almacen.length; i++) {
+        const k = almacen.key(i);
+        if (k && k.startsWith(PREFIJO_ANTIGUO)) antiguas.push(k);
+      }
+      for (const k of antiguas) {
+        const nueva = PREFIJO_BASE + k.slice(PREFIJO_ANTIGUO.length);
+        if (almacen.getItem(nueva) === null) { almacen.setItem(nueva, almacen.getItem(k)); n++; }
+        almacen.removeItem(k);
+      }
+    } catch (e) { /* sin almacenamiento */ }
+    return n;
+  }
 
   function leer(id) {
     try {
@@ -1575,6 +1885,7 @@ Figura&nbsp;2: Registro y espectro de la planta 3 del edificio. Arriba, los 10 p
   }
 
   function iniciar() {
+    if (typeof localStorage !== "undefined") migrarClaves(localStorage);
     const lista = Array.from(document.querySelectorAll(".ejercicio"));
     if (!lista.length) return;
     lista.forEach((e, i) => construir(e, i + 1));
@@ -1588,7 +1899,7 @@ Figura&nbsp;2: Registro y espectro de la planta 3 del edificio. Arriba, los 10 p
   }
 
   if (typeof globalThis !== "undefined" && globalThis.__EJ_TEST__) {
-    globalThis.__EJ_EXPORTS__ = { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas };
+    globalThis.__EJ_EXPORTS__ = { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas, migrarClaves };
   }
 })();
 

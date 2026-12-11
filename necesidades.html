@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>¿Cómo hago…? – JuliaDo</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./recursos/identidad/fig/marca.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-dbd1c2118d0d6c6d1617f804f14510ee.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-732f3d75d00face9dd515e15f681ac2e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1df8d651eaacaaf05848f32f152118f5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-567572d032f942f96e2c689f296e505a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed necesidades quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./recursos/identidad/fig/marca.svg" alt="JuliaDo" class="navbar-logo light-content">
+    <img src="./recursos/identidad/fig/marca.svg" alt="JuliaDo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">JuliaDo</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hoy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./aprender.html"> 
+<span class="menu-text">Aprender</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./necesidades.html" aria-current="page"> 
+<span class="menu-text">¿Cómo hago…?</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./laboratorio/index.html"> 
+<span class="menu-text">Laboratorio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./al-dia/index.html"> 
+<span class="menu-text">Julia al día</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./progreso.html"> 
+<span class="menu-text">Mi progreso</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Acerca de</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1catrr/juliado"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Recetas</h2>
+   
+  <ul class="collapse">
+  <li><a href="#receta-brainvision" id="toc-receta-brainvision" class="nav-link active" data-scroll-target="#receta-brainvision">Leer un fichero BrainVision</a></li>
+  <li><a href="#receta-orientacion" id="toc-receta-orientacion" class="nav-link" data-scroll-target="#receta-orientacion">Pasar de canales × muestras a muestras × canales</a></li>
+  <li><a href="#receta-notch" id="toc-receta-notch" class="nav-link" data-scroll-target="#receta-notch">Quitar la red de 50 Hz</a></li>
+  <li><a href="#receta-welch" id="toc-receta-welch" class="nav-link" data-scroll-target="#receta-welch">Estimar el espectro con Welch</a></li>
+  <li><a href="#receta-agrupar" id="toc-receta-agrupar" class="nav-link" data-scroll-target="#receta-agrupar">Agrupar actigrafía por día y por hora</a></li>
+  <li><a href="#receta-utc" id="toc-receta-utc" class="nav-link" data-scroll-target="#receta-utc">Pasar la hora local del dispositivo a UTC</a></li>
+  <li><a href="#receta-rendimiento" id="toc-receta-rendimiento" class="nav-link" data-scroll-target="#receta-rendimiento">Medir el rendimiento de una función</a></li>
+  <li><a href="#receta-test" id="toc-receta-test" class="nav-link" data-scroll-target="#receta-test">Escribir un test de contrato para una función de procesado</a></li>
+  <li><a href="#referencias-unidad" id="toc-referencias-unidad" class="nav-link" data-scroll-target="#referencias-unidad">Referencias</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Referencias</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/me1catrr/juliado/edit/main/necesidades.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">¿Cómo hago…?</h1>
+<p class="subtitle lead">Resolver una necesidad: recetas breves para problemas concretos de tus códigos científicos</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="necesidades-intro">
+<p>La segunda vía de JuliaDo: cuando tienes un problema concreto, no hace falta seguir el itinerario. Cada receta es <strong>el problema en una línea, el código mínimo y el resultado que debe salir</strong>, con una breve explicación, sus límites y el enlace a la sesión o píldora que explica el porqué. Todo se ejecuta con los datos sintéticos del curso al compilar esta página.</p>
+<p>Cada receta es <strong>independiente</strong>: su código empieza cargando lo que necesita, así que basta con copiarla entera en tu REPL, abierto en la carpeta del curso con <code>julia --project=.</code>.</p>
+<details class="receta-como">
+<summary>
+Cómo se añade una receta
+</summary>
+<p>Solo cuando aparece un problema real en tus proyectos, nunca por completar la lista. Cada receta es una sección <code>## … {#receta-nombre .receta}</code> con, por este orden:</p>
+<ol type="1">
+<li><strong>Problema</strong> en una línea, como lo dirías al encontrártelo.</li>
+<li><strong>Código</strong> completo y ejecutable por sí solo (sus <code>using</code> y sus datos), con los datos sintéticos del curso; nunca datos privados.</li>
+<li><strong>Resultado esperado</strong>: qué debe salir y por qué, para saber que funciona.</li>
+<li><strong>Por qué</strong>: la explicación en dos líneas.</li>
+<li><strong>Limitaciones</strong>, cuando las haya.</li>
+<li><strong>Referencia</strong> de <code>recursos/bibliografia.bib</code>, si la hay, y enlace a la sesión o píldora.</li>
+</ol>
+Al compilar la página se ejecuta todo: si una receta deja de funcionar, se nota.
+</details>
+</div>
+<div class="buscador-recetas">
+<form class="necesidad-form necesidades-filtro" role="search" onsubmit="return false" data-buscador-recetas="">
+  <label class="visually-hidden" for="filtro-recetas">Filtrar recetas</label>
+  <input id="filtro-recetas" type="search" autocomplete="off" placeholder="Busca: «filtrar la red», «fecha UTC», «más rápido»…">
+</form>
+</div>
+<section id="receta-brainvision" class="level2 receta page-columns page-full">
+<h2 class="receta anchored" data-anchor-id="receta-brainvision">Leer un fichero BrainVision</h2>
+<p><span class="receta-rotulo">Problema</span> Tengo un <code>.vhdr</code> con su <code>.eeg</code> y quiero la señal en µV, con canales y marcadores.</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">size</span>(r.datos), r.fs, r.unidades, r.marcadores[<span class="fl">2</span>]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>((15000, 31), 500.0, "µV", ("Comment", "parpadeo", 4001))</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> <code>(15000, 31)</code>, <code>500.0</code> Hz y <code>"µV"</code>: 30 s a 500 Hz y 31 canales, lo que declara el <code>.vhdr</code>.</p>
+<p><span class="receta-rotulo">Por qué</span> <code>leer_brainvision</code> interpreta la cabecera, aplica la resolución de cada canal y devuelve muestras × canales: <code>r.datos[:, j]</code> es un canal.</p>
+<p><span class="receta-rotulo">Limitaciones</span> Solo formato <code>MULTIPLEXED</code> en <code>Float32</code> o <code>Int16</code>; cualquier otra variante da un error claro en vez de un resultado equivocado.</p>
+<p><span class="receta-ref">Formato BrainVision en EEG-BIDS <span class="citation" data-cites="pernet2019">(<a href="#ref-pernet2019" role="doc-biblioref">Pernet et&nbsp;al. 2019</a>)</span>.</span></p>
+<div class="no-row-height column-margin column-container"><div id="ref-pernet2019" class="csl-entry" role="listitem">
+Pernet, Cyril R., Stefan Appelhoff, Krzysztof J. Gorgolewski, et&nbsp;al. 2019. <span>«<span>EEG-BIDS</span>, an Extension to the Brain Imaging Data Structure for Electroencephalography»</span>. <em>Scientific Data</em> 6: 103. <a href="https://doi.org/10.1038/s41597-019-0104-8">https://doi.org/10.1038/s41597-019-0104-8</a>.
+</div></div><p><a href="./j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.html" class="receta-enlace">Sesión J1.5.1 · Dimensiones de una señal EEG</a></p>
+</section>
+<section id="receta-orientacion" class="level2 receta page-columns page-full">
+<h2 class="receta anchored" data-anchor-id="receta-orientacion">Pasar de canales × muestras a muestras × canales</h2>
+<p><span class="receta-rotulo">Problema</span> Otra herramienta (MNE, un <code>reshape</code> del fichero) me da la matriz traspuesta respecto de JuliaDo.</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> <span class="fu">permutedims</span>(r.datos)          <span class="co"># canales × muestras, como en MNE</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">permutedims</span>(M)                <span class="co"># de vuelta a muestras × canales</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">size</span>(M), <span class="fu">size</span>(X), X <span class="op">==</span> r.datos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>((31, 15000), (15000, 31), true)</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> <code>(31, 15000)</code>, <code>(15000, 31)</code> y <code>true</code>: la doble trasposición devuelve la matriz original.</p>
+<p><span class="receta-rotulo">Por qué</span> <code>permutedims</code> copia los datos en el nuevo orden; Julia guarda por columnas, así que con muestras × canales recorrer un canal lee memoria contigua.</p>
+<p><span class="receta-rotulo">Limitaciones</span> MNE trabaja en voltios y JuliaDo en µV: al pasar datos de uno a otro, cambia también la escala (×10⁶).</p>
+<p><span class="receta-ref">Convención de MNE-Python <span class="citation" data-cites="gramfort2013mne">(<a href="#ref-gramfort2013mne" role="doc-biblioref">Gramfort et&nbsp;al. 2013</a>)</span>.</span></p>
+<div class="no-row-height column-margin column-container"><div id="ref-gramfort2013mne" class="csl-entry" role="listitem">
+Gramfort, Alexandre, Martin Luessi, Eric Larson, et&nbsp;al. 2013. <span>«<span>MEG</span> and <span>EEG</span> data analysis with <span>MNE-Python</span>»</span>. <em>Frontiers in Neuroscience</em> 7: 267. <a href="https://doi.org/10.3389/fnins.2013.00267">https://doi.org/10.3389/fnins.2013.00267</a>.
+</div></div><p><a href="./j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.html" class="receta-enlace">Sesión J1.5.1</a> <a href="./j1-esencial/j1-5-arrays/index.html#j1-5-1" class="receta-enlace">Píldora J1.5.1 · Vectores y matrices</a></p>
+</section>
+<section id="receta-notch" class="level2 receta">
+<h2 class="receta anchored" data-anchor-id="receta-notch">Quitar la red de 50 Hz</h2>
+<p><span class="receta-rotulo">Problema</span> La línea de red contamina el EEG y quiero eliminarla sin desplazar la señal en el tiempo.</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span>, <span class="bu">DSP</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>fs <span class="op">=</span> r.fs</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>fp1 <span class="op">=</span> r.datos[<span class="op">:</span>, <span class="fu">findfirst</span>(<span class="op">==</span>(<span class="st">"Fp1"</span>), r.canales)]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>limpio <span class="op">=</span> <span class="fu">filtfilt</span>(<span class="fu">iirnotch</span>(<span class="fl">50</span>, <span class="fl">2</span>; fs), fp1)    <span class="co"># centro 50 Hz, ancho 2 Hz, fase cero</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">p50</span>(x) <span class="op">=</span> (p <span class="op">=</span> <span class="fu">welch_pgram</span>(x, <span class="fl">1000</span>; fs); <span class="fu">power</span>(p)[<span class="fu">findfirst</span>(<span class="op">==</span>(<span class="fl">50.0</span>), <span class="fu">freq</span>(p))])</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">p50</span>(fp1) <span class="op">/</span> <span class="fu">p50</span>(limpio); sigdigits<span class="op">=</span><span class="fl">2</span>)     <span class="co"># cuántas veces baja la potencia a 50 Hz</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>280.0</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> Un cociente de varios cientos: la potencia a 50 Hz baja más de dos órdenes de magnitud.</p>
+<p><span class="receta-rotulo">Por qué</span> <code>iirnotch</code> diseña un filtro estrecho centrado en la red; <code>filtfilt</code> lo aplica hacia delante y hacia atrás, así que no retrasa la señal.</p>
+<p><span class="receta-rotulo">Limitaciones</span> No quita los armónicos (100, 150 Hz) y supone la red exactamente en 50 Hz. En tiempo real se usaría <code>filt</code>, que sí introduce retardo. Mira el espectro antes y después.</p>
+<p><a href="./laboratorio/red-50hz.html" class="receta-enlace">Laboratorio · Red de 50 Hz en todos los canales</a> <a href="./j3-computacion/j3-8-senales/index.html#j3-8-5" class="receta-enlace">Píldora J3.8.5 · Filtros digitales</a></p>
+</section>
+<section id="receta-welch" class="level2 receta page-columns page-full">
+<h2 class="receta anchored" data-anchor-id="receta-welch">Estimar el espectro con Welch</h2>
+<p><span class="receta-rotulo">Problema</span> Quiero la densidad espectral de un canal y la potencia en la banda alfa (8–12 Hz).</p>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span>, <span class="bu">DSP</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>oz <span class="op">=</span> r.datos[<span class="op">:</span>, <span class="fu">findfirst</span>(<span class="op">==</span>(<span class="st">"Oz"</span>), r.canales)]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fu">welch_pgram</span>(oz, <span class="fl">1000</span>; fs<span class="op">=</span>r.fs)          <span class="co"># segmentos de 2 s → resolución 0,5 Hz</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>f, P <span class="op">=</span> <span class="fu">freq</span>(p), <span class="fu">power</span>(p)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>alfa <span class="op">=</span> <span class="fl">8</span> <span class="op">.&lt;=</span> f <span class="op">.&lt;=</span> <span class="fl">12</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>f[<span class="fu">argmax</span>(P)], <span class="fu">round</span>(<span class="fu">sum</span>(P[alfa]) <span class="op">*</span> <span class="fu">step</span>(f); digits<span class="op">=</span><span class="fl">1</span>)   <span class="co"># pico (Hz) y potencia alfa (µV²)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(10.0, 67.0)</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> El pico cae en <code>10.0</code> Hz (alfa occipital) y la resolución es Δf = 500/1000 = 0,5 Hz.</p>
+<p><span class="receta-rotulo">Por qué</span> Welch promedia los periodogramas de segmentos solapados: menos varianza que un periodograma único. La potencia de una banda es el área bajo la densidad.</p>
+<p><span class="receta-rotulo">Limitaciones</span> La longitud del segmento fija la resolución, Δf = fs/L: más larga, más resolución pero menos segmentos que promediar.</p>
+<p><span class="receta-ref">Método de Welch <span class="citation" data-cites="welch1967">(<a href="#ref-welch1967" role="doc-biblioref">Welch 1967</a>)</span>.</span></p>
+<div class="no-row-height column-margin column-container"><div id="ref-welch1967" class="csl-entry" role="listitem">
+Welch, Peter D. 1967. <span>«The use of fast <span>F</span>ourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms»</span>. <em>IEEE Transactions on Audio and Electroacoustics</em> 15 (2): 70-73. <a href="https://doi.org/10.1109/TAU.1967.1161901">https://doi.org/10.1109/TAU.1967.1161901</a>.
+</div></div><p><a href="./j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.html" class="receta-enlace">Sesión J3.8.4 · El espectro de un EEG</a> <a href="./j3-computacion/j3-8-senales/index.html#j3-8-4" class="receta-enlace">Píldora J3.8.4 · Welch</a></p>
+</section>
+<section id="receta-agrupar" class="level2 receta page-columns page-full">
+<h2 class="receta anchored" data-anchor-id="receta-agrupar">Agrupar actigrafía por día y por hora</h2>
+<p><span class="receta-rotulo">Problema</span> Tengo <em>epochs</em> minutales y quiero medias diarias y el perfil de un día medio.</p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Dates</span>, <span class="bu">Statistics</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"datos/sinteticos/actigrafia-7d/actigrafia-7d.csv"</span>, DataFrame;</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>             delim<span class="op">=</span><span class="ch">';'</span>, types<span class="op">=</span><span class="fu">Dict</span>(<span class="op">:</span>timestamp <span class="op">=&gt;</span> <span class="dt">DateTime</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>a.dia, a.hora <span class="op">=</span> <span class="fu">Date</span>.(a.timestamp), <span class="fu">hour</span>.(a.timestamp)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>por_dia <span class="op">=</span> <span class="fu">combine</span>(<span class="fu">groupby</span>(a, <span class="op">:</span>dia),  <span class="op">:</span>enmo_mg <span class="op">=&gt;</span> mean <span class="op">=&gt;</span> <span class="op">:</span>enmo_mg)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>perfil  <span class="op">=</span> <span class="fu">combine</span>(<span class="fu">groupby</span>(a, <span class="op">:</span>hora), <span class="op">:</span>enmo_mg <span class="op">=&gt;</span> mean <span class="op">=&gt;</span> <span class="op">:</span>enmo_mg)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(por_dia), perfil.hora[<span class="fu">argmax</span>(perfil.enmo_mg)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(7, 18)</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> <code>(7, 18)</code>: siete días y la hora de más actividad a las 18 h, como dice la ficha <code>.meta.toml</code> de los datos.</p>
+<p><span class="receta-rotulo">Por qué</span> <code>groupby</code> + <code>combine</code> es el «dividir, aplicar, combinar» de DataFrames. <code>types=Dict(:timestamp =&gt; DateTime)</code> evita que <code>CSV.jl</code> elija otro tipo de fecha.</p>
+<p><span class="receta-rotulo">Limitaciones</span> Un día de calendario mezcla el final de una noche y el principio de la siguiente: para el sueño, agrupa de mediodía a mediodía.</p>
+<p><span class="receta-ref">Dividir, aplicar, combinar <span class="citation" data-cites="wickham2011">(<a href="#ref-wickham2011" role="doc-biblioref">Wickham 2011</a>)</span>; ENMO <span class="citation" data-cites="vanhees2013">(<a href="#ref-vanhees2013" role="doc-biblioref">Hees et&nbsp;al. 2013</a>)</span>.</span></p>
+<div class="no-row-height column-margin column-container"><div id="ref-wickham2011" class="csl-entry" role="listitem">
+Wickham, Hadley. 2011. <span>«The Split-Apply-Combine Strategy for Data Analysis»</span>. <em>Journal of Statistical Software</em> 40 (1): 1-29. <a href="https://www.jstatsoft.org/v40/i01/">https://www.jstatsoft.org/v40/i01/</a>.
+</div><div id="ref-vanhees2013" class="csl-entry" role="listitem">
+Hees, Vincent T. van, Lukas Gorzelniak, Emmanuel Carlos Dean León, et&nbsp;al. 2013. <span>«Separating movement and gravity components in an acceleration signal and implications for the assessment of human daily physical activity»</span>. <em>PLoS ONE</em> 8 (4): e61691. <a href="https://doi.org/10.1371/journal.pone.0061691">https://doi.org/10.1371/journal.pone.0061691</a>.
+</div></div><p><a href="./j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.html" class="receta-enlace">Sesión J2.2.1 · Una semana de actigrafía</a> <a href="./laboratorio/perfil-circadiano.html" class="receta-enlace">Laboratorio · Perfil circadiano</a></p>
+</section>
+<section id="receta-utc" class="level2 receta">
+<h2 class="receta anchored" data-anchor-id="receta-utc">Pasar la hora local del dispositivo a UTC</h2>
+<p><span class="receta-rotulo">Problema</span> Los <code>timestamp</code> están en hora local sin zona y el desfase va aparte, en <code>tz_offset</code>.</p>
+<div id="14" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Dates</span>, <span class="bu">TOML</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"datos/sinteticos/actigrafia-7d/actigrafia-7d.csv"</span>, DataFrame;</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>             delim<span class="op">=</span><span class="ch">';'</span>, types<span class="op">=</span><span class="fu">Dict</span>(<span class="op">:</span>timestamp <span class="op">=&gt;</span> <span class="dt">DateTime</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> <span class="bu">TOML</span>.<span class="fu">parsefile</span>(<span class="st">"datos/sinteticos/actigrafia-7d/actigrafia-7d.meta.toml"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">desfase</span>(s)                         <span class="co"># "+01:00" → Minute(60)</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    h, m <span class="op">=</span> <span class="fu">parse</span>.(<span class="dt">Int</span>, <span class="fu">split</span>(s[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>], <span class="ch">':'</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">Minute</span>((s[<span class="fl">1</span>] <span class="op">==</span> <span class="ch">'-'</span> ? <span class="op">-</span><span class="fl">1</span> <span class="op">:</span> <span class="fl">1</span>) <span class="op">*</span> (<span class="fl">60</span>h <span class="op">+</span> m))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>a.utc <span class="op">=</span> a.timestamp <span class="op">.-</span> <span class="fu">desfase</span>(meta[<span class="st">"tz_offset"</span>])</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>meta[<span class="st">"tz_offset"</span>], a.timestamp[<span class="fl">1</span>], a.utc[<span class="fl">1</span>]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>("+01:00", DateTime("2026-11-02T00:00:00"), DateTime("2026-11-01T23:00:00"))</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> El primer <code>utc</code> es exactamente una hora antes que el <code>timestamp</code> local, porque el desfase es <code>"+01:00"</code>.</p>
+<p><span class="receta-rotulo">Por qué</span> Hora local = UTC + desfase, así que UTC = local − desfase. Con <code>DateTime</code> y <code>Minute</code>, la resta es exacta.</p>
+<p><span class="receta-rotulo">Limitaciones</span> Un desfase fijo vale para una semana sin cambio de hora. Si el registro cruza un cambio de horario, hace falta la zona (<code>Europe/Madrid</code>), no solo el desfase.</p>
+<p><a href="./j2-datos/j2-2-dataframes/index.html#j2-2-1" class="receta-enlace">Píldora J2.2.1 · Fechas y horas</a></p>
+</section>
+<section id="receta-rendimiento" class="level2 receta page-columns page-full">
+<h2 class="receta anchored" data-anchor-id="receta-rendimiento">Medir el rendimiento de una función</h2>
+<p><span class="receta-rotulo">Problema</span> Quiero saber cuánto tarda una función y si reserva memoria, sin engañarme con la primera ejecución.</p>
+<div id="16" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">JuliaDo</span>, <span class="bu">BenchmarkTools</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">leer_brainvision</span>(<span class="st">"datos/sinteticos/eeg-10-20/eeg-10-20.vhdr"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>oz <span class="op">=</span> r.datos[<span class="op">:</span>, <span class="fl">30</span>]</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">energia_a</span>(x) <span class="op">=</span> <span class="fu">sum</span>(x <span class="op">.^</span> <span class="fl">2</span>)          <span class="co"># crea un vector intermedio</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">energia_b</span>(x) <span class="op">=</span> <span class="fu">sum</span>(abs2, x)         <span class="co"># no reserva memoria</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>t_a, t_b <span class="op">=</span> <span class="pp">@belapsed</span>(<span class="fu">energia_a</span>(<span class="op">$</span>oz)), <span class="pp">@belapsed</span>(<span class="fu">energia_b</span>(<span class="op">$</span>oz))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">energia_a</span>(oz) <span class="op">≈</span> <span class="fu">energia_b</span>(oz), <span class="fu">round</span>(t_a <span class="op">/</span> t_b; digits<span class="op">=</span><span class="fl">1</span>), <span class="pp">@allocated</span>(<span class="fu">energia_b</span>(oz))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(true, 2.5, 0)</code></pre>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> <code>true</code>, un cociente mayor que 1 (la versión <code>b</code> es más rápida) y <code>0</code> bytes reservados.</p>
+<p><span class="receta-rotulo">Por qué</span> <code>@belapsed</code> repite la medida y descarta la compilación; el <code>$</code> evita medir el acceso a una variable global. <code>sum(abs2, x)</code> no crea el vector <code>x .^ 2</code>.</p>
+<p><span class="receta-rotulo">Limitaciones</span> El cociente depende del equipo y de la longitud de la señal. Mide antes de optimizar: muchas veces el tiempo está en otro sitio.</p>
+<p><span class="receta-ref">Consejos de rendimiento del manual de Julia <span class="citation" data-cites="julia-rendimiento">(<a href="#ref-julia-rendimiento" role="doc-biblioref"><em>Performance Tips</em> 2026</a>)</span>.</span></p>
+<div class="no-row-height column-margin column-container"><div id="ref-julia-rendimiento" class="csl-entry" role="listitem">
+<em>Performance Tips</em>. 2026. Manual de Julia, consultado el 23-10-2026. <a href="https://docs.julialang.org/en/v1/manual/performance-tips/">https://docs.julialang.org/en/v1/manual/performance-tips/</a>.
+</div></div><p><a href="./j3-computacion/j3-1-rendimiento/index.html#j3-1-1" class="receta-enlace">Píldora J3.1.1 · Medir antes de optimizar</a></p>
+</section>
+<section id="receta-test" class="level2 receta page-columns page-full">
+<h2 class="receta anchored" data-anchor-id="receta-test">Escribir un test de contrato para una función de procesado</h2>
+<p><span class="receta-rotulo">Problema</span> Antes de fiarme de mi función de filtrado, quiero comprobar lo que promete, no solo que «corre».</p>
+<div id="18" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DSP</span>, <span class="bu">Test</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">quitar_red</span>(x; fs) <span class="op">=</span> <span class="fu">filtfilt</span>(<span class="fu">iirnotch</span>(<span class="fl">50</span>, <span class="fl">2</span>; fs), x)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="fl">0</span><span class="op">:</span><span class="fl">5000</span><span class="op">-</span><span class="fl">1</span>) <span class="op">./</span> <span class="fl">500</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>alfa10, red50 <span class="op">=</span> <span class="fu">sin</span>.(<span class="fl">2</span>π <span class="op">*</span> <span class="fl">10</span> <span class="op">.*</span> t), <span class="fu">sin</span>.(<span class="fl">2</span>π <span class="op">*</span> <span class="fl">50</span> <span class="op">.*</span> t)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="pp">@testset</span> <span class="st">"quitar_red cumple su contrato"</span> <span class="cf">begin</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="fu">quitar_red</span>(alfa10 <span class="op">.+</span> red50; fs<span class="op">=</span><span class="fl">500</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@test</span> <span class="fu">size</span>(y) <span class="op">==</span> <span class="fu">size</span>(t)                                           <span class="co"># misma longitud</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@test</span> <span class="fu">all</span>(isfinite, y)                                             <span class="co"># sin NaN ni Inf</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="pp">@test</span> <span class="fu">maximum</span>(abs, y[<span class="fl">501</span><span class="op">:</span><span class="kw">end</span><span class="op">-</span><span class="fl">500</span>] <span class="op">.-</span> alfa10[<span class="fl">501</span><span class="op">:</span><span class="kw">end</span><span class="op">-</span><span class="fl">500</span>]) <span class="op">&lt;</span> <span class="fl">0.05</span>   <span class="co"># quita 50 Hz, deja 10 Hz</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span>;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-bold">Test Summary:                 | </span><span class="ansi-green-fg ansi-bold">Pass  </span><span class="ansi-cyan-fg ansi-bold">Total  </span><span class="ansi-bold">Time</span>
+quitar_red cumple su contrato | <span class="ansi-green-fg">   3  </span><span class="ansi-cyan-fg">    3  </span>0.1s
+</pre>
+</div>
+</div>
+</div>
+<p><span class="receta-rotulo">Resultado esperado</span> <code>Test Summary</code> con 3 pruebas superadas. Si cambias el filtro y una falla, el contrato ha hecho su trabajo.</p>
+<p><span class="receta-rotulo">Por qué</span> Un contrato prueba <strong>propiedades</strong> con señales cuya respuesta conoces (senos puros), no números copiados de una ejecución anterior.</p>
+<p><span class="receta-rotulo">Limitaciones</span> Se descartan los bordes, donde todo filtro se comporta peor; con señales reales, la tolerancia hay que justificarla.</p>
+<p><span class="receta-ref">Módulo <code>Test</code> de Julia <span class="citation" data-cites="julia-test">(<a href="#ref-julia-test" role="doc-biblioref"><em>Unit Testing (stdlib Test)</em> 2026</a>)</span>.</span></p>
+<div class="no-row-height column-margin column-container"><div id="ref-julia-test" class="csl-entry" role="listitem">
+<em>Unit Testing (stdlib Test)</em>. 2026. Manual de Julia, consultado el 26-10-2026. <a href="https://docs.julialang.org/en/v1/stdlib/Test/">https://docs.julialang.org/en/v1/stdlib/Test/</a>.
+</div></div><p><a href="./j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.html" class="receta-enlace">Sesión J3.2.3 · Pruebas que vigilan tu análisis</a></p>
+<script>
+// Buscador de recetas: misma puntuación que la portada (recursos/js/necesidad.js, con
+// sinónimos y raíces). Oculta las que no encajan y ordena las demás por relevancia.
+document.addEventListener("DOMContentLoaded", () => {
+  const B = window.JuliaDoBuscador;
+  const entrada = document.getElementById("filtro-recetas");
+  if (!B || !entrada) return;
+  const recetas = [...document.querySelectorAll("section.receta")];
+  const padre = recetas[0]?.parentNode;
+  const orden = new Map(recetas.map((s, i) => [s, i]));
+  function filtrar() {
+    const ws = B.palabrasDe(entrada.value);
+    const p = new Map(recetas.map((s) => [s, ws.length ? B.puntuarTexto(s.querySelector("h2")?.textContent, s.textContent, ws) : 1]));
+    const lista = [...recetas].sort((a, b) => (p.get(b) - p.get(a)) || (orden.get(a) - orden.get(b)));
+    for (const s of lista) { s.hidden = p.get(s) === 0; padre.append(s); }
+  }
+  entrada.addEventListener("input", filtrar);
+  const q0 = new URLSearchParams(location.search).get("q");
+  if (q0) { entrada.value = q0; filtrar(); }
+});
+</script>
+
+
+</section>
+<section id="referencias-unidad" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="referencias-unidad">Referencias</h2>
+<p><em>Son las mismas que aparecen en el margen, junto al texto.</em> La lista completa del curso, con el estado de verificación de cada ficha, está en <code>recursos/bibliografia.bib</code> del repositorio.</p>
+<div id="refs-unidad" class="referencias-unidad">
+<div class="ref-final">
+<p>Gramfort, Alexandre, Martin Luessi, Eric Larson, et&nbsp;al. 2013. <span>«<span>MEG</span> and <span>EEG</span> data analysis with <span>MNE-Python</span>»</span>. <em>Frontiers in Neuroscience</em> 7: 267. <a href="https://doi.org/10.3389/fnins.2013.00267">https://doi.org/10.3389/fnins.2013.00267</a>.</p>
+</div>
+<div class="ref-final">
+<p>Hees, Vincent T. van, Lukas Gorzelniak, Emmanuel Carlos Dean León, et&nbsp;al. 2013. <span>«Separating movement and gravity components in an acceleration signal and implications for the assessment of human daily physical activity»</span>. <em>PLoS ONE</em> 8 (4): e61691. <a href="https://doi.org/10.1371/journal.pone.0061691">https://doi.org/10.1371/journal.pone.0061691</a>.</p>
+</div>
+<div class="ref-final">
+<p><em>Performance Tips</em>. 2026. Manual de Julia, consultado el 23-10-2026. <a href="https://docs.julialang.org/en/v1/manual/performance-tips/">https://docs.julialang.org/en/v1/manual/performance-tips/</a>.</p>
+</div>
+<div class="ref-final">
+<p>Pernet, Cyril R., Stefan Appelhoff, Krzysztof J. Gorgolewski, et&nbsp;al. 2019. <span>«<span>EEG-BIDS</span>, an Extension to the Brain Imaging Data Structure for Electroencephalography»</span>. <em>Scientific Data</em> 6: 103. <a href="https://doi.org/10.1038/s41597-019-0104-8">https://doi.org/10.1038/s41597-019-0104-8</a>.</p>
+</div>
+<div class="ref-final">
+<p><em>Unit Testing (stdlib Test)</em>. 2026. Manual de Julia, consultado el 26-10-2026. <a href="https://docs.julialang.org/en/v1/stdlib/Test/">https://docs.julialang.org/en/v1/stdlib/Test/</a>.</p>
+</div>
+<div class="ref-final">
+<p>Welch, Peter D. 1967. <span>«The use of fast <span>F</span>ourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms»</span>. <em>IEEE Transactions on Audio and Electroacoustics</em> 15 (2): 70-73. <a href="https://doi.org/10.1109/TAU.1967.1161901">https://doi.org/10.1109/TAU.1967.1161901</a>.</p>
+</div>
+<div class="ref-final">
+<p>Wickham, Hadley. 2011. <span>«The Split-Apply-Combine Strategy for Data Analysis»</span>. <em>Journal of Statistical Software</em> 40 (1): 1-29. <a href="https://www.jstatsoft.org/v40/i01/">https://www.jstatsoft.org/v40/i01/</a>.</p>
+</div>
+</div>
+<script>(function(){var a=document.getElementById('toc-bibliography');if(a&&a.parentElement)a.parentElement.remove();})();</script>
+</section>
+<section id="bibliography" class="level1 unnumbered">
+<h1 class="unnumbered">Referencias</h1>
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Enlace activo de la barra superior. Quarto marca el primer enlace en muchas páginas
+// porque la barra lateral única empieza en aprender.qmd. Aquí se marca la sección cuya
+// carpeta contiene la página: las páginas de nivel, unidad y sesión (/jN-…/) marcan
+// «Aprender»; Laboratorio y Julia al día, su carpeta; el resto queda como lo pone Quarto.
+(() => {
+  const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
+  const ruta = location.pathname;
+  const propio = (a) => { const u = new URL(a.href, location.href); return u.origin === location.origin ? u : null; };
+  const raiz = (() => { const h = enlaces.map(propio).find((u) => u && /\/aprender\.html$/.test(u.pathname));
+    return h ? h.pathname.replace(/aprender\.html$/, "") : null; })();
+  let activo = null;
+  if (raiz && /^\/?j\d+-[^/]+\//.test(ruta.slice(raiz.length))) {
+    activo = enlaces.find((a) => /\/aprender\.html$/.test(propio(a)?.pathname || ""));
+  } else {
+    activo = enlaces.find((a) => {
+      const u = propio(a); if (!u) return false;
+      const dir = u.pathname.replace(/index\.html$/, "");
+      return dir.endsWith("/") && dir !== raiz && ruta.startsWith(dir);
+    }) || enlaces.find((a) => propio(a)?.pathname === ruta);
+  }
+  if (!activo) return;
+  for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
+  activo.classList.add("active");
+  activo.setAttribute("aria-current", propio(activo).pathname === ruta ? "page" : "true");
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/me1catrr\.github\.io\/juliado\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/me1catrr/juliado/edit/main/necesidades.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/me1catrr/juliado/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div></div></footer><script>
+/* =============================================================================
+ * necesidad.js: buscador «Resolver una necesidad» de la portada.
+ *
+ * Busca en el índice que Quarto genera para su propio buscador (search.json), así
+ * que encuentra sesiones, píldoras y secciones de todas las unidades sin mantener
+ * otra lista. Prioriza las recetas («¿Cómo hago…?», necesidades.html), luego las
+ * sesiones, y dentro de cada una los títulos. Sin JavaScript, el formulario abre la
+ * página de recetas filtrada. Admite sinónimos y raíces («filtrar» encuentra «filtro»,
+ * «más rápido» encuentra «rendimiento»).
+ * ========================================================================== */
+(function () {
+  "use strict";
+
+  /** Texto sin tildes y en minúsculas, para comparar. */
+  const esReceta = (href) => /(^|\/)necesidades\.html#receta-/.test(href);
+  const esSesion = (href) => /\/sesiones\//.test(href);
+
+  function plano(t) {
+    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  /** Sinónimos y formas habituales: una palabra de la consulta vale si aparece ella o
+   *  cualquiera de su grupo. Se amplía cuando una búsqueda real no encuentra lo que debía. */
+  const GRUPOS = [
+    ["red", "50", "notch", "linea", "interferencia"],
+    ["espectro", "espectral", "welch", "psd", "frecuencia", "frecuencias", "potencia"],
+    ["filtrar", "filtro", "filtros", "filtrado", "filtfilt"],
+    ["fecha", "fechas", "hora", "horas", "utc", "zona", "datetime", "timestamp"],
+    ["rapido", "rapida", "lento", "lenta", "rendimiento", "velocidad", "tarda", "benchmark", "memoria"],
+    ["test", "tests", "prueba", "pruebas", "verificar", "comprobar", "contrato"],
+    ["leer", "cargar", "abrir", "importar", "lectura"],
+    ["actigrafia", "acelerometro", "enmo", "epoch", "epochs", "actividad"],
+    ["eeg", "brainvision", "vhdr", "electroencefalograma", "canal", "canales"],
+    ["agrupar", "groupby", "combine", "resumir", "dia", "dias", "diario", "media"],
+    ["trasponer", "traspuesta", "permutedims", "orientacion", "dimensiones", "size"],
+  ].map((g) => g.map(plano));
+
+  /** Formas aceptables de una palabra: ella, su raíz (las 5 primeras letras si es larga)
+   *  y su grupo de sinónimos. */
+  function formas(w) {
+    const f = new Set([w]);
+    if (w.length > 5) f.add(w.slice(0, 5));
+    for (const g of GRUPOS) if (g.includes(w)) g.forEach((x) => f.add(x));
+    return [...f];
+  }
+  const palabraEntera = (texto, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(texto);
+
+  /** Puntuación de un título y un texto para una lista de palabras ya normalizadas.
+   *  Todas las palabras (o un sinónimo) deben aparecer; pesan más en el título, y más
+   *  si la coincidencia es exacta y como palabra entera. */
+  function puntuarTexto(titulo, texto, palabras) {
+    titulo = plano(titulo); texto = plano(texto);
+    let p = 0;
+    for (const w of palabras) {
+      const fs = formas(w);
+      if (palabraEntera(titulo, w)) p += 8;
+      else if (fs.some((x) => titulo.includes(x))) p += 5;
+      else if (palabraEntera(texto, w)) p += 2;
+      else if (fs.some((x) => texto.includes(x))) p += 1;
+      else return 0;          // todas las palabras deben aparecer
+    }
+    return p;
+  }
+
+  /** Puntuación de una entrada del índice de Quarto. */
+  function puntuar(entrada, palabras) {
+    let p = puntuarTexto(entrada.title + " " + (entrada.section || ""), entrada.text, palabras);
+    if (!p) return 0;
+    if (esReceta(entrada.href)) p += 6;
+    else if (esSesion(entrada.href)) p += 4;
+    else if (/(^|\/)laboratorio\//.test(entrada.href)) p += 3;
+    return p;
+  }
+
+  /** Palabras vacías: no ayudan a distinguir una receta de otra. */
+  const VACIAS = new Set(["como", "hago", "hacer", "quiero", "puedo", "mas", "muy", "una", "uno", "unos", "unas", "los", "las", "del", "con", "sin", "por", "para", "que", "mis", "mi", "de", "la", "el", "en", "un", "y", "o", "a", "al", "se", "lo", "su", "sus"]);
+  const palabrasDe = (consulta) => plano(consulta).split(/[^a-z0-9]+/).filter((w) => (w.length > 1 || /\d/.test(w)) && !VACIAS.has(w));
+
+  function buscar(indice, consulta, max = 6) {
+    const palabras = palabrasDe(consulta);
+    if (!palabras.length) return [];
+    const vistos = new Set();
+    return indice
+      .map((e) => ({ e, p: puntuar(e, palabras) }))
+      .filter((x) => x.p > 0)
+      .sort((a, b) => b.p - a.p)
+      .filter((x) => { const k = esReceta(x.e.href) ? x.e.href : x.e.href.split("#")[0]; if (vistos.has(k)) return false; vistos.add(k); return true; })
+      .slice(0, max)
+      .map((x) => x.e);
+  }
+
+  function iniciar() {
+    const caja = document.querySelector(".necesidad");
+    if (!caja || !caja.querySelector(".necesidad-resultados")) return;
+    const form = caja.querySelector("form");
+    const entrada = caja.querySelector("input[type=search]");
+    const lista = caja.querySelector(".necesidad-resultados");
+    let indice = null;
+    const raiz = new URL(document.querySelector('meta[name="quarto:offset"]')?.content || "./", location.href);
+
+    async function cargar() {
+      if (indice) return indice;
+      try { indice = await (await fetch(new URL("search.json", raiz))).json(); } catch (e) { indice = []; }
+      return indice;
+    }
+
+    async function mostrar(q) {
+      const res = buscar(await cargar(), q);
+      lista.replaceChildren(...res.map((e) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = new URL(e.href, raiz).href;
+        const t = document.createElement("strong");
+        const tipo = esReceta(e.href) ? "receta" : esSesion(e.href) ? "sesión" : "";
+        if (tipo) { const s = document.createElement("span"); s.className = "necesidad-tipo" + (tipo === "receta" ? " necesidad-tipo-receta" : ""); s.textContent = tipo; a.append(s); }
+        t.textContent = esReceta(e.href) && e.section ? e.section : e.title;
+        a.append(t);
+        li.append(a);
+        return li;
+      }));
+      if (!res.length && q.trim()) {
+        const li = document.createElement("li");
+        li.className = "necesidad-nada";
+        li.textContent = "Nada todavía. Prueba con otras palabras o con el buscador de la barra superior.";
+        lista.append(li);
+      }
+    }
+
+    let espera;
+    entrada.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(() => mostrar(entrada.value), 150); });
+    form.addEventListener("submit", (ev) => { ev.preventDefault(); mostrar(entrada.value); });
+    // Esc o un clic fuera cierran la lista de resultados.
+    entrada.addEventListener("keydown", (ev) => { if (ev.key === "Escape") lista.replaceChildren(); });
+    document.addEventListener("click", (ev) => { if (!caja.contains(ev.target)) lista.replaceChildren(); });
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+    else iniciar();
+  }
+  // La página de recetas usa la misma puntuación para ordenar y filtrar (necesidades.qmd).
+  if (typeof window !== "undefined") window.JuliaDoBuscador = { plano, puntuarTexto, palabrasDe };
+  if (typeof globalThis !== "undefined" && globalThis.__NEC_TEST__) globalThis.__NEC_EXPORTS__ = { plano, puntuar, puntuarTexto, palabrasDe, buscar, esReceta };
+})();
+
+</script>
+
+
+
+
+</body></html>
