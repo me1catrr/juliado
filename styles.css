@@ -3,7 +3,7 @@
    Las variables del tema (color principal, barra superior, callouts) están en
    marca.scss; aquí, los tokens CSS y los componentes. Secciones:
      tokens · cajas · figuras · referencias · ejercicios · historia · simuladores
-     · índices · TOC · barra superior · código · portada · nivel J4
+     · índices · TOC · barra superior · código · portada · rediseño 2026-12 (hoy, sesiones, modo oscuro)
    -----------------------------------------------------------------------------
    Acento del sitio: verde JuliaDo #166136. Colores oficiales de Julia como
    acentos discretos (bordes, puntos, filetes): verde #389826, morado #9558B2,
@@ -27,6 +27,17 @@
      ::: {.laboratorio .solo-pantalla}  simulador (se oculta al imprimir)
      ::: {.solo-impresion}              figura estática que lo sustituye al imprimir
    ========================================================================== */
+
+/* JuliaMono (OFL 1.1, recursos/fuentes/OFL-JuliaMono.txt) para código, REPL y resultados.
+   El subconjunto latino (27 kB) cubre casi todo; el completo solo se descarga si aparece
+   un carácter fuera de él (subíndices, ⇒, letras griegas). */
+@font-face { font-family: "JuliaMono"; src: url("recursos/fuentes/JuliaMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-2012, U+2015-2017, U+201E-2025, U+2027-20AB, U+20AD-10FFFF; }
+@font-face { font-family: "JuliaMono"; src: url("recursos/fuentes/JuliaMono-RegularLatin.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026, U+20AC; }
+@font-face { font-family: "JuliaMono"; src: url("recursos/fuentes/JuliaMono-Regular.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0100-2012, U+2015-2017, U+201E-2025, U+2027-20AB, U+20AD-10FFFF; }
+@font-face { font-family: "JuliaMono"; src: url("recursos/fuentes/JuliaMono-BoldLatin.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2026, U+20AC; }
+:root { --codigo-fuente: "JuliaMono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+pre, code, kbd, samp, .sourceCode, .cell-output, .cell-output pre { font-family: var(--codigo-fuente); font-variant-ligatures: none; }
+
 
 :root {
   --r-azul: #1b6ca8;
@@ -534,172 +545,437 @@ body:has(.niveles) main h2 { border-bottom: 3px solid var(--sitio-acento); paddi
   font-size: 0.85rem; line-height: 1.5; color: var(--indice-texto-suave);
 }
 
+
 /* =============================================================================
-   Nivel J4 (j4-neuromind/). Acento azul de Julia. Tres familias:
-   · fichas de práctica (.practica) y «Tu turno» (.tu-turno), en las unidades;
-   · mapa del itinerario (#j4-mapa) y competencias, en la portada del nivel;
-   · árbol de llamadas (#j4-arbol), en arbol.qmd.
-   El mapa y el árbol los dibuja recursos/js/j4-arbol.js. Cada estado lleva su
-   símbolo y su palabra (▣ preparada, ✓ estudiada, ○ sin estudiar): el color
-   nunca es la única señal.
+   Rediseño de 2026-12: portada «Hoy», sesiones de 30 minutos, Julia al día,
+   modo oscuro y comportamiento en iPad (768–1024 px).
+   Todo color sale de variables: el modo oscuro (body.quarto-dark) solo cambia
+   variables. Identidad común con la familia Do (antetítulo, lema con puntos,
+   terminal simulada, «Continuar aprendiendo») con el verde propio de JuliaDo.
    ========================================================================== */
 :root {
-  --j4: var(--julia-azul); --j4-texto: var(--julia-azul-texto);
-  --j4-fondo: #f1f4fd; --j4-borde: #cfd8f5;
+  --tinta: #111a15; --texto: #1c2721; --texto-suave: #4f5e55; --texto-tenue: #6f7d74;
+  --sup: #ffffff; --sup-2: #f6f9f7; --sup-3: #edf3ef;
+  --borde: #dfe6e1; --borde-fuerte: #c5d2c9;
+  --verde-50: #ecf6ef; --verde-100: #d3eadb; --verde-600: #166136; --verde-700: #0f4a29; --verde-800: #0b3a20;
+  --sombra: 0 1px 2px rgba(17, 26, 21, .05), 0 4px 16px rgba(17, 26, 21, .05);
+  --sombra-alta: 0 2px 6px rgba(17, 26, 21, .07), 0 14px 34px rgba(17, 26, 21, .10);
+  --radio: .8rem; --radio-s: .55rem;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+  /* Puntos de nivel (colores oficiales de Julia) */
+  --punto-j1: var(--julia-verde); --punto-j2: var(--julia-morado); --punto-j3: var(--julia-rojo); --punto-lab: var(--julia-azul);
+  /* REPL simulado (igual en los dos modos: es una ventana oscura) */
+  --term-fondo: #0c1410; --term-cab: #111c16; --term-borde: #22332a;
+  --term-texto: #dbe7df; --term-tenue: #8ea398; --term-prompt: #5fcf7d;
+  /* Estados del registro */
+  --prog-pendiente: var(--texto-tenue); --prog-estudiada: #8a5a00; --prog-comprendida: var(--verde-600);
 }
 
-/* Ficha de práctica: qué teclear, dónde y qué debe salir */
-.practica {
-  margin: 1.3rem 0; padding: 0.2rem 1rem 0.5rem;
-  border: 1px solid var(--j4-borde); border-left: 0.35rem solid var(--j4);
-  border-radius: 0 0.5rem 0.5rem 0; background: #fbfcff;
+body.quarto-dark {
+  --tinta: #eef5f0; --texto: #d6e2da; --texto-suave: #a5b6ab; --texto-tenue: #84968a;
+  --sup: #131c17; --sup-2: #16211b; --sup-3: #1c2a22;
+  --borde: #24332a; --borde-fuerte: #33473b;
+  --verde-50: #15281d; --verde-100: #1d3a29; --verde-600: #5cc98a; --verde-700: #8fe0b0; --verde-800: #b9f0cf;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+  --sombra-alta: 0 2px 6px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .4);
+  --term-fondo: #070d0a; --term-cab: #0b130e;
+  --prog-estudiada: #e0a44a; --prog-comprendida: #5cc98a;
+
+  /* Tokens heredados, aclarados para fondo oscuro (texto ≥ 4,5:1 sobre #0e1511) */
+  --julia-verde-texto: #6fd17e; --julia-morado-texto: #c39be0; --julia-rojo-texto: #f08a82; --julia-azul-texto: #8ea8f5;
+  --sitio-acento: #5cc98a; --sitio-acento-oscuro: #8fe0b0; --sitio-acento-suave: #15281d;
+  --caja-def-fondo: #132331; --caja-thm-fondo: #12271f; --caja-exm-fondo: #2a1f10;
+  --caja-dem-fondo: #1a1f1c; --caja-clave-fondo: #241b2c;
+  --indice-borde: #24332a; --indice-fila-par: #121a15; --indice-texto-suave: #a5b6ab;
+  --codigo-fondo: #141c17; --codigo-borde: #24332a;
+  --salida-fondo: #0f1612; --salida-borde: #33473b;
 }
-.practica > h3, .practica > h4 { margin-top: 0.8rem; font-size: 1.05rem; color: var(--j4-texto); }
-.practica > h3::before, .practica > h4::before {
-  content: "Práctica"; display: inline-block; margin-right: 0.6rem; padding: 0.05rem 0.5rem;
-  border-radius: 0.25rem; background: var(--j4-texto); color: #fff;
-  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 0.12em;
+
+/* ---------- Base y tipografía ---------- */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "kern", "liga", "calt"; }
+::selection { background: color-mix(in srgb, var(--julia-verde) 30%, transparent); }
+main h1, .quarto-title h1.title { letter-spacing: -.022em; font-weight: 720; }
+main h2 { letter-spacing: -.012em; }
+.quarto-title .subtitle { color: var(--texto-suave); font-weight: 400; }
+code, pre, kbd, samp { font-variant-ligatures: none; }
+/* Ecuaciones destacadas con aire, sin desbordar */
+.content mjx-container[display="true"] { margin: 1.2rem 0 !important; padding: .2rem 0; }
+.content .quarto-figure, .content figure.quarto-float { margin-top: 1.6rem; margin-bottom: 1.8rem; }
+
+/* Barra superior: fina, clara u oscura según el modo */
+.navbar { border-bottom: 1px solid var(--borde); }
+.navbar .navbar-title { color: var(--tinta); }
+body.quarto-dark .navbar .navbar-title { color: var(--tinta); }
+
+/* Código: radio suave y tamaño cómodo; el filete morado lo pone la regla de arriba */
+div.sourceCode { border-radius: 0 var(--radio-s) var(--radio-s) 0; }
+div.sourceCode pre.sourceCode, .cell-output pre { font-size: .86rem; line-height: 1.6; }
+body.quarto-dark div.sourceCode { background: var(--codigo-fondo); border-color: var(--codigo-borde); border-left-color: var(--julia-morado); }
+body.quarto-dark .cell-output-display > pre, body.quarto-dark .cell-output-stdout > pre { color: var(--texto); }
+
+/* Figuras: en modo oscuro conservan su tarjeta clara (los SVG de Makie y TikZ son claros) */
+figure.quarto-float > figcaption, .quarto-figure figcaption { color: var(--texto-suave); }
+body.quarto-dark .quarto-figure img.figure-img, body.quarto-dark figure.quarto-float img.img-fluid { border-color: transparent; }
+
+/* Cajas y ejercicios en modo oscuro */
+body.quarto-dark .definition .definition-title { color: #8cc3f0; }
+body.quarto-dark .theorem .theorem-title, body.quarto-dark .proposition .proposition-title { color: #7fd6c4; }
+body.quarto-dark .example .example-title { color: #f0b46a; }
+body.quarto-dark div.callout.demostracion .callout-header { color: var(--texto); }
+body.quarto-dark div.callout.demostracion .callout-body-container { background: transparent; }
+.ejercicio { background: var(--sup-2); border-color: var(--borde); }
+body.quarto-dark .ej-cabecera { color: var(--sitio-acento-oscuro); }
+body.quarto-dark .ej-btn { background: var(--sup); }
+body.quarto-dark .ej-btn-principal { background: var(--sitio-acento); color: #06140c; }
+body.quarto-dark .ejercicio .pista { background: #2a2210; }
+body.quarto-dark .ejercicio .pista::before { color: #f0c36a; }
+body.quarto-dark .ejercicio .solucion { background: #10261f; }
+body.quarto-dark .ejercicio .solucion::before { color: #7fd6c4; }
+body.quarto-dark .ej-progreso { background: var(--sup-2); border-color: var(--borde); }
+body.quarto-dark .ej-entrada, body.quarto-dark .ej-texto-libre { background: var(--sup); color: var(--texto); border-color: var(--borde-fuerte); }
+body.quarto-dark .ej-feedback.ej-ok { color: #7fd6c4; }
+body.quarto-dark .ej-feedback.ej-mal { color: #f0a36a; }
+body.quarto-dark .ej-feedback.ej-aviso, body.quarto-dark .ej-nota, body.quarto-dark .ej-unidad { color: var(--texto-suave); }
+body.quarto-dark .pieza { background: var(--sup); }
+
+/* Punto de color de nivel (el texto que lo acompaña da el nombre: el color no es la única señal) */
+.punto { display: inline-block; width: .62rem; height: .62rem; border-radius: 50%; margin-right: .45rem; vertical-align: .06em; font-size: 0; overflow: hidden; background: var(--punto, var(--punto-j1)); flex: none; }
+.punto-j1 { --punto: var(--punto-j1); } .punto-j2 { --punto: var(--punto-j2); }
+.punto-j3 { --punto: var(--punto-j3); } .punto-lab { --punto: var(--punto-lab); }
+
+/* =============================================================================
+   Sesiones de 30 minutos (<unidad>/sesiones/*.qmd, body.sesion)
+   ========================================================================== */
+body.nivel-j1 { --nivel: var(--julia-verde); --nivel-texto: var(--julia-verde-texto); }
+body.nivel-j2 { --nivel: var(--julia-morado); --nivel-texto: var(--julia-morado-texto); }
+body.nivel-j3 { --nivel: var(--julia-rojo); --nivel-texto: var(--julia-rojo-texto); }
+
+body.sesion main.content { font-size: 1.02rem; }
+body.sesion .quarto-title-block .quarto-title { border-bottom: 0; }
+body.sesion .quarto-title h1.title { font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.1; }
+body.sesion .quarto-title .subtitle { font-size: 1rem; }
+body.sesion main h2 { margin-top: 2.6rem; font-size: 1.45rem; border-bottom: 0; padding-bottom: 0; }
+body.sesion main h2::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .6rem; vertical-align: .18em; background: var(--nivel); }
+
+.sesion-cabecera { margin: -.4rem 0 1rem; font-size: .9rem; color: var(--texto-suave); }
+.sesion-cabecera > p { margin: 0 0 .5rem; }
+.sesion-cabecera a { color: var(--texto-suave); text-decoration: none; }
+.sesion-cabecera a:hover { color: var(--sitio-acento); text-decoration: underline; }
+.sesion-id, .sesion-min, .sesion-evidencia {
+  display: inline-flex; align-items: center; gap: .35rem; margin-right: .4rem; padding: .1rem .6rem;
+  border-radius: 999px; border: 1px solid var(--borde); background: var(--sup-2); font-size: .8rem; white-space: nowrap;
 }
-.practica > p > strong:first-child { color: var(--j4-texto); }
-.practica > p { margin-bottom: 0.55rem; }
-.practica div.sourceCode, .practica > pre { margin: 0.2rem 0 0.7rem; }
-.practica > p:last-child { margin: 0.7rem 0 0.2rem; padding-top: 0.45rem; border-top: 1px dashed var(--j4-borde); }
+.sesion-id { font-family: var(--bs-font-monospace); font-weight: 600; color: var(--nivel-texto); border-color: color-mix(in srgb, var(--nivel) 40%, transparent); }
+.sesion-id::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--nivel); }
+.sesion-evidencia::before { content: "✓"; color: var(--julia-verde-texto); font-weight: 700; }
 
-/* «Tu turno»: lo que programa el lector, no la página */
-.tu-turno {
-  margin: 1.4rem 0; padding: 0.2rem 1rem 0.6rem;
-  border: 2px solid var(--julia-morado); border-radius: 0.5rem; background: #fbf8fd;
+.objetivo > p { margin: 0 0 1.4rem; font-size: 1.18rem; line-height: 1.55; color: var(--tinta); max-width: 40rem; }
+
+.fases > p { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1.6rem; }
+.fases a {
+  display: block; padding: .45rem 0 0; border-top: 4px solid var(--verde-100); font-size: .86rem;
+  color: var(--texto-suave); text-decoration: none; line-height: 1.3; min-height: 44px;
 }
-.tu-turno > h3 { margin-top: 0.8rem; font-size: 1.1rem; color: var(--julia-morado-texto); }
-.tu-turno > h3::before { content: "✎ Tu turno · "; }
+.fases a:first-child { border-top-color: var(--nivel); color: var(--tinta); font-weight: 600; }
+.fases a:hover, .fases a:focus-visible { border-top-color: var(--nivel); color: var(--tinta); }
 
-/* Predicción antes de ejecutar */
-.prediccion { margin: 1rem 0; padding: 0.55rem 0.9rem; border-left: 0.3rem dotted var(--r-ocre); background: #fffaf0; }
-.prediccion > p:first-child::before { content: "Antes de ejecutar: "; font-weight: 700; color: var(--r-ocre); }
-.prediccion > p:last-child { margin-bottom: 0; }
+a.pildora { display: inline-block; padding: .65rem 0; font-weight: 600; text-decoration: none; }
+a.pildora:hover { text-decoration: underline; }
 
-/* Portada del nivel y página del árbol: cabecera con filete azul */
-body:has(#j4-mapa) main h2, body:has(#j4-arbol) main h2 { border-bottom: 3px solid var(--j4); padding-bottom: 0.25rem; }
+.prediccion { margin: 1.2rem 0 1.4rem; padding: .8rem 1.1rem; border: 1px solid var(--borde); border-left: .3rem dotted var(--r-ocre); border-radius: 0 var(--radio-s) var(--radio-s) 0; background: var(--sup-2); }
+.prediccion > p:first-child::before { content: "Predice antes de ejecutar. "; font-weight: 700; color: var(--prog-estudiada); }
+.prediccion > :last-child { margin-bottom: 0; }
 
-.j4-posicion {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.8rem;
-  margin: 1rem 0 1.4rem; padding: 0.9rem 1rem; border: 1px solid var(--j4-borde); border-radius: 0.6rem; background: var(--j4-fondo);
+.se-hacer { margin: 1.6rem 0; padding: .9rem 1.1rem .5rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--sup); }
+.se-hacer > p:first-child { margin: 0 0 .4rem; }
+.se-hacer ul { list-style: none; padding-left: 0; margin: 0; }
+.se-hacer li { position: relative; padding: .25rem 0 .25rem 1.8rem; }
+.se-hacer li::before { content: "✓"; position: absolute; left: .2rem; top: .25rem; width: 1.15rem; height: 1.15rem; border-radius: .3rem; border: 1.5px solid var(--borde-fuerte); color: transparent; font-size: .8rem; line-height: 1.05rem; text-align: center; }
+
+div.callout.repregunta blockquote { margin: .4rem 0 .9rem; padding: .6rem .9rem; border-left: 3px solid var(--julia-morado); background: var(--codigo-fondo); border-radius: 0 var(--radio-s) var(--radio-s) 0; font-family: var(--bs-font-monospace); font-size: .84rem; color: var(--texto); }
+div.callout.repregunta blockquote p { margin: 0; }
+
+.aplicalo { margin: 1.8rem 0; padding: .3rem 0 .3rem 1.2rem; border-left: 4px solid var(--julia-azul); }
+.aplicalo > p { margin: 0; }
+.aplicalo strong:first-child { color: var(--julia-azul-texto); }
+
+.sesion-pie { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin: 2.4rem 0 1rem; padding-top: 1.3rem; border-top: 1px solid var(--borde); }
+.sesion-pie > p:last-child { margin: 0 0 0 auto; }
+.prog-botones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.prog-btn {
+  min-height: 46px; padding: .6rem 1.15rem; border-radius: .7rem; border: 1px solid var(--verde-600);
+  background: var(--verde-600); color: #fff; font: inherit; font-weight: 650; cursor: pointer; transition: transform .15s var(--curva);
 }
-.j4-cifra strong, .j4-siguiente a, .j4-siguiente strong { display: block; font-size: 1.25rem; font-weight: 700; color: var(--j4-texto); font-variant-numeric: tabular-nums; line-height: 1.25; }
-.j4-cifra span, .j4-siguiente span { font-size: 0.82rem; color: var(--indice-texto-suave); }
-.j4-siguiente a, .j4-siguiente strong { font-size: 1.02rem; }
+.prog-btn:hover { transform: translateY(-1px); }
+.prog-btn[aria-pressed="true"] { background: var(--verde-50); color: var(--verde-700); }
+.prog-btn-sec { background: var(--sup); color: var(--verde-700); }
+.prog-btn-sec[aria-pressed="true"] { background: var(--verde-600); color: #fff; }
+body.quarto-dark .prog-btn { color: #06140c; }
+body.quarto-dark .prog-btn-sec, body.quarto-dark .prog-btn[aria-pressed="true"] { color: var(--verde-700); }
+body.quarto-dark .prog-btn-sec[aria-pressed="true"] { color: #06140c; }
+.prog-linea { flex-basis: 100%; order: 3; margin: 0; font-size: .85rem; color: var(--texto-suave); }
+a.siguiente { display: inline-block; padding: .65rem 0; font-weight: 650; text-decoration: none; }
+a.siguiente:hover { text-decoration: underline; }
 
-.j4-grupo { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem 1rem; padding: 0.7rem 0; border-top: 1px solid var(--indice-borde); }
-.j4-grupo > h3 { margin: 0.3rem 0 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--indice-texto-suave); border: 0; }
-.j4-unidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.6rem; }
-@media (max-width: 767.98px) { .j4-grupo { grid-template-columns: 1fr; } }
+.prog-chip { display: inline-flex; align-items: center; gap: .3rem; margin-left: .6rem; padding: .02rem .55rem; border-radius: 999px; border: 1px solid currentColor; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.prog-pendiente { color: var(--prog-pendiente); border-style: dashed; }
+.prog-estudiada { color: var(--prog-estudiada); }
+.prog-comprendida { color: var(--prog-comprendida); }
 
-.j4-unidad {
-  position: relative; display: flex; flex-direction: column; gap: 0.15rem; text-align: left;
-  padding: 0.55rem 0.7rem 0.5rem; border: 1px solid var(--j4-borde); border-left: 4px solid var(--j4);
-  border-radius: 0.45rem; background: #fff; color: inherit; cursor: pointer; font: inherit;
+/* =============================================================================
+   Portada «Hoy» (index.qmd, body.hoy): cabe entera en la ventana
+   Todo lo de dentro va en em; el script de la portada calcula --ajuste (0,72–1,15) para
+   que quepa en el alto disponible. Izquierda: continuar aprendiendo con «Empieza aquí»;
+   derecha: Etapa 1, Resolver una necesidad y Julia al día. Solo en móvil se apila.
+   ========================================================================== */
+body.hoy #title-block-header, body.hoy .nav-footer { display: none; }
+body.hoy main.content { max-width: none; padding-bottom: 0; grid-column: screen-start-inset / screen-end-inset; }
+.portada-hoy {
+  --ajuste: 1; --hueco: 1.05em;
+  font-size: calc(1rem * var(--ajuste));
+  display: grid; gap: var(--hueco); margin-inline: auto; width: min(100%, 76em);
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-areas: "cab cab" "hoy lado" "pie pie";
+  grid-template-rows: auto auto auto;
+  align-content: center;
 }
-.j4-unidad:hover, .j4-unidad:focus-visible { background: var(--j4-fondo); outline: 2px solid var(--j4); outline-offset: 1px; }
-.j4-unidad[aria-pressed="true"] { background: var(--j4-fondo); box-shadow: inset 0 0 0 2px var(--j4); }
-.j4-unidad.j4-pendiente { border-style: dashed; border-left-style: dashed; border-left-color: #9aa3b2; background: #fafbfc; }
-.j4-unidad.j4-hecha { border-left-color: var(--julia-verde); }
-.j4-id { font-family: var(--bs-font-monospace, monospace); font-weight: 700; font-size: 0.85rem; color: var(--j4-texto); }
-.j4-pendiente .j4-id { color: var(--indice-texto-suave); }
-.j4-titulo { font-weight: 600; font-size: 0.93rem; line-height: 1.25; }
-.j4-meta { font-size: 0.76rem; color: var(--indice-texto-suave); }
-.j4-aqui { position: absolute; top: -0.6rem; right: 0.5rem; padding: 0 0.45rem; border-radius: 0.7rem; background: var(--j4-texto); color: #fff; font-size: 0.68rem; font-weight: 600; }
-
-.j4-detalle { margin: 0.6rem 0 1.6rem; padding: 0.2rem 1rem 0.6rem; border: 1px solid var(--j4-borde); border-top: 4px solid var(--j4); border-radius: 0.5rem; background: #fff; }
-.j4-detalle:empty { display: none; }
-.j4-detalle h3 { margin-top: 0.8rem; font-size: 1.15rem; color: var(--j4-texto); border: 0; }
-.j4-detalle h4, .j4-ficha h4 { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--indice-texto-suave); }
-p.j4-tramo { margin-bottom: 0.5rem; color: var(--indice-texto-suave); }
-details.j4-rama, .j4-hoja { margin: 0; }
-.j4-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 1.5rem; }
-.j4-columnas ul { margin-bottom: 0.3rem; padding-left: 1.1rem; }
-.j4-columnas h3 { font-size: 1rem; border: 0; }
-ul.j4-competencias { list-style: none; padding-left: 0; font-size: 0.93rem; }
-ul.j4-competencias li { padding: 0.12rem 0; color: var(--indice-texto-suave); }
-ul.j4-competencias li.j4-hecha { color: inherit; font-weight: 600; }
-ul.j4-competencias small { font-family: var(--bs-font-monospace, monospace); color: var(--indice-texto-suave); font-weight: 400; }
-
-.j4-chip { display: inline-block; padding: 0.02rem 0.55rem; border-radius: 0.8rem; border: 1px solid; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
-.j4-preparada { color: var(--j4-texto); border-color: var(--j4-borde); background: var(--j4-fondo); }
-.j4-sinpreparar, .j4-sinestudiar { color: var(--indice-texto-suave); border-color: var(--indice-borde); border-style: dashed; }
-.j4-estudiada { color: var(--julia-verde-texto); border-color: #cfe5c9; background: #f2f8f0; }
-.j4-encurso { color: #7a4d00; border-color: #ecd9b0; background: #fff8e8; }
-
-.j4-rutinas { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin: 0.2rem 0 0.6rem; }
-.j4-rutinas a, .j4-enlace, .j4-script {
-  display: inline-block; padding: 0.02rem 0.45rem; border: 1px solid var(--codigo-borde); border-radius: 0.3rem; background: var(--codigo-fondo);
-  font-family: var(--bs-font-monospace, monospace); font-size: 0.8rem; color: #1f2937; text-decoration: none; cursor: pointer;
+@media (min-width: 768px) and (min-height: 560px) {
+  body.hoy #quarto-content main.content { padding-top: 0; margin-top: 0; }
+  .portada-hoy { height: calc(100dvh - var(--barra, 64px)); padding-block: 1.1em .9em; overflow: hidden; }
+  .portada-hoy.hoy-desplazable { height: auto; overflow: visible; }
 }
-.j4-rutinas a:hover, .j4-enlace:hover, .j4-enlace:focus-visible { border-color: var(--j4); color: var(--j4-texto); }
-.j4-enlace small { color: var(--indice-texto-suave); }
-.j4-script { background: #fff; border-style: dashed; cursor: default; color: var(--sitio-acento-oscuro); }
-.j4-vacio, .j4-nota { color: var(--indice-texto-suave); font-size: 0.9rem; }
-.j4-error { padding: 0.6rem 0.9rem; border-left: 0.3rem solid var(--julia-rojo); background: #fcf2f1; }
+.portada-hoy p { margin: 0; }
 
-/* Árbol de llamadas */
-.j4-barra { display: grid; grid-template-columns: max-content minmax(12rem, 22rem) 1fr; gap: 0.5rem 0.9rem; align-items: center; margin: 1rem 0; padding: 0.7rem 0.9rem; border: 1px solid var(--j4-borde); border-radius: 0.5rem; background: var(--j4-fondo); }
-.j4-barra > label { font-weight: 600; font-size: 0.92rem; }
-.j4-barra input[type="search"] { padding: 0.3rem 0.6rem; border: 1px solid #9aa3b2; border-radius: 0.35rem; font-family: var(--bs-font-monospace, monospace); font-size: 0.9rem; min-width: 0; }
-.j4-filtros { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0; padding: 0; border: 0; font-size: 0.85rem; }
-.j4-filtros legend { float: left; width: auto; margin: 0 0.6rem 0 0; font-size: 0.85rem; font-weight: 600; }
-.j4-resultados { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; }
-.j4-resultados:empty { display: none; }
-@media (max-width: 767.98px) { .j4-barra { grid-template-columns: 1fr; } }
+/* Cabecera: compacta, en una línea larga */
+.hoy-cab { grid-area: cab; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: .15em 1.4em; }
+.hoy-cab > p:first-child { grid-column: 1 / -1; }
+.hoy-antetitulo { font-size: .74em; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--verde-600); }
+.hoy-cab > p:nth-child(2) { display: flex; align-items: baseline; gap: 1.1em; flex-wrap: wrap; }
+.hoy-marca { font-size: 2.7em; font-weight: 780; letter-spacing: -.04em; line-height: 1; color: var(--tinta); }
+.hoy-marca-do { color: var(--verde-600); }
+.hoy-lema { display: inline-flex; flex-wrap: wrap; gap: .2em 1em; font-weight: 600; color: var(--texto-suave); font-size: 1em; }
+.hoy-lema > span { display: inline-flex; align-items: center; gap: .45em; }
+.hoy-lema > span::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--julia-verde); }
+.hoy-lema > span:nth-child(2)::before { background: var(--julia-morado); }
+.hoy-lema > span:nth-child(3)::before { background: var(--julia-rojo); }
+.hoy-entradilla { display: block; font-size: 1.02em; color: var(--texto-suave); align-self: end; padding-bottom: .3em; }
 
-.j4-dos { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
-@media (max-width: 991.98px) { .j4-dos { grid-template-columns: 1fr; } }
-.j4-ficha { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow: auto; padding: 0.2rem 0.9rem 0.8rem; border: 1px solid var(--j4-borde); border-top: 4px solid var(--j4); border-radius: 0.5rem; background: #fff; }
-@media (max-width: 991.98px) { .j4-ficha { position: static; max-height: none; } }
-.j4-ficha h3 { margin: 0.8rem 0 0.4rem; font-family: var(--bs-font-monospace, monospace); font-size: 1.05rem; color: var(--j4-texto); overflow-wrap: anywhere; border: 0; }
-.j4-firma { margin: 0 0 0.6rem; padding: 0.45rem 0.6rem; border: 1px solid var(--codigo-borde); border-left: 3px solid var(--julia-morado); border-radius: 0 0.3rem 0.3rem 0; background: var(--codigo-fondo); font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-table.j4-datos { width: 100%; font-size: 0.86rem; margin: 0; }
-table.j4-datos th { width: 6.2rem; padding: 0.18rem 0.5rem 0.18rem 0; vertical-align: top; font-weight: 600; color: var(--indice-texto-suave); }
-table.j4-datos td { padding: 0.18rem 0; overflow-wrap: anywhere; }
-.j4-evidencias, .j4-metodos { padding-left: 1.1rem; margin-bottom: 0.3rem; font-size: 0.86rem; }
-.j4-evidencias li.j4-pendiente { color: var(--indice-texto-suave); }
-.j4-metodos code { font-size: 0.76rem; overflow-wrap: anywhere; }
-.j4-metodos small { color: var(--indice-texto-suave); }
-
-.j4-entrada { margin: 0 0 0.5rem; border: 1px solid var(--indice-borde); border-radius: 0.45rem; background: #fff; }
-.j4-entrada > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; list-style: none; padding: 0.4rem 0.7rem; cursor: pointer; background: var(--indice-fila-par); border-radius: 0.45rem; }
-.j4-entrada > summary::-webkit-details-marker { display: none; }
-.j4-entrada > summary::after { content: "abrir"; margin-left: auto; font-size: 0.75rem; color: var(--j4-texto); }
-.j4-entrada[open] > summary::after { content: "cerrar"; }
-.j4-entrada[open] > summary { border-bottom: 1px solid var(--indice-borde); border-radius: 0.45rem 0.45rem 0 0; }
-.j4-entrada > summary small { color: var(--indice-texto-suave); }
-.j4-entrada > .j4-hijos, .j4-entrada > .j4-rama, .j4-entrada > .j4-nota { margin: 0.4rem 0.6rem; }
-.j4-hijos { margin-left: 0.55rem; padding-left: 0.7rem; border-left: 1px solid #c9d1e0; }
-.j4-rama > summary, .j4-nodo {
-  display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0.15rem 0.45rem; width: 100%;
-  padding: 0.12rem 0.3rem; border: 0; border-radius: 0.25rem; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer;
+/* Continuar aprendiendo (progreso.js elige la tarjeta; sin JS se ve la primera) */
+.hoy-sesiones { grid-area: hoy; display: flex; }
+.hoy-tarjeta { justify-content: space-between; }
+.hoy-tarjeta div.sourceCode pre.sourceCode, .hoy-tarjeta div.sourceCode pre.sourceCode code, .hoy-tarjeta div.sourceCode code > span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hoy-sesiones:not(.prog-listo) .hoy-tarjeta ~ .hoy-tarjeta, .hoy-tarjeta[hidden] { display: none !important; }
+.hoy-tarjeta {
+  flex: 1; display: flex; flex-direction: column; gap: .55em; min-width: 0;
+  padding: 1.35em 1.5em 1.25em; border-radius: 1em; color: #fff; position: relative; overflow: hidden;
+  background:
+    radial-gradient(40em 22em at 100% 0%, rgba(149, 88, 178, .22), transparent 60%),
+    linear-gradient(150deg, #16613a 0%, #11502f 55%, #0d4126 100%);
+  box-shadow: var(--sombra-alta);
 }
-.j4-rama > summary { list-style: none; }
-.j4-rama > summary::-webkit-details-marker { display: none; }
-.j4-rama > summary::before { content: "▸"; flex: none; width: 0.8rem; color: var(--j4-texto); }
-.j4-rama[open] > summary::before { content: "▾"; }
-.j4-nodo::before { content: ""; flex: none; width: 0.8rem; }
-.j4-rama > summary:hover, .j4-nodo:hover, .j4-rama > summary:focus-visible, .j4-nodo:focus-visible { background: var(--j4-fondo); outline: none; }
-.j4-rama code, .j4-nodo code { flex: 0 1 auto; min-width: 0; font-size: 0.84rem; color: #1f2937; background: none; padding: 0; overflow-wrap: anywhere; }
-.j4-rel { flex: none; width: 0.9rem; text-align: center; color: var(--indice-texto-suave); }
-[data-rel="científica"] > summary .j4-rel, [data-rel="científica"] > .j4-nodo .j4-rel { color: var(--julia-rojo-texto); }
-[data-rel="computacional"] > summary .j4-rel, [data-rel="computacional"] > .j4-nodo .j4-rel { color: var(--j4-texto); }
-[data-rel="científica"] > summary code, [data-rel="científica"] > .j4-nodo code { font-weight: 700; }
-.j4-u, .j4-m, .j4-ciclo { font-size: 0.7rem; color: var(--indice-texto-suave); white-space: nowrap; }
-.j4-u { font-family: var(--bs-font-monospace, monospace); }
-.j4-m { padding: 0 0.35rem; border: 1px solid var(--julia-morado); border-radius: 0.6rem; color: var(--julia-morado-texto); }
-.j4-ok { color: var(--julia-verde-texto); font-weight: 700; }
-#j4-arbol[data-ocultas~="científica"] [data-rel="científica"],
-#j4-arbol[data-ocultas~="computacional"] [data-rel="computacional"],
-#j4-arbol[data-ocultas~="auxiliar"] [data-rel="auxiliar"] { display: none; }
+.hoy-tarjeta::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .3em;
+  background: linear-gradient(90deg, var(--julia-verde) 0 33.3%, var(--julia-morado) 33.3% 66.6%, var(--julia-rojo) 66.6% 100%);
+}
+.hoy-rotulo { display: block; font-size: .72em; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #a7e8c0; }
+.hoy-id { display: inline-block; margin-right: .5em; padding: .1em .45em; border-radius: .35em; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); font-family: var(--bs-font-monospace); font-size: .8em; color: #dff6e8; vertical-align: .3em; }
+.hoy-titulo { font-size: 1.65em; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+.hoy-detalle { display: block; font-size: .92em; color: #c6e6d2; }
+.hoy-detalle .punto { box-shadow: 0 0 0 2px rgba(255, 255, 255, .25); }
+.hoy-empieza { font-size: .72em; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #fff; margin-right: .6em; }
+.hoy-empieza-nota { font-size: .8em; color: #b5d8c3; }
+.hoy-empieza-nota code { color: #e6f6ec !important; background: rgba(255, 255, 255, .1) !important; font-size: .95em; }
+.hoy-tarjeta > p:nth-of-type(4) { margin-top: .5em; }
+/* El bloque «Empieza aquí»: código real de la sesión, con el botón Copiar de Quarto */
+.hoy-tarjeta div.sourceCode {
+  margin: 0 !important; background: #0b1510 !important; border: 1px solid rgba(255, 255, 255, .14) !important;
+  border-left: .28em solid var(--julia-morado) !important; border-radius: 0 .6em .6em 0;
+}
+.hoy-tarjeta div.sourceCode pre.sourceCode { font-size: .82em !important; line-height: 1.65; padding: .75em 1em; color: #e3efe7; }
+.hoy-tarjeta div.sourceCode code span { color: #e3efe7; }
+.hoy-tarjeta div.sourceCode code span.co { color: #8fb7a0; font-style: normal; }
+.hoy-tarjeta div.sourceCode code span.st { color: #9fe0b5; }
+.hoy-tarjeta div.sourceCode code span.dv, .hoy-tarjeta div.sourceCode code span.fl { color: #f2c58a; }
+.hoy-tarjeta div.sourceCode code span.kw, .hoy-tarjeta div.sourceCode code span.im { color: #d4b6ea; }
+.hoy-tarjeta .code-copy-button { color: #cfe7d8; }
+.hoy-tarjeta > p:has(.fase) { display: flex; flex-wrap: wrap; gap: .35em; }
+.fase { padding: .1em .65em; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); font-size: .78em; color: #e6f6ec; }
+.hoy-tarjeta > p:last-child { margin-top: auto; padding-top: .35em; display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1.2em; }
+a.hoy-boton {
+  display: inline-flex; align-items: center; min-height: 2.9em; padding: .7em 1.35em; border-radius: .7em;
+  background: #fff; color: #0f4a29 !important; font-weight: 700; font-size: 1.02em; text-decoration: none;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35); transition: transform .2s var(--curva);
+}
+a.hoy-boton:hover { transform: translateX(2px); }
+a.hoy-boton:focus-visible { outline: 3px solid #a7e8c0; outline-offset: 2px; }
+.hoy-al-terminar { font-size: .84em; color: #c6e6d2; }
+.hoy-al-terminar code { color: #fff !important; background: rgba(255, 255, 255, .12) !important; }
 
-/* Leyenda de las cuatro evidencias */
-.evidencias { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 0.7rem; margin: 1rem 0 1.4rem; }
-.evidencia { padding: 0.6rem 0.8rem; border: 1px solid var(--codigo-borde); border-top: 3px solid var(--j4); border-radius: 0.4rem; background: #fff; font-size: 0.92rem; }
-.evidencia > p { margin: 0 0 0.3rem; }
-.evidencia > p:last-child { margin: 0; color: var(--indice-texto-suave); font-size: 0.85rem; }
-.evidencia.pendiente { border-top-style: dashed; border-top-color: #9aa3b2; }
-@media print { #j4-mapa, #j4-arbol { display: none; } }
+/* Columna derecha */
+.hoy-lado { grid-area: lado; display: flex; flex-direction: column; gap: calc(var(--hueco) * .75); }
+.hoy-bloque { padding: .95em 1.15em; border: 1px solid var(--borde); border-radius: .9em; background: var(--sup-2); }
+.hoy-bloque > p:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-bottom: .55em; }
+.hoy-bloque-tit { font-size: 1em; font-weight: 700; color: var(--tinta); }
+.hoy-bloque-mas a { font-size: .84em; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.hoy-lista ol { margin: 0; padding: 0 !important; list-style: none; counter-reset: etapa; }
+.hoy-lista li { counter-increment: etapa; }
+.hoy-lista li > a {
+  display: flex; align-items: center; gap: .3em; min-height: 2.6em; padding: .3em .5em .3em 2.3em; position: relative;
+  border-radius: .55em; color: var(--tinta); text-decoration: none; font-weight: 600; font-size: .93em; line-height: 1.25;
+}
+.hoy-lista li > a::before {
+  content: counter(etapa); position: absolute; left: .3em; top: 50%; transform: translateY(-50%);
+  width: 1.55em; height: 1.55em; display: grid; place-items: center; border-radius: 50%;
+  background: var(--sup-3); color: var(--texto-suave); font-size: .82em; font-weight: 700;
+}
+.hoy-lista li > a[data-estado="estudiada"]::before, .hoy-lista li > a[data-estado="comprendida"]::before { content: "✓"; background: var(--verde-600); color: #fff; }
+body.quarto-dark .hoy-lista li > a[data-estado="estudiada"]::before, body.quarto-dark .hoy-lista li > a[data-estado="comprendida"]::before { color: #06140c; }
+.hoy-lista li > a:hover { background: var(--sup-3); }
+.hoy-lista li > a.hoy-actual { background: var(--verde-50); }
+.hoy-lista-id { font-family: var(--bs-font-monospace); font-size: .82em; font-weight: 500; color: var(--texto-suave); margin-right: .15em; }
+.hoy-lista .prog-chip { margin-left: auto; font-size: .72em; }
+
+.necesidad { position: relative; }
+.necesidad-form { display: flex; gap: .5em; }
+.necesidad-form input[type=search] {
+  flex: 1; min-width: 0; min-height: 2.75em; padding: .55em .9em; border-radius: .7em; border: 1px solid var(--borde-fuerte);
+  background: var(--sup); color: var(--texto); font: inherit; box-shadow: var(--sombra);
+}
+.necesidad-form input[type=search]:focus { outline: 3px solid color-mix(in srgb, var(--verde-600) 40%, transparent); border-color: var(--verde-600); }
+.necesidad-form button { font: inherit; cursor: pointer; min-height: 2.75em; padding: .5em 1em; border-radius: .7em; border: 1px solid var(--verde-600); background: var(--verde-600); color: #fff; font-weight: 650; }
+body.quarto-dark .necesidad-form button { color: #06140c; }
+.necesidad-resultados {
+  list-style: none; margin: .3em 0 0; padding: .3em; position: absolute; left: 1.15em; right: 1.15em; z-index: 20;
+  background: var(--sup); border: 1px solid var(--borde-fuerte); border-radius: .7em; box-shadow: var(--sombra-alta);
+}
+.necesidad-resultados:empty { display: none; }
+.necesidad-resultados li a { display: flex; gap: .5em; align-items: baseline; padding: .45em .6em; border-radius: .5em; text-decoration: none; color: var(--tinta); font-size: .92em; }
+.necesidad-resultados li a:hover, .necesidad-resultados li a:focus-visible { background: var(--sup-3); }
+.necesidad-tipo { flex: none; padding: 0 .45em; border-radius: 999px; background: var(--verde-50); color: var(--verde-700); font-size: .74em; font-weight: 650; }
+.necesidad-tipo-receta { background: color-mix(in srgb, var(--julia-azul) 14%, transparent); color: var(--julia-azul-texto); }
+.necesidad-nada { padding: .45em .6em; color: var(--texto-suave); font-size: .9em; }
+.necesidad-chips { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .65em !important; }
+.necesidad-chips a { padding: .2em .7em; border-radius: 999px; border: 1px solid var(--borde); background: var(--sup); color: var(--texto); font-size: .82em; text-decoration: none; }
+.necesidad-chips a:hover, .necesidad-chips a:focus-visible { border-color: var(--verde-600); color: var(--verde-600); }
+
+.hoy-al-dia > p:not(:first-child) a { display: block; position: relative; padding: .4em 0 .4em 6.4em; border-top: 1px solid var(--borde); color: var(--texto); text-decoration: none; font-size: .9em; line-height: 1.35; }
+.hoy-al-dia > p:not(:first-child) a:hover strong { color: var(--verde-600); }
+.hoy-fecha { position: absolute; left: 0; top: .5em; font-family: var(--bs-font-monospace); font-size: .82em; color: var(--texto-suave); }
+
+/* Pie de la portada: Biblioteca, familia Do y licencias */
+.hoy-pie { grid-area: pie; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4em 1.5em; padding-top: .7em; border-top: 1px solid var(--borde); font-size: .84em; color: var(--texto-suave); }
+.hoy-pie a { text-decoration: none; }
+.hoy-pie-biblio a { margin-left: .8em; color: var(--tinta); font-weight: 600; }
+.hoy-pie-biblio a:hover { color: var(--verde-600); }
+.hoy-pie-actual { font-weight: 700; color: var(--verde-600); }
+body.hoy .creditos { max-width: 76em; margin: 2rem auto 1rem; border-top: 0; padding-top: 0; font-size: .8rem; color: var(--texto-tenue); }
+
+/* Tableta vertical: una columna, sigue cabiendo gracias a --ajuste */
+@media (max-width: 899.98px) {
+  .portada-hoy { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "hoy" "lado" "pie"; grid-template-rows: auto auto auto auto; }
+  .hoy-cab { grid-template-columns: 1fr; }
+  .hoy-lado { display: grid; grid-template-columns: 1fr 1fr; }
+  .hoy-al-dia { grid-column: 1 / -1; }
+}
+/* Móvil: apilado y con desplazamiento normal */
+@media (max-width: 767.98px) {
+  .portada-hoy { font-size: 1rem; }
+  .hoy-lado { display: flex; }
+  .hoy-titulo { font-size: 1.4em; }
+}
+
+/* =============================================================================
+   Julia al día, Biblioteca, Laboratorio y Mi progreso
+   ========================================================================== */
+.al-dia-intro > p { font-size: 1.08rem; color: var(--texto); max-width: 44rem; }
+.al-dia-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; margin: 1.4rem 0 2rem; }
+.ficha-al-dia { display: flex; flex-direction: column; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--sup); box-shadow: var(--sombra); }
+.ficha-al-dia h2 { margin: .1rem 0 .55rem !important; font-size: 1.12rem !important; line-height: 1.3; border: 0 !important; }
+.ficha-al-dia p { margin: 0 0 .6rem; font-size: .95rem; }
+.ficha-meta { display: flex; align-items: center; gap: .6rem; font-size: .8rem !important; color: var(--texto-suave); }
+.ficha-meta time { font-family: var(--bs-font-monospace); }
+.ficha-cat { padding: .02rem .55rem; border-radius: 999px; background: var(--verde-50); color: var(--verde-700); font-weight: 600; }
+.ficha-al-dia[data-categoria="rendimiento"] .ficha-cat { background: color-mix(in srgb, var(--julia-rojo) 12%, transparent); color: var(--julia-rojo-texto); }
+.ficha-al-dia[data-categoria="lenguaje"] .ficha-cat { background: color-mix(in srgb, var(--julia-morado) 12%, transparent); color: var(--julia-morado-texto); }
+.ficha-al-dia[data-categoria="paquetes"] .ficha-cat, .ficha-al-dia[data-categoria="paquete-por-descubrir"] .ficha-cat { background: color-mix(in srgb, var(--julia-azul) 12%, transparent); color: var(--julia-azul-texto); }
+.ficha-para-ti { padding: .5rem .7rem; border-left: 3px solid var(--julia-verde); background: var(--sup-2); border-radius: 0 .4rem .4rem 0; }
+.ficha-aviso { font-size: .85rem !important; color: var(--prog-estudiada); }
+.ficha-aviso::before { content: "⚠ "; }
+.ficha-fuente { margin-top: auto !important; padding-top: .5rem; font-size: .8rem !important; color: var(--texto-suave); border-top: 1px dashed var(--borde); }
+.ficha-vacia { border-style: dashed; box-shadow: none; background: transparent; }
+.al-dia-fuentes > p { font-size: .9rem; color: var(--texto-suave); }
+
+.niveles-fila > p { margin: 0; padding: .7rem 0; border-bottom: 1px solid var(--borde); }
+.niveles-fila .punto { font-size: 0; }
+.en-preparacion { margin: 1rem 0 1.6rem; padding: .9rem 1.1rem; border: 1px dashed var(--borde-fuerte); border-radius: var(--radio); background: var(--sup-2); }
+.en-preparacion > p { margin: 0; }
+.mi-progreso ol { padding-left: 1.4rem; }
+.mi-progreso li { padding: .35rem 0; }
+.mi-progreso li > a { font-weight: 600; text-decoration: none; }
+
+/* =============================================================================
+   Código y resultados: presentación cuidada (sesiones y recetas)
+   ========================================================================== */
+.content div.sourceCode { margin: 1rem 0 .35rem; border-radius: 0 .6rem .6rem 0; }
+.content div.sourceCode pre.sourceCode { padding: .8rem 1rem; font-size: .875rem; line-height: 1.65; }
+.content .cell-output-display > pre, .content .cell-output-stdout > pre { margin: .35rem 0 1.4rem; border-radius: 0 .6rem .6rem 0; line-height: 1.55; }
+.content .cell { margin-bottom: .4rem; }
+.code-copy-button { opacity: .55; transition: opacity .15s; }
+div.sourceCode:hover .code-copy-button, .code-copy-button:focus-visible { opacity: 1; }
+/* Ecuaciones: aire alrededor y desplazamiento horizontal si no caben (iPad vertical) */
+.content .math.display { display: block; margin: 1.3rem 0; overflow-x: auto; overflow-y: hidden; }
+/* Figuras: ancho cómodo, sin exceder la columna */
+.content figure.quarto-float img.img-fluid { max-width: min(100%, 720px); }
+
+/* Registrar la sesión en el REPL (cierre de cada sesión) */
+.registrar { margin: 2rem 0 0; padding: .9rem 1.1rem .4rem; border: 1px solid var(--borde); border-left: 4px solid var(--verde-600); border-radius: 0 var(--radio) var(--radio) 0; background: var(--verde-50); }
+.registrar > p { margin: 0 0 .3rem; }
+.registrar div.sourceCode { margin: .5rem 0 .6rem; background: var(--sup); }
+
+/* =============================================================================
+   «¿Cómo hago…?» (necesidades.qmd): recetas
+   ========================================================================== */
+.necesidades-intro > p { font-size: 1.06rem; max-width: 44rem; }
+.necesidades-filtro { margin: 1rem 0 1.6rem; max-width: 34rem; }
+body.necesidades section.receta { margin: 0 0 2.4rem; padding-top: .2rem; }
+body.necesidades section.receta > h2 { margin-top: 1.6rem; font-size: 1.32rem; border-bottom: 0; padding-bottom: 0; }
+body.necesidades section.receta > h2::before { content: "?"; display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: .55rem; border-radius: 50%; background: color-mix(in srgb, var(--julia-azul) 14%, transparent); color: var(--julia-azul-texto); font-size: .75em; font-weight: 800; vertical-align: .15em; }
+.receta-rotulo { display: inline-block; margin-right: .45rem; padding: 0 .5rem; border-radius: 999px; background: var(--sup-3); color: var(--texto-suave); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: .1em; }
+.receta-nota { display: block; padding-left: .9rem; border-left: 3px solid var(--borde-fuerte); color: var(--texto-suave); font-size: .94rem; }
+a.receta-enlace { display: inline-flex; align-items: center; min-height: 40px; margin-right: 1.2rem; font-weight: 650; font-size: .94rem; text-decoration: none; }
+a.receta-enlace::before { content: "→"; margin-right: .4rem; }
+a.receta-enlace:hover { text-decoration: underline; }
+
+/* =============================================================================
+   Pantallas pequeñas, movimiento reducido e impresión
+   ========================================================================== */
+@media (max-width: 640px) {
+  .fases > p { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sesion-pie > p:last-child { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.hoy-boton, .prog-btn { transition: none; }
+}
+@media print {
+  .portada-hoy .hoy-lado, .necesidad, .prog-botones, .prog-linea, .fases { display: none !important; }
+}
+
+/* Portada en ventanas muy bajas: fuera lo secundario antes de desplazar. */
+.portada-hoy.hoy-compacta .hoy-antetitulo,
+.portada-hoy.hoy-compacta .hoy-entradilla,
+.portada-hoy.hoy-compacta .hoy-empieza-nota,
+.portada-hoy.hoy-compacta .hoy-tarjeta .fase,
+.portada-hoy.hoy-compacta .hoy-al-dia p:last-child { display: none; }
+.content .hoy-empieza-nota code { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.receta-ref { display: block; margin-top: .35rem; font-size: .84rem; color: var(--texto-suave); }
+details.receta-como { margin-top: .8rem; font-size: .92rem; }
+details.receta-como summary { cursor: pointer; color: var(--sitio-acento); font-weight: 600; }
+details.receta-como ol { margin: .5rem 0 .4rem; padding-left: 1.3rem; }
+
+/* Móvil: el código de la tarjeta se desplaza en lugar de partirse; la Etapa 1, más compacta. */
+@media (max-width: 600px) {
+  .hoy-tarjeta div.sourceCode pre.sourceCode, .hoy-tarjeta div.sourceCode pre.sourceCode code, .hoy-tarjeta div.sourceCode code > span { white-space: pre; overflow-wrap: normal; }
+  .hoy-tarjeta div.sourceCode pre.sourceCode { overflow-x: auto; }
+  .hoy-lista-id { display: none; }
+  .hoy-lista .prog-chip { font-size: .66em; padding-inline: .45em; }
+}

@@ -7,6 +7,7 @@ project:
     - "!docs/**"
   resources:
     - "!docs/**"
+    - recursos/fuentes/
   post-render:
     - scripts/no_publicar_docs.ts
 
@@ -22,6 +23,7 @@ bibliography: recursos/bibliografia.bib
 filters:
   - scripts/ejercicios.lua
   - scripts/referencias.lua
+  - scripts/progreso.lua
 
 website:
   title: "JuliaDo"
@@ -30,6 +32,9 @@ website:
   repo-url: https://github.com/me1catrr/juliado
   repo-actions: [edit, issue]
   favicon: recursos/identidad/fig/marca.svg
+  search:
+    location: navbar
+    type: overlay
   navbar:
     logo: recursos/identidad/fig/marca.svg
     logo-alt: "JuliaDo"
@@ -38,9 +43,12 @@ format:
   html:
     # styles.css es la base de estilos; marca.scss fija el color principal
     # y los acentos del sitio.
+    # Modo claro y oscuro: Quarto añade el conmutador en la barra superior y respeta la
+    # preferencia del sistema la primera vez.
     theme:
-      - cosmo
-      - marca.scss
+      light: [cosmo, marca.scss]
+      dark: [darkly, marca-oscuro.scss]
+    respect-user-color-scheme: true
     css: styles.css
     grid:
       sidebar-width: 270px
@@ -49,6 +57,10 @@ format:
       gutter-width: 1.5rem
     toc: true
     code-copy: true
+    # Resaltado sobrio, con variante oscura para el modo oscuro.
+    highlight-style:
+      light: github
+      dark: github-dark
     # Corrige el enlace activo de la barra superior (véase el propio fichero).
     include-after-body: recursos/js/navbar-activo.html
     citations-hover: true

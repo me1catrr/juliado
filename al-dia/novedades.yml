@@ -1,0 +1,130 @@
+# =============================================================================
+# Julia al día: selección razonada de novedades (no un agregador).
+#
+# Cada ficha: fecha (de la fuente), categoría, título, qué es (una o dos frases con
+# palabras propias), para_ti (cómo aprovecharlo en EEG, actigrafía, señales, métodos
+# numéricos o dinámica estructural), fuente (URL original), comprobado (qué se ha
+# verificado y cómo), contraste (segunda fuente primaria, si la hay) y, si procede, aviso.
+# Categorías: lenguaje, herramientas, paquetes, rendimiento, buenas-practicas,
+#             paquete-por-descubrir.
+# La página al-dia/index.qmd lee este fichero con YAML.jl. Revisión: 11-12-2026.
+# Línea de trabajo: novedades del lenguaje contrastadas con su fuente primaria y, además,
+# paquetes, bibliotecas y recursos de formación por descubrir, útiles en nuestros proyectos.
+# =============================================================================
+
+categorias:
+  lenguaje: Lenguaje
+  herramientas: Herramientas
+  paquetes: Paquetes
+  rendimiento: Rendimiento
+  buenas-practicas: Buenas prácticas
+  paquete-por-descubrir: Paquete por descubrir
+
+descubrir: >-
+  Paquetes, bibliotecas y recursos de formación que todavía no usas y que podrían mejorar
+  uno de tus códigos: qué problema resuelve, un ejemplo mínimo con datos sintéticos del curso y qué
+  habría que comprobar antes de adoptarlo (licencia, mantenimiento y pruebas). La ficha
+  la prepara Claude a partir de las fuentes habituales; tú decides si merece una sesión
+  práctica.
+
+fichas:
+  - fecha: 2026-12-10
+    categoria: paquete-por-descubrir
+    titulo: "Unfold.jl: regresión sobre EEG con corrección de solapamiento"
+    que_es: >-
+      Paquete para ajustar modelos de regresión (lineales, GAM, mixtos y de deconvolución)
+      directamente sobre señales biológicas continuas como el EEG: estima la respuesta a
+      cada tipo de evento aunque las respuestas de eventos próximos se solapen.
+    para_ti: >-
+      Cuando los marcadores de un registro están tan juntos que los potenciales evocados se
+      superponen, promediar épocas sesga el resultado. Prueba antes con el EEG sintético del
+      curso y sus marcadores; si encaja, merecería una sesión práctica.
+    fuente: https://github.com/unfoldtoolbox/Unfold.jl
+    comprobado: "Repositorio leído el 11-12-2026: licencia MIT, versión 0.8.14 del 10-12-2026, activo y no archivado."
+    contraste:
+      texto: "Método descrito en Ehinger y Dimigen (2019), PeerJ, que el propio paquete pide citar."
+      url: https://doi.org/10.7717/peerj.7838
+
+  - fecha: 2026-09-10
+    categoria: rendimiento
+    titulo: "Julia 1.13 arranca y precompila más deprisa"
+    que_es: >-
+      El anuncio de Julia 1.13 da un arranque en vacío un 20 % más rápido que 1.12
+      (69,1 frente a 56,7 ms) y en torno a un 30 % menos de tiempo de precompilación
+      de paquetes, medido sobre 39 flujos de trabajo de la comunidad.
+    para_ti: >-
+      Menos espera cada vez que abres el REPL o lanzas un script de análisis de EEG o
+      actigrafía desde la terminal. Antes de migrar, compruébalo con tus propios scripts:
+      la ganancia depende de qué paquetes cargues.
+    fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    comprobado: "Cifras leídas en el anuncio el 11-12-2026 (hyperfine, 20 ejecuciones; 39 flujos TTFX)."
+    aviso: "Cifras del anuncio, sin medir aún en nuestros equipos."
+
+  - fecha: 2026-09-10
+    categoria: herramientas
+    titulo: "Ctrl-C vuelve a parar scripts largos y llega --trace-eval"
+    que_es: >-
+      En 1.13, Ctrl-C vuelve a interrumpir el código de usuario aunque esté esperando en
+      `sleep` o en lectura de ficheros, y el REPL aguanta pulsaciones repetidas. La nueva
+      opción `julia --trace-eval script.jl` va mostrando qué expresión de nivel superior se
+      está evaluando.
+    para_ti: >-
+      Útil con los procesamientos por lotes que tardan horas: puedes cortar uno sin perder
+      la sesión y, si un script parece colgado, `--trace-eval` te dice en qué línea está.
+    fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    comprobado: "Apartados «Scheduler and interrupt fixes» y «Tracing top-level evaluation» del anuncio (11-12-2026)."
+    contraste:
+      texto: "NEWS.md de Julia 1.13 recoge --trace-eval; el arreglo de Ctrl-C solo figura en el anuncio."
+      url: https://github.com/JuliaLang/julia/blob/release-1.13/NEWS.md
+
+  - fecha: 2026-09-10
+    categoria: lenguaje
+    titulo: "@which y @code_typed aceptan tipos en lugar de valores"
+    que_es: >-
+      Las macros de introspección `@which`, `@code_typed` y `@edit` admiten
+      argumentos anotados solo con su tipo, como `@which push!(::Vector{Int}, 1)`, sin
+      tener que construir un valor de ejemplo.
+    para_ti: >-
+      Para averiguar qué método se ejecuta con una matriz de EEG de 31 canales o con un
+      tipo propio del modelo estructural sin cargar los datos: basta con escribir
+      `::Matrix{Float64}`.
+    fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    comprobado: "Apartado «Introspection with type annotations» del anuncio (11-12-2026)."
+    contraste:
+      texto: "Confirmado en NEWS.md de Julia 1.13, apartado InteractiveUtils."
+      url: https://github.com/JuliaLang/julia/blob/release-1.13/NEWS.md
+
+  - fecha: 2026-09-10
+    categoria: buenas-practicas
+    titulo: "El Manifest recuerda de qué registro viene cada paquete"
+    que_es: >-
+      Pkg guarda en `Manifest.toml` el registro de origen de cada paquete y lo instala solo
+      al hacer `Pkg.instantiate()`. Antes había que añadir a mano los registros que no eran
+      el general.
+    para_ti: >-
+      Si algún proyecto usa un registro propio, el entorno se reproduce en otro Mac sin
+      pasos manuales. Con el registro general, no cambia nada.
+    fuente: https://julialang.org/blog/2026/09/julia-1.13-highlights/
+    comprobado: "Apartado «Registries for packages tracked in the manifest» del anuncio (11-12-2026)."
+    contraste:
+      texto: "No figura en el CHANGELOG de Pkg 1.13: comprobarlo antes de contar con ello."
+      url: https://github.com/JuliaLang/Pkg.jl/blob/release-1.13/CHANGELOG.md
+    aviso: "Solo en el anuncio; sin confirmar en el registro de cambios de Pkg."
+
+  - fecha: 2026-11-01
+    categoria: paquetes
+    titulo: "ThreadTeams.jl: hilos baratos sobre OhMyThreads.jl"
+    que_es: >-
+      Paquete nuevo de Valentin Churavy (licencia MIT, creado el 14-10-2026): un conjunto
+      de hilos de trabajo que esperan aparcados para lanzar bucles paralelos cortos con poco
+      coste, al estilo de Polyester.jl pero sin depender de detalles internos de Julia.
+    para_ti: >-
+      Candidato para paralelizar bucles cortos por canal o por participante (espectros,
+      métricas por epoch). Es muy reciente: pruébalo primero en un ejemplo sintético y mide
+      frente a `Threads.@threads`.
+    fuente: https://discourse.julialang.org/t/this-month-in-julia-world-2026-10/141631
+    comprobado: "Boletín «This month in Julia World» de octubre de 2026 (publicado el 01-11-2026)."
+    contraste:
+      texto: "Repositorio consultado el 11-12-2026: activo, MIT, último cambio el 16-11-2026."
+      url: https://github.com/vchuravy/ThreadTeams.jl
+    aviso: "Paquete muy reciente: sin probar aún en el curso."

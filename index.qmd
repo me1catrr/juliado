@@ -1,178 +1,203 @@
 ---
-title: "JuliaDo"
-subtitle: "Aprende Julia haciendo"
-description: "Curso de autoformación en programación y computación científica con Julia, con ejemplos de ingeniería: escribir, comprobar y mantener código científico reproducible."
-author:
-  - name: Rafael Castro Triguero
-    affiliation: Universidad de Córdoba
-date-modified: last-modified
-date-format: "D [de] MMMM [de] YYYY"
-title-block-banner: true
-categories: [Julia, Computación científica, Autoformación]
+pagetitle: "JuliaDo · Hoy"
+description: "Autoformación en Julia para investigar: treinta minutos al día con problemas científicos reales, código que se ejecuta y resultados que se verifican."
+toc: false
+page-layout: full
+sidebar: false
+page-navigation: false
+body-classes: hoy
 via: J
 ---
 
-JuliaDo enseña Julia escribiendo código desde la primera unidad. Cada unidad
-plantea un problema técnico (una señal de vibración, un registro con huecos, un
-modelo que ajustar), lo resuelve paso a paso con código que se ejecuta y se
-comprueba, y termina con ejercicios para practicar lo aprendido.
+::: {.portada-hoy}
 
-::: {.acciones}
-[Empezar por J1.1](j1-esencial/j1-1-entorno/index.qmd){.btn .btn-primary}
-[Ver todas las unidades](#todas-las-unidades){.btn .btn-outline-primary}
+::: {.hoy-cab}
+[Autoformación · 30 minutos al día]{.hoy-antetitulo}
+
+[Julia[Do]{.hoy-marca-do}]{.hoy-marca} [[Comprende]{} [Ejecuta]{} [Verifica]{}]{.hoy-lema}
+
+[Julia aprendida sobre tus propios problemas científicos: EEG, actigrafía, métodos numéricos y dinámica estructural.]{.hoy-entradilla}
 :::
 
-## Tres niveles
+::: {.hoy-sesiones}
 
-::: {.niveles}
+::: {.hoy-tarjeta data-sesion="J1.5.1"}
+[Continuar aprendiendo]{.hoy-rotulo}
 
-::: {.nivel .nivel-1}
-[J1]{.nivel-id} [Julia esencial](j1-esencial/index.qmd){.nivel-titulo}
+[J1.5.1]{.hoy-id} [Dimensiones de una señal EEG]{.hoy-titulo}
 
-Del primer arranque de Julia a un tipo propio que valida sus datos: entorno,
-funciones, arrays, tablas y gráficas.
+[[J1]{.punto .punto-j1} Julia esencial · 30 min · [Empieza por aquí.]{.hoy-estado}]{.hoy-detalle}
 
-[8 unidades · 10,5 h]{.nivel-meta}
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+using JuliaDo
+r = leer_brainvision("datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+size(r.datos)          # (15000, 31): muestras × canales
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
+
+[Empezar la sesión →](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J1.5.1")`]{.hoy-al-terminar}
 :::
 
-::: {.nivel .nivel-2}
-[J2]{.nivel-id} [Datos y estadística](j2-datos/index.qmd){.nivel-titulo}
+::: {.hoy-tarjeta data-sesion="J2.2.1"}
+[Continuar aprendiendo]{.hoy-rotulo}
 
-Leer, limpiar, dibujar y analizar datos reales con criterio estadístico, de la
-inferencia a la clasificación.
+[J2.2.1]{.hoy-id} [Una semana de actigrafía con DataFrames]{.hoy-titulo}
 
-[8 unidades · 12 h]{.nivel-meta}
+[[J2]{.punto .punto-j2} Datos y estadística · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+using CSV, DataFrames, Dates
+a = CSV.read("datos/sinteticos/actigrafia-7d/actigrafia-7d.csv", DataFrame;
+             delim=';', types=Dict(:timestamp => DateTime))
+size(a)                # (10080, 5): una semana de epochs de 60 s
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
+
+[Continuar →](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J2.2.1")`]{.hoy-al-terminar}
 :::
 
-::: {.nivel .nivel-3}
-[J3]{.nivel-id} [Computación científica](j3-computacion/index.qmd){.nivel-titulo}
+::: {.hoy-tarjeta data-sesion="J3.8.1"}
+[Continuar aprendiendo]{.hoy-rotulo}
 
-Rendimiento, paquetes y métodos numéricos (álgebra lineal, raíces, EDO,
-optimización, señales), con los resultados verificados.
+[J3.8.1]{.hoy-id} [El espectro de un EEG]{.hoy-titulo}
 
-[9 unidades, una opcional · 14,5 h]{.nivel-meta}
+[[J3]{.punto .punto-j3} Computación científica · 30 min · [Sigue por aquí.]{.hoy-estado}]{.hoy-detalle}
+
+[Empieza aquí]{.hoy-empieza} [Pega estas líneas en tu REPL, abierto en la carpeta del curso con `julia --project=.`]{.hoy-empieza-nota}
+
+```julia
+using JuliaDo, DSP
+r = leer_brainvision("datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+p = welch_pgram(r.datos[:, 30], 1000; fs=r.fs)   # canal Oz
+freq(p)[argmax(power(p))]                         # 10.0 Hz: el ritmo alfa
+```
+
+[Comprender 5]{.fase} [Ejecutar 10]{.fase} [Experimentar 10]{.fase} [Verificar 5]{.fase}
+
+[Continuar →](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){.hoy-boton} [Al terminar, en el REPL: `hecho("J3.8.1")`]{.hoy-al-terminar}
 :::
-
-:::
-
-## Cómo es cada unidad
-
-::: {.piezas}
-
-::: {.pieza}
-**Teoría breve.** Objetivos, prerrequisitos y los conceptos justos, en píldoras cortas.
-:::
-
-::: {.pieza}
-**Práctica guiada.** Código Julia que se ejecuta, con su resultado a la vista; en
-16 unidades, también en una pestaña de Python.
-:::
-
-::: {.pieza}
-**«Pídeselo a Claude».** Un encargo para un asistente de programación y cómo
-verificar lo que entrega.
-:::
-
-::: {.pieza}
-**Ejercicios.** 227 preguntas de autoevaluación dentro del texto; las respuestas se
-guardan solo en tu navegador.
-:::
-
-::: {.pieza}
-**Diapositivas.** Un resumen de cada unidad, enlazado desde su página.
-:::
-
-::: {.pieza}
-**Datos abiertos.** Registros sintéticos con semilla fija y ficha de metadatos, en
-[`datos/sinteticos`](https://github.com/me1catrr/juliado/tree/main/datos/sinteticos).
-:::
-
-:::
-
-## Todas las unidades
-
-### [J1 · Julia esencial](j1-esencial/index.qmd)
-
-<!-- INDICE:J1:inicio -->
-
-::: {.indice-unidades}
-
-| Id | Unidad | Duración estimada |
-|---|---|---|
-| J1.1 | [Instalación y entorno](j1-esencial/j1-1-entorno/index.qmd) | 60 min [lectura 17 min · práctica 43 min]{.dur-detalle} |
-| J1.2 | [Paquetes y reproducibilidad](j1-esencial/j1-2-paquetes/index.qmd) | 60 min [lectura 17 min · práctica 43 min]{.dur-detalle} |
-| J1.3 | [Tipos, variables y control de flujo](j1-esencial/j1-3-tipos/index.qmd) | 60 min [lectura 17 min · práctica 43 min]{.dur-detalle} |
-| J1.4 | [Funciones](j1-esencial/j1-4-funciones/index.qmd) | 60 min [lectura 17 min · práctica 43 min]{.dur-detalle} |
-| J1.5 | [Arrays y álgebra lineal](j1-esencial/j1-5-arrays/index.qmd) | 120 min [lectura 35 min · práctica 85 min]{.dur-detalle} |
-| J1.6 | [Datos tabulares](j1-esencial/j1-6-datos/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J1.7 | [Visualización](j1-esencial/j1-7-visualizacion/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J1.8 | [Tipos propios y despacho múltiple](j1-esencial/j1-8-tipos-propios/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
 
 :::
 
-<!-- INDICE:J1:fin -->
+::: {.hoy-lado}
 
-### [J2 · Datos y estadística](j2-datos/index.qmd)
+::: {.hoy-bloque .hoy-etapa}
+[Etapa 1 · Señales y datos de investigación]{.hoy-bloque-tit}
 
-<!-- INDICE:J2:inicio -->
+::: {.mi-progreso .hoy-lista}
+1. [[J1]{.punto .punto-j1} [J1.5.1]{.hoy-lista-id} Dimensiones de una señal EEG](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){data-sesion="J1.5.1"}
+2. [[J2]{.punto .punto-j2} [J2.2.1]{.hoy-lista-id} Una semana de actigrafía](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){data-sesion="J2.2.1"}
+3. [[J3]{.punto .punto-j3} [J3.8.1]{.hoy-lista-id} El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){data-sesion="J3.8.1"}
+:::
+:::
 
-::: {.indice-unidades}
+::: {.hoy-bloque .hoy-necesidad .necesidad}
+[Resolver una necesidad]{.hoy-bloque-tit} [[Todas las recetas →](necesidades.qmd)]{.hoy-bloque-mas}
 
-| Id | Unidad | Duración estimada |
-|---|---|---|
-| J2.1 | [Organización de proyectos de análisis](j2-datos/j2-1-proyectos/index.qmd) | 60 min [lectura 17 min · práctica 43 min]{.dur-detalle} |
-| J2.2 | [DataFrames a fondo con fechas](j2-datos/j2-2-dataframes/index.qmd) | 120 min [lectura 35 min · práctica 85 min]{.dur-detalle} |
-| J2.3 | [Limpieza de datos](j2-datos/j2-3-limpieza/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J2.4 | [Makie avanzado](j2-datos/j2-4-makie/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J2.5 | [Distribuciones y Monte Carlo](j2-datos/j2-5-montecarlo/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J2.6 | [Inferencia estadística](j2-datos/j2-6-inferencia/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J2.7 | [Regresión](j2-datos/j2-7-regresion/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J2.8 | [Aprendizaje automático: clasificación de estados](j2-datos/j2-8-ml/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
+```{=html}
+<form class="necesidad-form" role="search" action="necesidades.html">
+  <label class="visually-hidden" for="necesidad">¿Qué necesitas hacer?</label>
+  <input id="necesidad" name="q" type="search" autocomplete="off" placeholder="¿Qué necesitas hacer?">
+  <button type="submit">Buscar</button>
+</form>
+<ul class="necesidad-resultados" aria-live="polite"></ul>
+<p class="necesidad-chips">
+  <a href="necesidades.html#receta-brainvision">leer un BrainVision</a>
+  <a href="necesidades.html#receta-notch">quitar la red de 50 Hz</a>
+  <a href="necesidades.html#receta-agrupar">agrupar actigrafía por día</a>
+  <a href="necesidades.html#receta-rendimiento">medir el rendimiento</a>
+</p>
+```
+:::
+
+::: {.hoy-bloque .hoy-al-dia}
+[Julia al día]{.hoy-bloque-tit} [[Seis novedades →](al-dia/index.qmd)]{.hoy-bloque-mas}
+
+[[10-12-2026]{.hoy-fecha} **Unfold.jl** · regresión sobre EEG con potenciales solapados](al-dia/index.qmd)
+
+[[10-09-2026]{.hoy-fecha} **Julia 1.13 arranca y precompila más deprisa** · cifras del anuncio, sin medir aún](al-dia/index.qmd)
+:::
 
 :::
 
-<!-- INDICE:J2:fin -->
+::: {.hoy-pie}
+[Biblioteca: [[J1]{.punto .punto-j1} Julia esencial](j1-esencial/index.qmd) [[J2]{.punto .punto-j2} Datos](j2-datos/index.qmd) [[J3]{.punto .punto-j3} Computación](j3-computacion/index.qmd) [[Lab]{.punto .punto-lab} Laboratorio](laboratorio/index.qmd)]{.hoy-pie-biblio}
 
-### [J3 · Computación científica](j3-computacion/index.qmd)
-
-<!-- INDICE:J3:inicio -->
-
-::: {.indice-unidades}
-
-| Id | Unidad | Duración estimada |
-|---|---|---|
-| J3.1 | [Rendimiento](j3-computacion/j3-1-rendimiento/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J3.2 | [Módulos y paquetes](j3-computacion/j3-2-paquetes/index.qmd) | 60 min [lectura 17 min · práctica 43 min]{.dur-detalle} |
-| J3.3 | [Álgebra lineal numérica](j3-computacion/j3-3-algebra-numerica/index.qmd) | 120 min [lectura 35 min · práctica 85 min]{.dur-detalle} |
-| J3.4 | [Raíces e interpolación](j3-computacion/j3-4-raices/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J3.5 | [Integración numérica y diferenciación automática](j3-computacion/j3-5-integracion-ad/index.qmd) | 90 min [lectura 24 min · práctica 66 min]{.dur-detalle} |
-| J3.6 | [Ecuaciones diferenciales ordinarias](j3-computacion/j3-6-edos/index.qmd) | 120 min [lectura 36 min · práctica 84 min]{.dur-detalle} |
-| J3.7 | [Optimización](j3-computacion/j3-7-optimizacion/index.qmd) | 120 min [lectura 45 min · práctica 75 min]{.dur-detalle} |
-| J3.8 | [Señales](j3-computacion/j3-8-senales/index.qmd) | 120 min [lectura 35 min · práctica 85 min]{.dur-detalle} |
-| J3.9 | [Grafos y algoritmos (opcional)](j3-computacion/j3-9-grafos/index.qmd) *(opcional)* | 60 min [lectura 20 min · práctica 40 min]{.dur-detalle} |
+[Familia Do: [ClaudeDo](https://me1catrr.github.io/claudedo/) · [ToolsDo](https://me1catrr.github.io/toolsdo/) · [JuliaDo]{.hoy-pie-actual} · Contenido CC BY-SA 4.0 · Código MIT · [Créditos](#creditos){.hoy-creditos-enlace}]{.hoy-pie-familia}
+:::
 
 :::
 
-<!-- INDICE:J3:fin -->
-
-## Sobre el proyecto
-
-**Autoría.** Rafael Castro Triguero, Universidad de Córdoba.
-
-**Repositorio.** Código, textos e historial de cambios en
-[github.com/me1catrr/juliado](https://github.com/me1catrr/juliado); los errores y
-sugerencias, en sus [issues](https://github.com/me1catrr/juliado/issues).
-
-**Recursos abiertos.** Textos, diapositivas y figuras con licencia CC BY-SA 4.0,
-código con licencia MIT y datos con la licencia de su ficha. Más detalles en
-[Acerca de](about.qmd).
-
-::: {.creditos}
+::: {#creditos .creditos}
 Este proyecto docente ha sido diseñado y desarrollado con apoyo de Claude Code
 (Anthropic), como herramienta de asistencia para programación, edición y producción
 de contenidos interactivos. La selección, revisión y responsabilidad académica de los
-materiales corresponden al autor. Creación: {{< var creacion.periodo >}}, con
-Claude Code {{< var creacion.claude-code >}}. Última revisión de la web:
-{{< var revision.fecha >}}, con Claude Code {{< var revision.claude-code >}}. Los
-modelos utilizados constan en el historial de commits del repositorio.
+materiales corresponden al autor, Rafael Castro Triguero (Universidad de Córdoba).
+Creación: {{< var creacion.periodo >}}, con Claude Code {{< var creacion.claude-code >}}.
+Última revisión de la web: {{< var revision.fecha >}}, con Claude Code
+{{< var revision.claude-code >}}. Los modelos utilizados constan en el historial de commits
+del repositorio.
 :::
+
+```{=html}
+<script>
+// Portada de una pantalla: escala el contenido (todo va en em) para que quepa en el alto
+// disponible, entre 0,72 y 1,5 (0,68 en modo compacto); si ni así cabe, se desplaza en vez de cortarse.
+// Mismo método que la portada de ClaudeDo. En móvil estrecho, desplazamiento normal.
+(() => {
+  const pz = document.querySelector(".portada-hoy");
+  if (!pz) return;
+  const medirBarra = () => {
+    const nb = document.querySelector("#quarto-header");
+    document.documentElement.style.setProperty("--barra", (nb ? nb.offsetHeight : 64) + "px");
+  };
+  const necesita = () => {
+    // Lo que ocupa cada bloque, contando lo que desborda su casilla de la rejilla.
+    const r = [...pz.children, ...pz.querySelectorAll(".hoy-lado > *, .hoy-tarjeta:not([hidden]) > *")].map((c) => { const x = c.getBoundingClientRect(); return { top: x.top, bottom: x.top + Math.max(x.height, c.scrollHeight) }; });
+    const cs = getComputedStyle(pz);
+    return Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top))
+      + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  };
+  function ajustar() {
+    medirBarra();
+    pz.classList.remove("hoy-desplazable", "hoy-compacta");
+    if (!matchMedia("(min-width: 768px) and (min-height: 560px)").matches) { pz.style.setProperty("--ajuste", "1"); return; }
+    return ajustarDesde(1);
+  }
+  function ajustarDesde(f) {
+    for (let i = 0; i < 8; i++) {
+      pz.style.setProperty("--ajuste", String(f));
+      const ratio = pz.clientHeight / necesita();
+      if (ratio < 1) f *= Math.min(ratio, 0.99);
+      else if (ratio > 1.06 && f < 1.5) f = Math.min(1.5, f * Math.min(ratio, 1.1) * 0.99);
+      else break;
+      f = Math.max(pz.classList.contains("hoy-compacta") ? 0.68 : 0.72, Math.min(1.5, f));
+    }
+    // Ventana muy baja: antes de desplazar, se ocultan los detalles secundarios.
+    if (necesita() > pz.clientHeight + 1 && !pz.classList.contains("hoy-compacta")) {
+      pz.classList.add("hoy-compacta"); return ajustarDesde(f);
+    }
+    pz.classList.toggle("hoy-desplazable", necesita() > pz.clientHeight + 1);
+  }
+  // Cualquier cambio de tamaño (ventana, Split View del iPad, giro): reajustar.
+  let reloj, ancho = 0, alto = 0;
+  const programar = () => {
+    if (innerWidth === ancho && innerHeight === alto) return;
+    ancho = innerWidth; alto = innerHeight;
+    clearTimeout(reloj); reloj = setTimeout(ajustar, 60);
+  };
+  addEventListener("resize", programar, { passive: true });
+  new ResizeObserver(programar).observe(document.documentElement);
+  ajustar();
+  document.fonts && document.fonts.ready.then(ajustar);
+  // progreso.js cambia la tarjeta visible: volver a ajustar cuando lo haga.
+  new MutationObserver(() => ajustar()).observe(pz.querySelector(".hoy-sesiones"), { attributes: true, subtree: true, attributeFilter: ["hidden", "class"] });
+})();
+</script>
+```

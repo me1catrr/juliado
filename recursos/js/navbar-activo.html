@@ -1,20 +1,27 @@
 <script>
-// Enlace activo de la barra superior. Quarto marca «Inicio» en todas las páginas porque
-// la barra lateral única empieza en index.qmd. Aquí se marca el nivel (J1…J4) cuya
-// carpeta contiene la página; en la portada y en «Acerca de» se deja lo que pone Quarto.
+// Enlace activo de la barra superior. Quarto marca el primer enlace en muchas páginas
+// porque la barra lateral única empieza en aprender.qmd. Aquí se marca la sección cuya
+// carpeta contiene la página: las páginas de nivel, unidad y sesión (/jN-…/) marcan
+// «Aprender»; Laboratorio y Julia al día, su carpeta; el resto queda como lo pone Quarto.
 (() => {
   const enlaces = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")];
   const ruta = location.pathname;
-  const nivel = enlaces.find((a) => {
-    const u = new URL(a.href, location.href);
-    if (u.origin !== location.origin) return false;
-    const dir = u.pathname.replace(/index\.html$/, "");
-    return /\/j\d+-[^/]+\/$/.test(dir) && ruta.startsWith(dir);
-  });
-  if (!nivel) return;
+  const propio = (a) => { const u = new URL(a.href, location.href); return u.origin === location.origin ? u : null; };
+  const raiz = (() => { const h = enlaces.map(propio).find((u) => u && /\/aprender\.html$/.test(u.pathname));
+    return h ? h.pathname.replace(/aprender\.html$/, "") : null; })();
+  let activo = null;
+  if (raiz && /^\/?j\d+-[^/]+\//.test(ruta.slice(raiz.length))) {
+    activo = enlaces.find((a) => /\/aprender\.html$/.test(propio(a)?.pathname || ""));
+  } else {
+    activo = enlaces.find((a) => {
+      const u = propio(a); if (!u) return false;
+      const dir = u.pathname.replace(/index\.html$/, "");
+      return dir.endsWith("/") && dir !== raiz && ruta.startsWith(dir);
+    }) || enlaces.find((a) => propio(a)?.pathname === ruta);
+  }
+  if (!activo) return;
   for (const a of enlaces) { a.classList.remove("active"); a.removeAttribute("aria-current"); }
-  const dir = new URL(nivel.href, location.href).pathname.replace(/index\.html$/, "");
-  nivel.classList.add("active");
-  nivel.setAttribute("aria-current", ruta === dir || ruta === dir + "index.html" ? "page" : "true");
+  activo.classList.add("active");
+  activo.setAttribute("aria-current", propio(activo).pathname === ruta ? "page" : "true");
 })();
 </script>

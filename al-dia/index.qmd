@@ -1,0 +1,68 @@
+---
+title: "Julia al día"
+subtitle: "Cinco minutos para empezar: lo nuevo de Julia que puede servirte, explicado y fechado"
+engine: julia
+toc: false
+page-layout: article
+body-classes: al-dia
+execute:
+  echo: false
+  warning: false
+---
+
+```{julia}
+#| include: false
+using YAML, Dates
+const NOV = YAML.load_file("novedades.yml"; dicttype=Dict{String,Any})
+esc(s) = replace(string(s), "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
+# `código` → <code>código</code> (las fichas solo usan ese marcado)
+marcado(s) = replace(esc(strip(s)), r"`([^`]+)`" => s"<code>\1</code>")
+fecha(d) = Dates.format(d isa Date ? d : Date(string(d)), "dd-mm-yyyy")
+```
+
+::: {.al-dia-intro}
+Una selección razonada, no un agregador: solo entra lo que puede mejorar tus códigos de EEG,
+actigrafía, procesamiento de señales, métodos numéricos o dinámica estructural. Cada ficha
+dice qué es, para qué te sirve, de dónde sale y qué se ha comprobado. Claude busca, contrasta
+y prepara las fichas; tú lees y decides si alguna merece una sesión práctica.
+:::
+
+```{julia}
+#| output: asis
+io = IOBuffer()
+println(io, "```{=html}")
+println(io, "<div class=\"al-dia-fichas\">")
+for f in sort(NOV["fichas"]; by = f -> string(f["fecha"]), rev = true)
+    cat = f["categoria"]
+    println(io, "<article class=\"ficha-al-dia\" data-categoria=\"", esc(cat), "\">")
+    println(io, "<p class=\"ficha-meta\"><time datetime=\"", f["fecha"], "\">", fecha(f["fecha"]), "</time>",
+            "<span class=\"ficha-cat\">", esc(NOV["categorias"][cat]), "</span></p>")
+    println(io, "<h2>", marcado(f["titulo"]), "</h2>")
+    println(io, "<p>", marcado(f["que_es"]), "</p>")
+    println(io, "<p class=\"ficha-para-ti\"><strong>Para ti.</strong> ", marcado(f["para_ti"]), "</p>")
+    haskey(f, "aviso") && println(io, "<p class=\"ficha-aviso\">", marcado(f["aviso"]), "</p>")
+    print(io, "<p class=\"ficha-fuente\"><a href=\"", esc(f["fuente"]), "\">Fuente original</a>")
+        println(io, " · <span>", marcado(f["comprobado"]), "</span>")
+    if haskey(f, "contraste")
+        c = f["contraste"]
+        println(io, "<br><span class=\"ficha-contraste\">Contrastado con <a href=\"", esc(c["url"]), "\">la fuente primaria</a>: ", marcado(c["texto"]), "</span>")
+    end
+    println(io, "</p>")
+    println(io, "</article>")
+end
+println(io, "<article class=\"ficha-al-dia ficha-vacia\" data-categoria=\"paquete-por-descubrir\">")
+println(io, "<p class=\"ficha-meta\"><span class=\"ficha-cat\">", NOV["categorias"]["paquete-por-descubrir"], "</span></p>")
+println(io, "<h2>El siguiente descubrimiento</h2>")
+println(io, "<p>", marcado(NOV["descubrir"]), "</p>")
+println(io, "</article>")
+println(io, "</div>")
+println(io, "```")
+print(String(take!(io)))
+```
+
+::: {.al-dia-fuentes}
+**Fuentes que se consultan.** Documentación oficial y blog de [julialang.org](https://julialang.org/blog/),
+[Julia Discourse](https://discourse.julialang.org/) (con su boletín mensual), JuliaCon, JuliaHub,
+los repositorios de GitHub de los paquetes y publicaciones de computación científica. Cada
+ficha enlaza su fuente original; los textos están redactados con palabras propias.
+:::

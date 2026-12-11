@@ -1,0 +1,224 @@
+---
+title: "¿Cómo hago…?"
+subtitle: "Resolver una necesidad: recetas breves para problemas concretos de tus códigos científicos"
+engine: julia
+toc: true
+toc-title: "Recetas"
+toc-depth: 2
+execute:
+  warning: false
+body-classes: necesidades
+citation-location: margin
+---
+
+```{julia}
+#| include: false
+using JuliaDo, DSP, CSV, DataFrames, Dates, Statistics, BenchmarkTools, Test, TOML
+```
+
+::: {.necesidades-intro}
+La segunda vía de JuliaDo: cuando tienes un problema concreto, no hace falta seguir el
+itinerario. Cada receta es **el problema en una línea, el código mínimo y su resultado**,
+ejecutado con los datos sintéticos del curso al compilar esta página, y te lleva a la sesión o
+píldora que explica el porqué. Copia el código en tu REPL, abierto en la carpeta del curso con
+`julia --project=.`.
+
+<details class="receta-como"><summary>Cómo se añade una receta</summary>
+
+Solo cuando aparece un problema real en tus proyectos, nunca por completar la lista. Cada
+receta es una sección `## … {#receta-nombre .receta}` con, por este orden:
+
+1. **Problema** en una línea, como lo dirías al encontrártelo.
+2. **Código mínimo** ejecutable con los datos sintéticos del curso (nunca datos privados).
+3. **Nota**: la trampa habitual o el límite de la solución.
+4. **Verifica**: qué debe salir y por qué, para saber que funciona.
+5. **Referencia** de `recursos/bibliografia.bib`, si la hay, y enlace a la sesión o píldora.
+
+Al compilar la página se ejecuta todo: si una receta deja de funcionar, se nota.
+</details>
+:::
+
+```{=html}
+<form class="necesidad-form necesidades-filtro" role="search" onsubmit="return false">
+  <label class="visually-hidden" for="filtro-recetas">Filtrar recetas</label>
+  <input id="filtro-recetas" type="search" autocomplete="off" placeholder="Filtra: «filtro», «fecha», «rendimiento»…">
+</form>
+```
+
+## Leer un fichero BrainVision {#receta-brainvision .receta}
+
+[Problema]{.receta-rotulo} Tengo un `.vhdr` con su `.eeg` y quiero la señal en µV, con canales y marcadores.
+
+```{julia}
+r = leer_brainvision("datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+size(r.datos), r.fs, r.unidades, r.marcadores[2]
+```
+
+[Muestras × canales (`r.datos[:, j]` es un canal), en µV. Solo formato `MULTIPLEXED` en `Float32` o `Int16`; cualquier otra cosa da un error claro.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} `(15000, 31)`, `500.0` Hz, `"µV"`: 30 s a 500 Hz y 31 canales, como dice el `.vhdr`.
+
+[Formato BrainVision en EEG-BIDS [@pernet2019].]{.receta-ref}
+
+[Sesión J1.5.1 · Dimensiones de una señal EEG](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){.receta-enlace}
+
+## Pasar de canales × muestras a muestras × canales {#receta-orientacion .receta}
+
+[Problema]{.receta-rotulo} Otra herramienta (MNE, un `reshape` del fichero) me da la matriz traspuesta respecto de JuliaDo.
+
+```{julia}
+M = permutedims(r.datos)          # canales × muestras, como en MNE
+X = permutedims(M)                # de vuelta a muestras × canales
+size(M), size(X), X == r.datos
+```
+
+[Antes de operar, `size` y una frase: «filas = muestras, columnas = canales». MNE da voltios; JuliaDo, µV.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} `X == r.datos` es `true`: la doble trasposición devuelve la matriz original.
+
+[Convención de MNE-Python [@gramfort2013mne].]{.receta-ref}
+
+[Sesión J1.5.1](j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){.receta-enlace} [Píldora J1.5.1 · Vectores y matrices](j1-esencial/j1-5-arrays/index.qmd#j1-5-1){.receta-enlace}
+
+## Quitar la red de 50 Hz {#receta-notch .receta}
+
+[Problema]{.receta-rotulo} La línea de red contamina el EEG y quiero eliminarla sin desplazar la señal en el tiempo.
+
+```{julia}
+fs = r.fs
+fp1 = r.datos[:, findfirst(==("Fp1"), r.canales)]
+notch = iirnotch(50, 2; fs)                 # centro 50 Hz, ancho de banda 2 Hz
+limpio = filtfilt(notch, fp1)               # hacia delante y hacia atrás: fase cero
+p50(x) = (p = welch_pgram(x, 1000; fs); power(p)[findfirst(==(50.0), freq(p))])
+round(p50(fp1) / p50(limpio); sigdigits=2)  # cuántas veces baja la potencia a 50 Hz
+```
+
+[`filtfilt` no retrasa la señal (útil en análisis diferido); en tiempo real se usaría `filt`. Comprueba siempre el espectro antes y después.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} La potencia a 50 Hz baja en más de dos órdenes de magnitud; repite la comprobación con tu propio registro antes de analizarlo.
+
+[Píldora J3.8.5 · Filtros digitales](j3-computacion/j3-8-senales/index.qmd#j3-8-5){.receta-enlace}
+
+## Estimar el espectro con Welch {#receta-welch .receta}
+
+[Problema]{.receta-rotulo} Quiero la densidad espectral de un canal y la potencia en la banda alfa (8–12 Hz).
+
+```{julia}
+oz = r.datos[:, findfirst(==("Oz"), r.canales)]
+p = welch_pgram(oz, 1000; fs)               # segmentos de 2 s → resolución 0,5 Hz
+f, P = freq(p), power(p)
+alfa = 8 .<= f .<= 12
+f[argmax(P)], round(sum(P[alfa]) * step(f); digits=1)   # pico (Hz) y potencia alfa (µV²)
+```
+
+[La longitud del segmento fija la resolución: Δf = fs / L. Más largo, más resolución y más varianza.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} El pico cae en 10,0 Hz (alfa occipital) y Δf = 500/1000 = 0,5 Hz.
+
+[Método de Welch [@welch1967].]{.receta-ref}
+
+[Sesión J3.8.1 · El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){.receta-enlace} [Píldora J3.8.4 · Welch](j3-computacion/j3-8-senales/index.qmd#j3-8-4){.receta-enlace}
+
+## Agrupar actigrafía por día y por hora {#receta-agrupar .receta}
+
+[Problema]{.receta-rotulo} Tengo *epochs* minutales y quiero medias diarias y el perfil de un día medio.
+
+```{julia}
+a = CSV.read("datos/sinteticos/actigrafia-7d/actigrafia-7d.csv", DataFrame;
+             delim=';', types=Dict(:timestamp => DateTime))
+a.dia, a.hora = Date.(a.timestamp), hour.(a.timestamp)
+por_dia = combine(groupby(a, :dia),  :enmo_mg => mean => :enmo_mg)
+perfil  = combine(groupby(a, :hora), :enmo_mg => mean => :enmo_mg)
+first(por_dia, 2), perfil.hora[argmax(perfil.enmo_mg)]
+```
+
+[`types=Dict(:timestamp => DateTime)` evita que `CSV.jl` elija otro tipo de fecha. `groupby` + `combine` es el «dividir, aplicar, combinar» de DataFrames.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} `nrow(por_dia) == 7`, una fila por día (aquí se muestran dos), y la hora de más actividad dentro del día, no de madrugada.
+
+[Dividir, aplicar, combinar [@wickham2011]; ENMO [@vanhees2013].]{.receta-ref}
+
+[Sesión J2.2.1 · Una semana de actigrafía](j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){.receta-enlace} [Píldora J2.2.2 · Agrupar](j2-datos/j2-2-dataframes/index.qmd#j2-2-2){.receta-enlace}
+
+## Pasar la hora local del dispositivo a UTC {#receta-utc .receta}
+
+[Problema]{.receta-rotulo} Los `timestamp` están en hora local sin zona y el desfase va aparte, en `tz_offset`.
+
+```{julia}
+meta = TOML.parsefile("datos/sinteticos/actigrafia-7d/actigrafia-7d.meta.toml")
+function desfase(s)                         # "+01:00" → Minute(60)
+    h, m = parse.(Int, split(s[2:end], ':'))
+    Minute((s[1] == '-' ? -1 : 1) * (60h + m))
+end
+a.utc = a.timestamp .- desfase(meta["tz_offset"])
+meta["tz_offset"], a.timestamp[1], a.utc[1]
+```
+
+[Un desfase fijo vale para una semana sin cambio de hora. Si el registro cruza un cambio de horario, hace falta la zona (`Europe/Madrid`) y no solo el desfase.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} El primer `utc` es exactamente una hora antes que el `timestamp` local con `"+01:00"`.
+
+[Píldora J2.2.1 · Fechas y horas](j2-datos/j2-2-dataframes/index.qmd#j2-2-1){.receta-enlace}
+
+## Medir el rendimiento de una función {#receta-rendimiento .receta}
+
+[Problema]{.receta-rotulo} Quiero saber cuánto tarda una función y si reserva memoria, sin engañarme con la primera ejecución.
+
+```{julia}
+energia_a(x) = sum(x .^ 2)          # crea un vector intermedio
+energia_b(x) = sum(abs2, x)         # no reserva memoria
+t_a = @belapsed energia_a($oz)
+t_b = @belapsed energia_b($oz)
+energia_a(oz) ≈ energia_b(oz), round(t_a / t_b; digits=1), @allocated(energia_b(oz))
+```
+
+[`@btime` y `@belapsed` repiten la medida y descartan la compilación; el `$` evita medir el acceso a una variable global. Mide antes de optimizar.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} Ambas dan lo mismo (`true`), la versión `b` es más rápida y `@allocated` da `0`.
+
+[Consejos de rendimiento del manual de Julia [@julia-rendimiento].]{.receta-ref}
+
+[Píldora J3.1.1 · Medir antes de optimizar](j3-computacion/j3-1-rendimiento/index.qmd#j3-1-1){.receta-enlace}
+
+## Escribir un test de contrato para una función de procesado {#receta-test .receta}
+
+[Problema]{.receta-rotulo} Antes de fiarme de mi función de filtrado, quiero comprobar lo que promete, no solo que «corre».
+
+```{julia}
+quitar_red(x; fs) = filtfilt(iirnotch(50, 2; fs), x)
+t = (0:5000-1) ./ 500
+alfa10, red50 = sin.(2π * 10 .* t), sin.(2π * 50 .* t)
+r_test = @testset "quitar_red cumple su contrato" begin
+    y = quitar_red(alfa10 .+ red50; fs=500)
+    @test size(y) == size(t)                                      # misma longitud
+    @test all(isfinite, y)                                        # sin NaN ni Inf
+    @test maximum(abs, y[501:end-500] .- alfa10[501:end-500]) < 0.05   # quita 50 Hz, deja 10 Hz
+end;
+```
+
+[Un contrato prueba **propiedades** con señales cuya respuesta conoces (aquí, senos puros), no números copiados de una ejecución anterior. Se descartan los bordes, donde todo filtro se comporta peor.]{.receta-nota}
+
+[Verifica]{.receta-rotulo} El `@testset` termina con las tres pruebas superadas; si cambias el filtro y falla, el contrato ha hecho su trabajo.
+
+[Módulo `Test` de Julia [@julia-test].]{.receta-ref}
+
+[Píldora J3.2.3 · Pruebas con `Test`](j3-computacion/j3-2-paquetes/index.qmd#j3-2-3){.receta-enlace}
+
+```{=html}
+<script>
+// Filtro local de recetas: oculta las que no contienen todas las palabras (sin tildes).
+(() => {
+  const plano = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const entrada = document.getElementById("filtro-recetas");
+  if (!entrada) return;
+  const recetas = [...document.querySelectorAll("section.receta")];
+  const q0 = new URLSearchParams(location.search).get("q");
+  function filtrar() {
+    const ws = plano(entrada.value).split(/\s+/).filter((w) => w.length > 1);
+    for (const s of recetas) s.hidden = ws.length > 0 && !ws.every((w) => plano(s.textContent).includes(w));
+  }
+  entrada.addEventListener("input", filtrar);
+  if (q0) { entrada.value = q0; filtrar(); }
+})();
+</script>
+```
