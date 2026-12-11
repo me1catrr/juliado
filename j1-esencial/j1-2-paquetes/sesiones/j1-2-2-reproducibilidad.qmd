@@ -1,0 +1,170 @@
+---
+id: J1.2.2
+title: "Project.toml, Manifest.toml y reproducibilidad"
+subtitle: "Sesión J1.2.2 · J1.2 Paquetes y reproducibilidad"
+via: J
+nivel: J1
+unidad: J1.2
+pildora: "../index.qmd#j1-2-2"
+minutos: 25
+fases: {comprender: 5, ejecutar: 10, experimentar: 5, verificar: 5}
+evidencia: "código ejecutado al compilar la página con Julia 1.12.3"
+verificado: "Julia 1.12.3"
+estado: borrador
+engine: julia
+execute:
+  warning: false
+toc: false
+body-classes: sesion nivel-j1
+---
+
+```{julia}
+#| include: false
+using TOML, DSP
+RAIZ = "../../../"
+```
+
+::: {.sesion-cabecera}
+[J1.2.2]{.sesion-id} [25 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
+:::
+
+::: {.objetivo}
+Al terminar sabrás qué guarda cada uno de los dos ficheros de un entorno de Julia, por qué un
+análisis reproducible necesita los dos y cómo averiguar con qué versión exacta de un paquete se
+obtuvo un resultado.
+:::
+
+::: {.fases}
+[Comprender · 5 min](#comprender) [Ejecutar · 10 min](#ejecutar) [Experimentar · 5 min](#experimentar) [Verificar · 5 min](#verificar)
+:::
+
+## Comprender {#comprender}
+
+Un entorno de Julia son dos ficheros de texto en la carpeta del proyecto:
+
+| Fichero | Dice | Lo escribe |
+|---|---|---|
+| `Project.toml` | **qué** paquetes usas directamente (y, en `[compat]`, qué versiones aceptas) | tú, con `] add` |
+| `Manifest.toml` | **con qué versiones exactas** se resolvió todo, dependencias de dependencias incluidas, y con qué Julia | Pkg, nunca a mano |
+
+`Project.toml` es la intención; `Manifest.toml`, la foto de lo que se ejecutó. Con los dos en el
+repositorio, `] instantiate` en otro Mac reconstruye exactamente el mismo entorno. Con solo el
+primero, Pkg elegiría las versiones más recientes compatibles, y un resultado podría cambiar sin
+que hayas tocado tu código.
+
+::: {.callout-note .idea-clave title="Idea clave"}
+Para un análisis (no para un paquete que publicas), **los dos ficheros van al repositorio**. Si un
+resultado te importa, el `Manifest.toml` es parte de él.
+:::
+
+[Repasa la teoría en la píldora J1.2.2 *`Project.toml` y `Manifest.toml`* →](../index.qmd#j1-2-2){.pildora}
+
+## Ejecutar {#ejecutar}
+
+Los dos ficheros son TOML: se leen con la biblioteca estándar. Estos son los del propio curso.
+
+```{julia}
+proyecto = TOML.parsefile(RAIZ * "Project.toml")
+manifiesto = TOML.parsefile(RAIZ * "Manifest.toml")
+directas = sort(collect(keys(proyecto["deps"])))
+length(directas), directas[1:6]
+```
+
+El `Manifest.toml` tiene muchas más entradas: todo lo que esos paquetes necesitan.
+
+```{julia}
+length(manifiesto["deps"]), manifiesto["julia_version"]
+```
+
+¿Con qué versión de `DSP` se calcularon los espectros de las sesiones? El manifiesto lo dice, y
+`pkgversion` confirma que es la que está cargada:
+
+```{julia}
+dsp = only(manifiesto["deps"]["DSP"])
+dsp["version"], pkgversion(DSP), dsp["deps"][1:3]
+```
+
+En el REPL, lo mismo se ve con `] status DSP` (versión) y `] status -m` (todo el manifiesto).
+
+## Experimentar {#experimentar}
+
+::: {.prediccion}
+El curso usa 22 paquetes directamente. ¿Cuántos crees que acaba instalando Pkg en total: unos 30,
+unos 100 o más de 300?
+
+::: {.callout-note collapse="true" title="Ver la respuesta"}
+```{julia}
+round(length(manifiesto["deps"]) / length(directas); digits=1)
+```
+
+Más de 300: unas 17 veces más que los directos. `CairoMakie` y `DataFrames` arrastran decenas cada
+uno. Por eso fijar solo los directos no basta para reproducir: cualquiera de los indirectos puede
+cambiar de versión.
+:::
+:::
+
+Prueba tú: busca en `manifiesto["deps"]` la versión de `DataFrames` y compárala con la que da
+`] status DataFrames` en tu REPL.
+
+## Verificar {#verificar}
+
+::: {.ejercicio tipo="opcion" id="j1-2-2s-fichero" respuesta="c"}
+Un compañero clona tu análisis y obtiene un espectro algo distinto. Tú tienes `Project.toml` en el
+repositorio, pero no `Manifest.toml`. ¿Cuál es la explicación más probable?
+
+::: {.opciones}
+- Su Mac calcula la FFT de otra manera
+- Le falta `] update`
+- Pkg le ha resuelto versiones más recientes de algún paquete
+:::
+
+::: {.solucion}
+Sin `Manifest.toml`, `] instantiate` resuelve las versiones más recientes que admite
+`Project.toml`. Con el manifiesto en el repositorio, obtendría exactamente las tuyas.
+:::
+:::
+
+::: {.ejercicio tipo="vf" id="j1-2-2s-mano" respuesta="falso"}
+Si una versión del `Manifest.toml` da problemas, lo correcto es editar el número a mano.
+
+::: {.solucion}
+Falso. El manifiesto lo escribe Pkg: para cambiar versiones se usa `] add Paquete@x.y`, `] pin` o
+`] update`, que mantienen coherentes todas las dependencias.
+:::
+:::
+
+::: {.se-hacer}
+**Sé hacer…**
+
+- Explicar qué guarda `Project.toml` y qué guarda `Manifest.toml`.
+- Averiguar la versión exacta de un paquete con la que se obtuvo un resultado.
+- Decidir qué ficheros del entorno van al repositorio de un análisis.
+:::
+
+::: {.callout-tip .repregunta collapse="true" title="Repregunta a tu asistente"}
+**Claude Code**, abierto en la carpeta de uno de tus proyectos:
+
+> Lee `Project.toml` y `Manifest.toml` y dime con qué versión de Julia y de cada paquete directo se
+> resolvió el entorno, y si falta el manifiesto en el repositorio. No modifiques nada.
+
+*Verifica.* Contrasta dos de las versiones que te dé con `] status` en tu REPL.
+:::
+
+::: {.aplicalo}
+**Aplícalo a tu código.** Comprueba que cada proyecto de análisis tiene su `Manifest.toml` en el
+repositorio. Si alguno no lo tiene, anótalo antes de volver a ejecutar sus resultados.
+:::
+
+::: {.registrar}
+**Al terminar, anótala en tu REPL.** Queda en iCloud y la ven todos tus equipos; `hoy()` te
+dice por dónde seguir.
+
+```julia
+hecho("J1.2.2")          # la he estudiado
+comprendida("J1.2.2")    # he superado su Verificar sin ayuda
+```
+:::
+
+::: {.sesion-pie data-sesion="J1.2.2"}
+[Siguiente: J1.5.1 · Dimensiones de una señal EEG →](../../j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd){.siguiente}
+:::

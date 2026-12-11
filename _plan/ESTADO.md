@@ -9,7 +9,7 @@ Prototipo aprobado en el Proyecto JuliaDo: «más aprendizaje y menos gestión d
   `index.qmd` es «Hoy» (siguiente sesión según el registro, Etapa 1, «Resolver una necesidad»
   sobre `search.json`, novedades); el índice de unidades pasó a `aprender.qmd` (Biblioteca).
 - **Sesiones de 30 min** (`<unidad>/sesiones/`, en `temario.yml` → `sesiones:`): J1.5.1
-  Dimensiones de una señal EEG, J2.2.1 Una semana de actigrafía, J3.8.1 El espectro de un EEG.
+  Dimensiones de una señal EEG, J2.2.1 Una semana de actigrafía, J3.8.4 El espectro de un EEG.
   Fases Comprender 5 · Ejecutar 10 · Experimentar 10 · Verificar 5. `estado: borrador`.
 - **Datos sintéticos:** `datos/sinteticos/eeg-10-20/` (BrainVision, 31 canales, 500 Hz,
   convención habitual en EEG) y `actigrafia-7d/` (ENMO/MAD en mg, epochs de 60 s).

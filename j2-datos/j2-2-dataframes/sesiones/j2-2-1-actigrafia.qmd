@@ -188,5 +188,5 @@ comprendida("J2.2.1")    # he superado su Verificar sin ayuda
 :::
 
 ::: {.sesion-pie data-sesion="J2.2.1"}
-[Siguiente: J3.8.1 · El espectro de un EEG →](../../../j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){.siguiente}
+[Siguiente: J3.2.3 · Pruebas que vigilan tu análisis →](../../../j3-computacion/j3-2-paquetes/sesiones/j3-2-3-pruebas.qmd){.siguiente}
 :::

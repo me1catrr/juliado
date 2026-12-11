@@ -188,5 +188,5 @@ comprendida("J1.5.1")    # he superado su Verificar sin ayuda
 :::
 
 ::: {.sesion-pie data-sesion="J1.5.1"}
-[Siguiente: J2.2.1 · Una semana de actigrafía con DataFrames →](../../../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){.siguiente}
+[Siguiente: J1.8.1 · Un tipo para tu registro de EEG →](../../j1-8-tipos-propios/sesiones/j1-8-1-registro-eeg.qmd){.siguiente}
 :::

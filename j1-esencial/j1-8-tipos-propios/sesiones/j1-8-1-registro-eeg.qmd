@@ -1,0 +1,193 @@
+---
+id: J1.8.1
+title: "Un tipo para tu registro de EEG"
+subtitle: "Sesión J1.8.1 · J1.8 Tipos propios y despacho múltiple"
+via: J
+nivel: J1
+unidad: J1.8
+pildora: "../index.qmd#j1-8-1"
+minutos: 30
+fases: {comprender: 5, ejecutar: 10, experimentar: 10, verificar: 5}
+evidencia: "código ejecutado al compilar la página con Julia 1.12.3"
+verificado: "Julia 1.12.3"
+estado: borrador
+engine: julia
+execute:
+  warning: false
+toc: false
+body-classes: sesion nivel-j1
+---
+
+```{julia}
+#| include: false
+using JuliaDo
+RAIZ = "../../../"
+r = leer_brainvision(RAIZ * "datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+```
+
+::: {.sesion-cabecera}
+[J1.8.1]{.sesion-id} [30 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
+:::
+
+::: {.objetivo}
+Al terminar sabrás definir un tipo propio (`struct`) para un registro de EEG que no se pueda
+construir mal, y escribir funciones que se elijan según el tipo de lo que reciben: el despacho
+múltiple.
+:::
+
+::: {.fases}
+[Comprender · 5 min](#comprender) [Ejecutar · 10 min](#ejecutar) [Experimentar · 10 min](#experimentar) [Verificar · 5 min](#verificar)
+:::
+
+## Comprender {#comprender}
+
+`leer_brainvision` devuelve una tupla con nombre: cómoda, pero cualquiera puede construir una con
+31 columnas y 30 nombres de canal, o con una frecuencia negativa, y el error aparecerá muy lejos de
+su causa. Un `struct` resuelve las dos cosas:
+
+- **Nombre y forma.** `RegistroEEG` dice qué es; sus campos tienen tipo.
+- **Validación en un solo sitio.** El constructor interno (`new`) es la única puerta de entrada:
+  si comprueba las dimensiones, ningún `RegistroEEG` del programa puede estar mal formado.
+
+El **despacho múltiple** hace el resto: puedes definir `canal(e, "Oz")` y `canal(e, 30)` como dos
+métodos de la misma función, y Julia elige el adecuado según el tipo de los argumentos, sin `if`.
+
+::: {.callout-note .idea-clave title="Idea clave"}
+Valida en el constructor, no en cada función que usa el dato. Lo que entra bien construido ya no
+hay que volver a comprobarlo.
+:::
+
+[Repasa la teoría en la píldora J1.8.1 *`struct`: juntar datos con nombre* →](../index.qmd#j1-8-1){.pildora}
+
+## Ejecutar {#ejecutar}
+
+El tipo, con su constructor que comprueba:
+
+```{julia}
+struct RegistroEEG{T<:Real}
+    datos::Matrix{T}            # muestras × canales, en µV
+    fs::Float64                 # Hz
+    canales::Vector{String}
+    function RegistroEEG(datos::Matrix{T}, fs::Real, canales::Vector{String}) where {T<:Real}
+        fs > 0 || throw(ArgumentError("fs debe ser positiva: $fs"))
+        size(datos, 2) == length(canales) ||
+            throw(ArgumentError("$(size(datos, 2)) columnas y $(length(canales)) canales"))
+        new{T}(datos, Float64(fs), canales)
+    end
+end
+RegistroEEG(r::NamedTuple) = RegistroEEG(r.datos, r.fs, r.canales)   # desde leer_brainvision
+```
+
+Tres funciones pequeñas, la última para que el tipo se presente bien en el REPL:
+
+```{julia}
+duracion(e::RegistroEEG) = size(e.datos, 1) / e.fs
+canal(e::RegistroEEG, nombre::AbstractString) = e.datos[:, findfirst(==(nombre), e.canales)]
+canal(e::RegistroEEG, j::Integer) = e.datos[:, j]
+Base.show(io::IO, e::RegistroEEG) =
+    print(io, "RegistroEEG: ", length(e.canales), " canales, ", e.fs, " Hz, ", duracion(e), " s")
+
+e = RegistroEEG(r)
+```
+
+`canal` tiene dos métodos; Julia elige por el tipo del segundo argumento:
+
+```{julia}
+canal(e, "Oz") == canal(e, 30), length(methods(canal))
+```
+
+## Experimentar {#experimentar}
+
+::: {.prediccion}
+Intentas construir un registro con los 31 canales de datos pero solo 30 nombres. ¿Qué ocurre: se
+construye y falla después, al pedir un canal, o no llega a construirse?
+
+::: {.callout-note collapse="true" title="Ver la respuesta"}
+```{julia}
+try
+    RegistroEEG(r.datos, 500, r.canales[1:30])
+catch err
+    sprint(showerror, err)
+end
+```
+
+No llega a construirse: el constructor interno lo impide y el mensaje dice exactamente qué no
+cuadra. Ese es el valor de validar a la entrada.
+:::
+:::
+
+Un `struct` es además **inmutable**: no se puede cambiar `e.fs` después de construirlo.
+
+```{julia}
+try
+    e.fs = 250
+catch err
+    sprint(showerror, err)
+end
+```
+
+Prueba tú: añade un método `canal(e::RegistroEEG, nombres::Vector{String})` que devuelva la
+submatriz de varios canales. ¿Cuántos métodos tiene ahora `canal`?
+
+## Verificar {#verificar}
+
+::: {.ejercicio tipo="numerico" id="j1-8-1s-duracion" respuesta="30" tol="0%" unidad="s"}
+¿Qué devuelve `duracion(e)` para el registro sintético del curso (15 000 muestras a 500 Hz)?
+
+::: {.solucion}
+$15\,000/500 = 30$ s.
+:::
+:::
+
+::: {.ejercicio tipo="opcion" id="j1-8-1s-despacho" respuesta="a"}
+Llamas a `canal(e, 30.0)`. ¿Qué ocurre?
+
+::: {.opciones}
+- `MethodError`: no hay método para un `Float64`
+- Devuelve el canal 30, porque `30.0` es entero
+- Busca un canal llamado `"30.0"`
+:::
+
+::: {.solucion}
+`MethodError`. Los métodos admiten `AbstractString` o `Integer`, y `30.0` es un `Float64`. El
+despacho es por tipo, no por valor.
+:::
+:::
+
+::: {.se-hacer}
+**Sé hacer…**
+
+- Definir un `struct` con campos tipados y un constructor interno que valida.
+- Escribir varios métodos de una función y saber cuál elige Julia.
+- Dar a un tipo propio una presentación legible con `Base.show`.
+:::
+
+::: {.callout-tip .repregunta collapse="true" title="Repregunta a tu asistente"}
+**Claude Code**, abierto en la carpeta de uno de tus proyectos:
+
+> Busca dónde se pasan por separado la matriz de una señal, su frecuencia de muestreo y los nombres
+> de canal, y propón un `struct` con constructor que valide sus dimensiones. Enséñamelo sin
+> modificar ningún fichero.
+
+*Verifica.* Intenta construirlo con datos incoherentes: debe fallar en el constructor, con un
+mensaje claro.
+:::
+
+::: {.aplicalo}
+**Aplícalo a tu código.** Localiza una función que reciba cuatro o más argumentos que siempre
+viajan juntos. Es la candidata a recibir un único tipo propio.
+:::
+
+::: {.registrar}
+**Al terminar, anótala en tu REPL.** Queda en iCloud y la ven todos tus equipos; `hoy()` te
+dice por dónde seguir.
+
+```julia
+hecho("J1.8.1")          # la he estudiado
+comprendida("J1.8.1")    # he superado su Verificar sin ayuda
+```
+:::
+
+::: {.sesion-pie data-sesion="J1.8.1"}
+[Siguiente: J2.2.1 · Una semana de actigrafía con DataFrames →](../../../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){.siguiente}
+:::

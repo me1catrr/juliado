@@ -117,7 +117,7 @@ f[argmax(P)], round(sum(P[alfa]) * step(f); digits=1)   # pico (Hz) y potencia a
 
 [Método de Welch [@welch1967].]{.receta-ref}
 
-[Sesión J3.8.1 · El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){.receta-enlace} [Píldora J3.8.4 · Welch](j3-computacion/j3-8-senales/index.qmd#j3-8-4){.receta-enlace}
+[Sesión J3.8.4 · El espectro de un EEG](j3-computacion/j3-8-senales/sesiones/j3-8-4-espectro-eeg.qmd){.receta-enlace} [Píldora J3.8.4 · Welch](j3-computacion/j3-8-senales/index.qmd#j3-8-4){.receta-enlace}
 
 ## Agrupar actigrafía por día y por hora {#receta-agrupar .receta}
 

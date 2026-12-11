@@ -1,7 +1,7 @@
 ---
-id: J3.8.1
+id: J3.8.4
 title: "El espectro de un EEG"
-subtitle: "Sesión J3.8.1 · J3.8 Señales"
+subtitle: "Sesión J3.8.4 · J3.8 Señales"
 via: J
 nivel: J3
 unidad: J3.8
@@ -27,7 +27,7 @@ include(RAIZ * "recursos/_tema.jl")
 ```
 
 ::: {.sesion-cabecera}
-[J3.8.1]{.sesion-id} [30 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
+[J3.8.4]{.sesion-id} [30 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
 :::
 
 ::: {.objetivo}
@@ -136,7 +136,7 @@ potencia = sum(power(p_oz)) * step(f)
 round(potencia; digits=1), round(var(oz); digits=1)
 ```
 
-::: {.ejercicio tipo="numerico" id="j3-8-1s-df" respuesta="0.5" tol="0%" unidad="Hz"}
+::: {.ejercicio tipo="numerico" id="j3-8-4s-df" respuesta="0.5" tol="0%" unidad="Hz"}
 Con $f_s = 500$ Hz y segmentos de $L = 1000$ muestras, ¿qué resolución en frecuencia tiene la
 estimación de Welch?
 
@@ -145,7 +145,7 @@ $\Delta f = f_s/L = 500/1000 = 0{,}5$ Hz, lo mismo que devuelve `step(freq(p_oz)
 :::
 :::
 
-::: {.ejercicio tipo="numerico" id="j3-8-1s-seg" respuesta="29" tol="0%" unidad="segmentos"}
+::: {.ejercicio tipo="numerico" id="j3-8-4s-seg" respuesta="29" tol="0%" unidad="segmentos"}
 Con 15 000 muestras, segmentos de 1000 y un 50 % de solape, ¿cuántos segmentos promedia Welch?
 
 ::: {.pista}
@@ -192,11 +192,11 @@ más cortos. Si no lo sabes de memoria, es que merece el comentario.
 dice por dónde seguir.
 
 ```julia
-hecho("J3.8.1")          # la he estudiado
-comprendida("J3.8.1")    # he superado su Verificar sin ayuda
+hecho("J3.8.4")          # la he estudiado
+comprendida("J3.8.4")    # he superado su Verificar sin ayuda
 ```
 :::
 
-::: {.sesion-pie data-sesion="J3.8.1"}
+::: {.sesion-pie data-sesion="J3.8.4"}
 [Volver a Hoy →](../../../index.qmd){.siguiente}
 :::
