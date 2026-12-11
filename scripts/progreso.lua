@@ -2,13 +2,15 @@
 -- progreso.lua: inserta en línea, solo en las páginas que los usan:
 --   recursos/js/progreso.js   si hay pie de sesión (.sesion-pie), portada «Hoy»
 --                             (.hoy-sesiones) o lista de progreso (.mi-progreso);
---   recursos/js/necesidad.js  si hay buscador «Resolver una necesidad» (.necesidad).
+--   recursos/js/necesidad.js  si hay buscador «Resolver una necesidad» (.necesidad) o el
+--                             de la página de recetas (.buscador-recetas).
 -- Solo actúa en HTML.
 -- =============================================================================
 
 local usa = {}
 local clases = { ["sesion-pie"] = "progreso", ["hoy-sesiones"] = "progreso",
-                 ["mi-progreso"] = "progreso", ["necesidad"] = "necesidad" }
+                 ["mi-progreso"] = "progreso", ["necesidad"] = "necesidad",
+                 ["buscador-recetas"] = "necesidad" }
 
 local function es_html()
   return FORMAT == "html" or (FORMAT ~= nil and FORMAT:match("^html") ~= nil)
