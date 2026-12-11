@@ -1,7 +1,52 @@
 # Estado de la vía J (Julia para ingeniería)
 
-Última actualización: 2026-12-10 (inicio del Proyecto JuliaDo). Las secciones posteriores a
+Última actualización: 2026-12-11 (prototipo de la fase 1 del rediseño, sin commit). Las secciones posteriores a
 «Puesta al día» son del 26-10-2026: contrástalas con `git log` antes de fiarte de ellas.
+
+## Rediseño, fase 1 (11-12-2026, rama local `claude/project-thread-fhd5g1`, sin commit)
+Prototipo aprobado en el Proyecto JuliaDo: «más aprendizaje y menos gestión del aprendizaje».
+- **Navegación:** Hoy · Aprender · Laboratorio · Julia al día · Mi progreso. La portada
+  `index.qmd` es «Hoy» (siguiente sesión según el registro, Etapa 1, «Resolver una necesidad»
+  sobre `search.json`, novedades); el índice de unidades pasó a `aprender.qmd` (Biblioteca).
+- **Sesiones de 30 min** (`<unidad>/sesiones/`, en `temario.yml` → `sesiones:`): J1.5.1
+  Dimensiones de una señal EEG, J2.2.1 Una semana de actigrafía, J3.8.1 El espectro de un EEG.
+  Fases Comprender 5 · Ejecutar 10 · Experimentar 10 · Verificar 5. `estado: borrador`.
+- **Datos sintéticos:** `datos/sinteticos/eeg-10-20/` (BrainVision, 31 canales, 500 Hz,
+  convención habitual en EEG) y `actigrafia-7d/` (ENMO/MAD en mg, epochs de 60 s).
+  Generadores en `scripts/datos/`. Ningún dato real.
+- **JuliaDo.jl 0.10.0:** `leer_brainvision` (muestras × canales, µV) con 15 pruebas.
+- **Registro mínimo:** `recursos/js/progreso.js` (claves `juliado:v1:sesion:<id>`), botones
+  «Marcar como estudiada» / «La he comprendido». Ejercicios migrados a `juliado:v1:ej:`.
+- **Julia al día:** `al-dia/novedades.yml` (5 fichas fechadas con fuente; cifras de Julia 1.13
+  sin medir aún) y la categoría «Paquete por descubrir», sin contenido todavía.
+- **Estética:** modo claro y oscuro (`marca-oscuro.scss`), tokens en `styles.css`, iPad.
+  Fuentes Source Sans 3 y JuliaMono declaradas con respaldo del sistema; no se han descargado.
+- `temario.yml`: J1.2–J1.8 declaran ya su `requiere` (coincide con las unidades).
+- **Familia Do (aprobado por el autor el 11-12-2026):** el pie enlaza a ClaudeDo y ToolsDo;
+  CLAUDE.md recoge la excepción (y proyectos públicos en el Laboratorio; nunca nada privado).
+- **Antes de publicar:** revisión conjunta del prototipo (portada y tres sesiones) a partir
+  de capturas. No se desarrollan más sesiones ni infraestructura hasta validarlo.
+- **Revisión 2 (11-12-2026):**
+  - Progreso común, con dos estados: **estudiada** (`hecho("J1.5.1")`) y **comprendida**
+    (`comprendida("J1.5.1")`, superado su Verificar). `hoy()`, `progreso()` y `deshacer(id)`
+    consultan y corrigen. Un fichero de eventos por equipo, solo añadir, en
+    `iCloud Drive/Claude/juliado/progreso/`; el estado se reconstruye de todos ellos y las
+    copias en conflicto de iCloud se fusionan. Identificador de equipo en `~/.juliado/equipo`
+    (`JULIADO_EQUIPO` lo cambia). Probado con tres equipos simulados. La web publicada no
+    puede leer iCloud: su registro en el navegador es solo una comodidad.
+  - «¿Cómo hago…?» (`necesidades.qmd`): 8 recetas ejecutadas; entrada nueva en la barra y
+    búsqueda de la portada que las antepone.
+  - Portada de una sola pantalla que se autoajusta en vivo a la ventana (escala `--ajuste`
+    0,72–1,5; en ventanas muy bajas, modo `.hoy-compacta` sin lo secundario). Comprobada de
+    1366×600 a 2560×1440 y en iPad en las dos orientaciones; solo el móvil estrecho se desplaza.
+  - Tipografía del sistema para el texto; JuliaMono 0.63.2 (OFL) alojada en
+    `recursos/fuentes/` solo para código, REPL y resultados (subconjunto latino de 27 kB; el
+    completo solo si hace falta).
+  - Recetas con «Verifica», referencia y formato para añadir nuevas (solo ante problemas reales).
+  - Julia al día contrastado con NEWS.md y el CHANGELOG de Pkg (campo `contraste`), con la
+    línea de descubrimientos (primera: Unfold.jl).
+  - Capturas en `_capturas/revision-2/` y en `iCloud Drive/Claude/juliado/capturas/`.
+  - Pendiente: autorización expresa del autor para el push a `main`.
 
 ## Puesta al día (10-12-2026)
 Hecho desde el 26-10-2026, según el historial de Git:

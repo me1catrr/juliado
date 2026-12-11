@@ -35,3 +35,8 @@ __pycache__/
 
 /.luarc.json
 _capturas/
+
+# --- Progreso personal: vive en iCloud Drive/Claude/juliado/progreso/, nunca aquí ---
+eventos-*.tsv
+progreso.toml
+*.tmp

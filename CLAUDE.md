@@ -9,8 +9,12 @@ Tres niveles en la raíz: `j1-esencial/` (J1.1–J1.8), `j2-datos/` (J2.1–J2.8
 `j3-computacion/` (J3.1–J3.9).
 
 Es un proyecto independiente: las páginas hablan solo de JuliaDo y no enlazan ni remiten
-a otros cursos o sitios del autor (Resonancia, matematicado, ClaudeDo). Si una unidad
-necesita teoría, se resume en la propia unidad o se cita bibliografía.
+a otros cursos o sitios del autor (Resonancia, matematicado…). Si una unidad necesita
+teoría, se resume en la propia unidad o se cita bibliografía.
+Excepciones aprobadas por el autor (11-12-2026):
+- El pie «Familia Do» de la portada puede enlazar a ClaudeDo y ToolsDo.
+- El Laboratorio puede nombrar proyectos públicos de investigación del autor.
+Nunca se publican rutas, código, datos ni resultados privados de esos proyectos.
 
 ## Trabajo en varios equipos
 El responsable trabaja en varios Mac (despacho, portátil, casa). GitHub es la fuente de verdad
@@ -79,12 +83,27 @@ publicado) y `verificado` (versión de Julia con la que se comprobó).
   filetes y puntos; si llevan texto, sus variantes `--julia-…-texto` (≥ 4,5:1).
   J1 verde, J2 morado, J3 rojo. Código Julia con filete morado; resultados con rótulo
   «Resultado».
-- La portada (`index.qmd`) usa `.acciones`, `.niveles`/`.nivel`, `.piezas`
-  y `.creditos`; sus estilos se activan con `body:has(.niveles)`. Las cifras de las
-  tarjetas (unidades, horas, ejercicios) salen de `temario.yml` y de las unidades: se
-  actualizan a mano si cambian.
-- `recursos/js/navbar-activo.html` marca en la barra superior el nivel de la página
-  (Quarto marcaba siempre «Inicio»).
+- Tipografía: la del sistema para el texto; JuliaMono (`recursos/fuentes/`, OFL 1.1) solo
+  para código, REPL y resultados (`--codigo-fuente` en `styles.css`).
+- La portada «Hoy» (`index.qmd`, `.portada-hoy`) cabe en una pantalla y se autoajusta a la
+  ventana (`--ajuste` y `.hoy-compacta`, script al final de `index.qmd`): tarjeta de la
+  sesión con su bloque «Empieza aquí», `.hoy-lado` (Etapa 1, «Resolver una necesidad»,
+  `.hoy-al-dia`) y `.hoy-pie`. Las salidas de «Empieza aquí» son reales: compruébalas si
+  cambian los datos. La Biblioteca (índice de unidades) está en `aprender.qmd`.
+- Modo claro y oscuro: `marca.scss` y `marca-oscuro.scss`; en `styles.css` el modo oscuro
+  (`body.quarto-dark`) solo cambia variables.
+- Sesiones de 30 minutos: `<unidad>/sesiones/<slug>.qmd`, declaradas en `temario.yml`
+  (`sesiones:`) y en `JuliaDo.SESIONES`. El registro común a los equipos lo llevan
+  `hecho`, `comprendida`, `hoy`, `progreso` y `deshacer` (`JuliaDo.jl/src/progreso.jl`):
+  un fichero de eventos por equipo en `iCloud Drive/Claude/juliado/progreso/`, nunca en el
+  repositorio. En la web, `recursos/js/progreso.js` (claves `juliado:v1:…`, insertado por
+  `scripts/progreso.lua`) es solo una comodidad de cada navegador.
+- «¿Cómo hago…?» (`necesidades.qmd`): recetas breves, ejecutables y verificables, ligadas
+  a un problema real y añadidas solo cuando aparece (formato en la propia página).
+- «Julia al día» (`al-dia/novedades.yml`): solo hechos con fuente primaria enlazada y
+  contrastada; incluye paquetes y recursos de formación por descubrir.
+- `recursos/js/navbar-activo.html` marca en la barra superior la sección de la página
+  («Aprender» en niveles, unidades y sesiones).
 
 ## Figuras, cajas y bibliografía
 - **Reparto de figuras.** TikZ para esquemas y diagramas; Makie u OJS para datos y
