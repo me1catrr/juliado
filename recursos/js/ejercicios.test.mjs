@@ -5,7 +5,7 @@ import test from "node:test";
 
 globalThis.__EJ_TEST__ = true;
 await import("./ejercicios.js");
-const { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas } = globalThis.__EJ_EXPORTS__;
+const { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas, migrarClaves } = globalThis.__EJ_EXPORTS__;
 
 test("parseNumero acepta formatos españoles e ingleses", () => {
   const casos = [
@@ -46,4 +46,33 @@ test("letras elegidas para la retroalimentación por opción", () => {
   assert.deepEqual(letrasElegidas("c, a"), ["c", "a"]);
   assert.deepEqual(letrasElegidas("B;b"), ["b"]);
   assert.deepEqual(letrasElegidas(null), []);
+});
+
+/** Almacén en memoria con la interfaz de localStorage. */
+function almacenFalso(inicial = {}) {
+  const m = new Map(Object.entries(inicial));
+  return {
+    get length() { return m.size; },
+    key: (i) => Array.from(m.keys())[i] ?? null,
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    _mapa: m,
+  };
+}
+
+test("migra en silencio las claves resonancia:ej: a juliado:v1:ej:", () => {
+  const a = almacenFalso({
+    "resonancia:ej:/j1/index.html:j1-5-1-tam": '{"r":"24000"}',
+    "resonancia:ej:/j1/index.html:j1-5-2-alias": '{"r":"falso"}',
+    "juliado:v1:ej:/j1/index.html:j1-5-2-alias": '{"r":"verdadero"}',
+    "juliado:v1:sesion:J1.5.1": "estudiada",
+  });
+  assert.equal(migrarClaves(a), 1);
+  assert.equal(a.getItem("juliado:v1:ej:/j1/index.html:j1-5-1-tam"), '{"r":"24000"}');
+  // No pisa una respuesta nueva que ya existía.
+  assert.equal(a.getItem("juliado:v1:ej:/j1/index.html:j1-5-2-alias"), '{"r":"verdadero"}');
+  assert.equal(Array.from(a._mapa.keys()).filter((k) => k.startsWith("resonancia:")).length, 0);
+  assert.equal(a.getItem("juliado:v1:sesion:J1.5.1"), "estudiada");
+  assert.equal(migrarClaves(a), 0);   // idempotente
 });

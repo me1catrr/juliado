@@ -1,0 +1,202 @@
+---
+id: J3.8.1
+title: "El espectro de un EEG"
+subtitle: "Sesión J3.8.1 · J3.8 Señales"
+via: J
+nivel: J3
+unidad: J3.8
+pildora: "../index.qmd#j3-8-4"
+minutos: 30
+fases: {comprender: 5, ejecutar: 10, experimentar: 10, verificar: 5}
+evidencia: "código ejecutado al compilar la página con Julia 1.12.3"
+verificado: "Julia 1.12.3"
+estado: borrador
+engine: julia
+execute:
+  warning: false
+toc: false
+citation-location: margin
+body-classes: sesion nivel-j3
+---
+
+```{julia}
+#| include: false
+using JuliaDo, DSP, Statistics
+RAIZ = "../../../"
+include(RAIZ * "recursos/_tema.jl")
+```
+
+::: {.sesion-cabecera}
+[J3.8.1]{.sesion-id} [30 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
+:::
+
+::: {.objetivo}
+Al terminar sabrás estimar la densidad espectral de potencia de un canal de EEG con el método de
+Welch, localizar en ella el ritmo alfa y la interferencia de red, y elegir la longitud de
+segmento sabiendo qué resolución en frecuencia te da.
+:::
+
+::: {.fases}
+[Comprender · 5 min](#comprender) [Ejecutar · 10 min](#ejecutar) [Experimentar · 10 min](#experimentar) [Verificar · 5 min](#verificar)
+:::
+
+## Comprender {#comprender}
+
+El periodograma de un registro entero es muy ruidoso: cada frecuencia se estima con un solo
+dato. El método de Welch [@welch1967] parte la señal en $K$ segmentos de $L$ muestras que se
+solapan, multiplica cada uno por una ventana $w[n]$, calcula su periodograma y **promedia**:
+
+$$
+\hat S_{xx}(f_k) \;=\; \frac{1}{K}\sum_{m=1}^{K}
+\frac{\Bigl|\sum_{n=0}^{L-1} w[n]\,x_m[n]\,e^{-\mathrm{i}\,2\pi k n/L}\Bigr|^{2}}
+     {f_s \sum_{n=0}^{L-1} w[n]^{2}},
+\qquad f_k = \frac{k\,f_s}{L}.
+$$
+
+Dos consecuencias prácticas. La **resolución** es $\Delta f = f_s/L$: segmentos largos separan
+mejor las frecuencias. Y la **varianza** baja con $K$: más segmentos dan una curva más suave.
+Con un registro de longitud fija, lo que se gana en una cosa se pierde en la otra.
+
+::: {.callout-note .idea-clave title="Idea clave"}
+Elige $L$ por la resolución que necesitas ($\Delta f = f_s/L$) y comprueba después que te
+quedan bastantes segmentos para promediar. Para separar el alfa de sus vecinos basta
+$\Delta f = 0{,}5$ Hz.
+:::
+
+[Repasa la teoría en la píldora J3.8.4 *Densidad espectral con Welch* →](../index.qmd#j3-8-4){.pildora}
+
+## Ejecutar {#ejecutar}
+
+Se usa el EEG sintético del curso (31 canales, 500 Hz, 30 s), con la convención muestras ×
+canales de `leer_brainvision`:
+
+```{julia}
+r = leer_brainvision(RAIZ * "datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+canal(nombre) = r.datos[:, findfirst(==(nombre), r.canales)]
+oz, fp1 = canal("Oz"), canal("Fp1")
+
+L = 1000                                   # segmentos de 2 s → Δf = 0,5 Hz
+p_oz  = welch_pgram(oz,  L; fs=r.fs)       # ventana rectangular y 50 % de solape por defecto
+p_fp1 = welch_pgram(fp1, L; fs=r.fs)
+f = freq(p_oz)
+step(f), length(f)
+```
+
+Los picos, buscados en su banda:
+
+```{julia}
+pico(p, f1, f2) = (b = findall(x -> f1 <= x <= f2, freq(p)); freq(p)[b[argmax(power(p)[b])]])
+pico(p_oz, 5, 15), pico(p_fp1, 40, 60)
+```
+
+```{julia}
+#| label: fig-espectro-eeg
+#| fig-cap: "Densidad espectral de potencia de Oz y Fp1 (Welch, segmentos de 2 s). Oz muestra el pico de alfa a 10 Hz sobre el fondo 1/f; los dos canales comparten la línea de red de 50 Hz."
+#| fig-alt: "Gráfica con escala logarítmica en el eje vertical, frecuencia de 0 a 60 hercios en el horizontal y dos curvas. La de Oz, continua, tiene un pico destacado a 10 hercios. La de Fp1, discontinua, está por debajo en 10 hercios. Las dos curvas decaen con la frecuencia y tienen un pico estrecho a 50 hercios."
+fig = Figure(size=(720, 380))
+ax = Axis(fig[1, 1]; xlabel="Frecuencia (Hz)", ylabel="Densidad espectral (µV²/Hz)",
+          yscale=log10, limits=((0, 60), nothing))
+lines!(ax, f, power(p_oz); label="Oz")
+lines!(ax, f, power(p_fp1); label="Fp1", linestyle=:dash)
+vlines!(ax, [10, 50]; color=GRIS, linestyle=:dot, linewidth=1)
+axislegend(ax; position=:rt, framevisible=false)
+fig
+```
+
+## Experimentar {#experimentar}
+
+::: {.prediccion}
+Si cambias a `L = 250` (segmentos de 0,5 s), ¿qué le pasa a la resolución, a la forma del pico de
+alfa y al número de segmentos?
+
+::: {.callout-note collapse="true" title="Ver la respuesta"}
+```{julia}
+p_corto = welch_pgram(oz, 250; fs=r.fs)
+segmentos(n, L) = length(DSP.arraysplit(zeros(n), L, L ÷ 2))
+(Δf_corto = step(freq(p_corto)), segmentos_corto = segmentos(length(oz), 250),
+ segmentos_largo = segmentos(length(oz), 1000))
+```
+
+La resolución empeora a 2 Hz y el pico de alfa se ensancha, pero la curva es más lisa porque
+se promedian muchos más segmentos. Ninguna elección es «la buena»: depende de si buscas un pico
+estrecho o una forma estable.
+:::
+:::
+
+Prueba tú: pasa una ventana de Hann con `window=hanning` en `welch_pgram`. ¿Cambia la altura del
+pico de 50 Hz?
+
+## Verificar {#verificar}
+
+Una comprobación de cordura: la integral de la densidad espectral es la varianza de la señal
+(teorema de Parseval), salvo una pequeña diferencia por la ventana y el solape. Si difieren mucho, algo está mal escalado.
+
+```{julia}
+potencia = sum(power(p_oz)) * step(f)
+round(potencia; digits=1), round(var(oz); digits=1)
+```
+
+::: {.ejercicio tipo="numerico" id="j3-8-1s-df" respuesta="0.5" tol="0%" unidad="Hz"}
+Con $f_s = 500$ Hz y segmentos de $L = 1000$ muestras, ¿qué resolución en frecuencia tiene la
+estimación de Welch?
+
+::: {.solucion}
+$\Delta f = f_s/L = 500/1000 = 0{,}5$ Hz, lo mismo que devuelve `step(freq(p_oz))`.
+:::
+:::
+
+::: {.ejercicio tipo="numerico" id="j3-8-1s-seg" respuesta="29" tol="0%" unidad="segmentos"}
+Con 15 000 muestras, segmentos de 1000 y un 50 % de solape, ¿cuántos segmentos promedia Welch?
+
+::: {.pista}
+Cada segmento empieza 500 muestras después del anterior, y el último debe caber entero.
+:::
+
+::: {.solucion}
+$(15\,000-1000)/500+1 = 29$. En Julia: `length(DSP.arraysplit(oz, 1000, 500))`.
+:::
+:::
+
+::: {.se-hacer}
+**Sé hacer…**
+
+- Estimar una densidad espectral con `welch_pgram` y leer sus frecuencias y potencias.
+- Elegir la longitud de segmento a partir de la resolución que necesito.
+- Comprobar el escalado con Parseval antes de interpretar un espectro.
+:::
+
+::: {.callout-tip .repregunta collapse="true" title="Repregunta a tu asistente"}
+**Claude Code**, abierto en la carpeta del curso:
+
+> Con `leer_brainvision` de JuliaDo.jl y `DSP.welch_pgram`, calcula la potencia en la banda alfa
+> (8–12 Hz) de los 31 canales del EEG sintético y ordénalos de mayor a menor. Comprueba Parseval
+> en un canal. No modifiques ningún fichero.
+
+**ChatGPT**, para entender:
+
+> ¿Qué diferencia hay entre la densidad espectral de potencia y el espectro de amplitud? ¿Por qué
+> la primera se da en µV²/Hz?
+
+*Verifica.* Que los occipitales (O1, Oz, O2) encabezan la lista de alfa, que la integral de la
+densidad coincide con la varianza y que las unidades son µV²/Hz, no µV.
+:::
+
+::: {.aplicalo}
+**Aplícalo a tu código.** Busca en tu análisis espectral dónde se fija la longitud de segmento.
+Anota al lado la resolución que da ($f_s/L$) y cuántos segmentos se promedian en tus registros
+más cortos. Si no lo sabes de memoria, es que merece el comentario.
+:::
+
+::: {.registrar}
+**Al terminar, anótala en tu REPL.** Queda en iCloud y la ven todos tus equipos; `hoy()` te
+dice por dónde seguir.
+
+```julia
+hecho("J3.8.1")          # la he estudiado
+comprendida("J3.8.1")    # he superado su Verificar sin ayuda
+```
+:::
+
+::: {.sesion-pie data-sesion="J3.8.1"}
+[Volver a Hoy →](../../../index.qmd){.siguiente}
+:::

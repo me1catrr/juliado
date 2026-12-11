@@ -26,6 +26,12 @@ curso:
   responsable: Rafael Castro Triguero
   repositorio: https://github.com/me1catrr/juliado
   web: https://me1catrr.github.io/juliado/
+  # Entradas de la barra superior después de «Hoy» y «Aprender» (rediseño de 2026-12).
+  menu:
+    - {texto: "¿Cómo hago…?", href: necesidades.qmd}
+    - {texto: Laboratorio, href: laboratorio/index.qmd}
+    - {texto: Julia al día, href: al-dia/index.qmd}
+    - {texto: Mi progreso, href: progreso.qmd}
 
 vias:
 
@@ -50,6 +56,7 @@ vias:
           - id: J1.2
             titulo: Paquetes y reproducibilidad
             slug: j1-2-paquetes
+            requiere: [J1.1]
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 17, practica: 43}
             python: true
@@ -57,6 +64,7 @@ vias:
           - id: J1.3
             titulo: Tipos, variables y control de flujo
             slug: j1-3-tipos
+            requiere: [J1.2]
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 17, practica: 43}
             python: true
@@ -64,6 +72,7 @@ vias:
           - id: J1.4
             titulo: Funciones
             slug: j1-4-funciones
+            requiere: [J1.3]
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 17, practica: 43}
             python: true
@@ -71,13 +80,17 @@ vias:
           - id: J1.5
             titulo: Arrays y álgebra lineal
             slug: j1-5-arrays
+            requiere: [J1.4]
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 35, practica: 85}
             python: true
             contenidos: [indexación y vistas, broadcasting, LinearAlgebra, "ejemplo: matrices M y K de un sistema de 3 GDL"]
+            sesiones:
+              - {id: J1.5.1, titulo: Dimensiones de una señal EEG, slug: j1-5-1-dimensiones-eeg, minutos: 30}
           - id: J1.6
             titulo: Datos tabulares
             slug: j1-6-datos
+            requiere: [J1.5]
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 24, practica: 66}
             python: true
@@ -85,6 +98,7 @@ vias:
           - id: J1.7
             titulo: Visualización
             slug: j1-7-visualizacion
+            requiere: [J1.6]
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 24, practica: 66}
             python: true
@@ -92,6 +106,7 @@ vias:
           - id: J1.8
             titulo: Tipos propios y despacho múltiple
             slug: j1-8-tipos-propios
+            requiere: [J1.7]
             perfil: [estudiante, uco]
             duracion: {lectura: 24, practica: 66}
             python: true
@@ -115,6 +130,8 @@ vias:
             duracion: {lectura: 35, practica: 85}
             python: true
             contenidos: [agrupaciones, uniones, Dates, remuestreo temporal, datos minutales de planta]
+            sesiones:
+              - {id: J2.2.1, titulo: Una semana de actigrafía con DataFrames, slug: j2-2-1-actigrafia, minutos: 30}
           - id: J2.3
             titulo: Limpieza de datos
             slug: j2-3-limpieza
@@ -210,6 +227,8 @@ vias:
             perfil: [estudiante, uco, planta]
             duracion: {lectura: 35, practica: 85}
             contenidos: [FFTW.jl, DSP.jl, ventanas, Welch, filtros, espectrograma]
+            sesiones:
+              - {id: J3.8.1, titulo: El espectro de un EEG, slug: j3-8-1-espectro-eeg, minutos: 30}
           - id: J3.9
             titulo: Grafos y algoritmos (opcional)
             slug: j3-9-grafos

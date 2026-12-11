@@ -21,6 +21,7 @@
 # =============================================================================
 
 using YAML
+import JuliaDo
 
 const RAIZ = normpath(joinpath(@__DIR__, ".."))
 const DRY = "--dry-run" in ARGS
@@ -103,10 +104,16 @@ function cargar_temario()
                 push!(unidades, u)
             end
         end
-        v["ruta"] = unir(v["carpeta"], "index.qmd")
+        # La vía que ocupa la raíz no usa index.qmd (es la portada «Hoy»): su índice de
+        # unidades es la Biblioteca, aprender.qmd.
+        v["ruta"] = en_raiz(v) ? "aprender.qmd" : unir(v["carpeta"], "index.qmd")
     end
     for u in unidades
         u["ruta"] = unir(u["dir"], "index.qmd")
+        # Sesiones (rediseño de 2026-12): páginas cortas en <unidad>/sesiones/<slug>.qmd.
+        for s in get(u, "sesiones", [])
+            s["ruta"] = unir(u["dir"], "sesiones", s["slug"] * ".qmd")
+        end
     end
     return d, vias, niveles, unidades
 end
@@ -127,6 +134,13 @@ function validar(vias, niveles, unidades)
         for r in get(u, "requiere", [])
             haskey(indice, string(r)) ||
                 push!(errores, "$(u["id"]) requiere «$r», que no existe en temario.yml")
+        end
+        for s in get(u, "sesiones", [])
+            for c in ("id", "titulo", "slug", "minutos")
+                haskey(s, c) || push!(errores, "una sesión de $(u["id"]) no tiene `$c`")
+            end
+            haskey(s, "id") && (startswith(string(s["id"]), u["id"] * ".") ||
+                push!(errores, "la sesión $(s["id"]) no pertenece a $(u["id"])"))
         end
         if u["via"] in ("M", "C", "L") && !haskey(u, "temas")
             push!(errores, "$(u["id"]) no tiene `temas`")
@@ -447,16 +461,13 @@ function navegacion(d, vias, niveles, unidades)
     println(io, "website:")
     println(io, "  navbar:")
     println(io, "    left:")
-    println(io, "      - text: Inicio")
+    println(io, "      - text: Hoy")
     println(io, "        href: index.qmd")
     for v in vias
         if en_raiz(v)
-            # La vía es la portada: se enlazan sus niveles.
-            for n in niveles
-                n["via"] == v["id"] || continue
-                println(io, "      - text: ", yq(etiqueta(n)))
-                println(io, "        href: ", n["ruta"])
-            end
+            # La vía ocupa la raíz: su entrada es «Aprender», la Biblioteca de unidades.
+            println(io, "      - text: Aprender")
+            println(io, "        href: ", v["ruta"])
             continue
         end
         println(io, "      - text: ", yq(get(ETIQUETA_NAVBAR, v["id"], v["titulo"])))
@@ -481,7 +492,7 @@ function navegacion(d, vias, niveles, unidades)
         println(io, "      collapse-level: 1")
         println(io, "      contents:")
         if !any(u -> u["via"] == v["id"] && get(u, "en_portada", false) == true, unidades)
-            println(io, "        - text: Vista general")
+            println(io, "        - text: ", en_raiz(v) ? "Biblioteca" : "Vista general")
             println(io, "          href: ", v["ruta"])
         end
         if haskey(v, "niveles")
@@ -492,8 +503,18 @@ function navegacion(d, vias, niveles, unidades)
                 println(io, "          contents:")
                 for u in unidades
                     get(u, "nivel", "") == n["id"] || continue
-                    println(io, "            - text: ", yq(etiqueta(u)))
-                    println(io, "              href: ", u["ruta"])
+                    if haskey(u, "sesiones")
+                        println(io, "            - section: ", yq(etiqueta(u)))
+                        println(io, "              href: ", u["ruta"])
+                        println(io, "              contents:")
+                        for s in u["sesiones"]
+                            println(io, "                - text: ", yq("Sesión " * etiqueta(s)))
+                            println(io, "                  href: ", s["ruta"])
+                        end
+                    else
+                        println(io, "            - text: ", yq(etiqueta(u)))
+                        println(io, "              href: ", u["ruta"])
+                    end
                 end
             end
         elseif haskey(v, "areas")
@@ -592,6 +613,37 @@ function comprobar(unidades)
         discrepancias += propias
         con_discrepancias += propias > 0
     end
+    # Sesiones: el fichero existe y su cabecera coincide en id, título y minutos.
+    sesiones = [s for u in unidades for s in get(u, "sesiones", [])]
+    for s in sesiones
+        destino = joinpath(RAIZ, s["ruta"])
+        if !isfile(destino)
+            println(s["id"], ": falta la sesión ", s["ruta"])
+            discrepancias += 1
+            continue
+        end
+        cab = leer_cabecera(destino)
+        if cab isa String
+            println(s["id"], ": cabecera ilegible → ", cab)
+            discrepancias += 1
+            continue
+        end
+        for (c, e) in (("id", s["id"]), ("title", s["titulo"]), ("minutos", s["minutos"]))
+            f = get(cab, c, nothing)
+            string(something(f, "")) == string(e) && continue
+            println(s["id"], ": ", c, " → esperado ", e, ", encontrado ", mostrar(f))
+            discrepancias += 1
+        end
+    end
+    # El registro compartido de JuliaDo.jl (hecho/hoy) debe listar las mismas sesiones, en orden.
+    esperadas = [(s["id"], s["titulo"], replace(s["ruta"], r"\.qmd$" => ".html")) for s in sesiones]
+    registradas = [(s.id, s.titulo, s.ruta) for s in JuliaDo.SESIONES]
+    if esperadas != registradas
+        println("JuliaDo.SESIONES no coincide con las sesiones de temario.yml:")
+        println("  temario:  ", esperadas, "\n  JuliaDo:  ", registradas)
+        discrepancias += 1
+    end
+    isempty(sesiones) || println("$(length(sesiones)) sesiones comprobadas (también en JuliaDo.SESIONES).")
     println("$(length(unidades)) unidades: ",
             "$(length(unidades) - length(ausentes) - con_discrepancias) correctas, ",
             "$con_discrepancias con discrepancias ($discrepancias en total), ",

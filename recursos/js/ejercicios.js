@@ -80,8 +80,31 @@
   /* ------------------------------------------------------------------ */
   /* Almacenamiento local (con tolerancia a que no exista)               */
   /* ------------------------------------------------------------------ */
-  // Prefijo histórico de las claves: se conserva para no borrar las respuestas ya guardadas.
-  const PREFIJO = "resonancia:ej:" +(typeof location !== "undefined" ? location.pathname : "");
+  // Claves «juliado:v1:ej:<ruta>:<id>». Las guardadas con el prefijo histórico
+  // «resonancia:ej:» se trasladan en silencio la primera vez (véase migrarClaves).
+  const PREFIJO_ANTIGUO = "resonancia:ej:";
+  const PREFIJO_BASE = "juliado:v1:ej:";
+  const PREFIJO = PREFIJO_BASE + (typeof location !== "undefined" ? location.pathname : "");
+
+  /** Copia cada clave «resonancia:ej:…» a «juliado:v1:ej:…» (sin pisar una nueva que ya
+   *  exista) y borra la antigua. `almacen` es localStorage o cualquier objeto con su misma
+   *  interfaz (length, key, getItem, setItem, removeItem). Devuelve cuántas trasladó. */
+  function migrarClaves(almacen) {
+    let n = 0;
+    try {
+      const antiguas = [];
+      for (let i = 0; i < almacen.length; i++) {
+        const k = almacen.key(i);
+        if (k && k.startsWith(PREFIJO_ANTIGUO)) antiguas.push(k);
+      }
+      for (const k of antiguas) {
+        const nueva = PREFIJO_BASE + k.slice(PREFIJO_ANTIGUO.length);
+        if (almacen.getItem(nueva) === null) { almacen.setItem(nueva, almacen.getItem(k)); n++; }
+        almacen.removeItem(k);
+      }
+    } catch (e) { /* sin almacenamiento */ }
+    return n;
+  }
 
   function leer(id) {
     try {
@@ -376,6 +399,7 @@
   }
 
   function iniciar() {
+    if (typeof localStorage !== "undefined") migrarClaves(localStorage);
     const lista = Array.from(document.querySelectorAll(".ejercicio"));
     if (!lista.length) return;
     lista.forEach((e, i) => construir(e, i + 1));
@@ -389,6 +413,6 @@
   }
 
   if (typeof globalThis !== "undefined" && globalThis.__EJ_TEST__) {
-    globalThis.__EJ_EXPORTS__ = { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas };
+    globalThis.__EJ_EXPORTS__ = { parseNumero, parseTolerancia, comprobarNumerico, normalizaVF, mismasOpciones, letrasElegidas, migrarClaves };
   }
 })();

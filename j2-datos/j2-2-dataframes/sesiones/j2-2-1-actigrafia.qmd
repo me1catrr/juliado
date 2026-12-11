@@ -1,0 +1,192 @@
+---
+id: J2.2.1
+title: "Una semana de actigrafía con DataFrames"
+subtitle: "Sesión J2.2.1 · J2.2 DataFrames a fondo con fechas"
+via: J
+nivel: J2
+unidad: J2.2
+pildora: "../index.qmd#j2-2-1"
+minutos: 30
+fases: {comprender: 5, ejecutar: 10, experimentar: 10, verificar: 5}
+evidencia: "código ejecutado al compilar la página con Julia 1.12.3"
+verificado: "Julia 1.12.3"
+estado: borrador
+engine: julia
+execute:
+  warning: false
+toc: false
+citation-location: margin
+body-classes: sesion nivel-j2
+---
+
+```{julia}
+#| include: false
+using CSV, DataFrames, Dates, Statistics, TOML, Printf
+RAIZ = "../../../"
+coma(x; d=2) = replace(Printf.format(Printf.Format("%." * string(d) * "f"), x), "." => ",")
+```
+
+::: {.sesion-cabecera}
+[J2.2.1]{.sesion-id} [30 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
+:::
+
+::: {.objetivo}
+Al terminar sabrás leer una semana de actigrafía por *epochs*, separar el día y la hora de cada
+fila, y resumirla con `groupby` y `combine` en dos tablas: la actividad media de cada día y el
+perfil medio de un día.
+:::
+
+::: {.fases}
+[Comprender · 5 min](#comprender) [Ejecutar · 10 min](#ejecutar) [Experimentar · 10 min](#experimentar) [Verificar · 5 min](#verificar)
+:::
+
+## Comprender {#comprender}
+
+Un actígrafo de muñeca mide aceleración muchas veces por segundo, pero lo que se analiza casi
+siempre es un resumen por intervalos fijos, los ***epochs***. Aquí cada fila es un minuto
+alineado al reloj y trae cuatro métricas:
+
+| Columna | Qué es | Unidades |
+|---|---|---|
+| `timestamp` | inicio del *epoch*, en **hora local del dispositivo**, sin zona | ISO 8601 |
+| `enmo_mg` | ENMO: aceleración por encima de 1 g, media del minuto [@vanhees2013] | mg |
+| `mad_mg` | desviación absoluta media del módulo de la aceleración | mg |
+| `lux`, `pasos` | luz media y pasos del minuto | lx, pasos |
+
+La hora local sin zona es la convención habitual de estos dispositivos: el desfase respecto de
+UTC (`+01:00` en esta semana de noviembre) va aparte, en la ficha `.meta.toml`. Mientras no se
+crucen datos de varias zonas o un cambio de hora, se trabaja con `DateTime` sin más.
+
+::: {.callout-note .idea-clave title="Idea clave"}
+Casi todo análisis por días u horas sigue el mismo patrón: **derivar** una columna de agrupación
+(`Date.(t)`, `hour.(t)`), **agrupar** con `groupby` y **resumir** con `combine`.
+:::
+
+[Repasa la teoría en la píldora J2.2.1 *Fechas y horas* →](../index.qmd#j2-2-1){.pildora}
+
+## Ejecutar {#ejecutar}
+
+El fichero es sintético (`datos/sinteticos/actigrafia-7d/`): una persona inventada, del lunes
+2 al domingo 8 de noviembre de 2026, generada con semilla fija por
+`scripts/datos/generar_actigrafia.jl`.
+
+```{julia}
+ruta = RAIZ * "datos/sinteticos/actigrafia-7d/actigrafia-7d.csv"
+a = CSV.read(ruta, DataFrame; delim=';', types=Dict(:timestamp => DateTime))
+size(a), eltype(a.timestamp), first(a, 3)
+```
+
+`types=Dict(:timestamp => DateTime)` no es un adorno: sin él, `CSV.jl` 1.1 adivina otro tipo de
+fecha que no se comporta igual que `DateTime`. Ahora, día y hora de cada fila:
+
+```{julia}
+a.dia  = Date.(a.timestamp)
+a.hora = hour.(a.timestamp)
+por_dia = combine(groupby(a, :dia),
+                  :enmo_mg => mean => :enmo_medio_mg,
+                  :pasos   => sum  => :pasos)
+por_dia.semana = dayname.(por_dia.dia)
+por_dia
+```
+
+Y el perfil de un día medio, hora a hora:
+
+```{julia}
+perfil = combine(groupby(a, :hora), :enmo_mg => mean => :enmo_mg)
+perfil[argmax(perfil.enmo_mg), :]
+```
+
+## Experimentar {#experimentar}
+
+::: {.prediccion}
+Cuenta, para cada día, los minutos **quietos y a oscuras** (`enmo_mg < 5` y `lux == 0`), una
+aproximación muy grosera al tiempo en la cama. ¿Qué días saldrán más altos y por qué?
+
+::: {.callout-note collapse="true" title="Ver la respuesta"}
+```{julia}
+a.quieto = (a.enmo_mg .< 5) .& (a.lux .== 0)
+quietud = combine(groupby(a, :dia), :quieto => sum => :minutos)
+quietud.semana = dayname.(quietud.dia)
+quietud
+```
+
+El sábado y el domingo superan los 490 minutos: la persona se acuesta más tarde, pero se levanta
+bastante más tarde. Ojo con la lectura: el día civil corta la noche en dos, así que la cifra de
+cada día mezcla el final de una noche y el principio de la siguiente. Para medir el sueño de
+verdad se agrupa de mediodía a mediodía, y eso es un buen ejercicio para otra sesión.
+:::
+:::
+
+Prueba tú: repite `por_dia` con `:mad_mg` en lugar de `:enmo_mg`. ¿Cambia el día más activo?
+
+## Verificar {#verificar}
+
+La ficha del conjunto trae **valores de control** calculados al generarlo. Comprobar contra
+ellos es la forma más barata de saber que has leído bien:
+
+```{julia}
+control = TOML.parsefile(RAIZ * "datos/sinteticos/actigrafia-7d/actigrafia-7d.meta.toml")["control"]
+isapprox(por_dia.enmo_medio_mg, control["enmo_medio_por_dia_mg"]; atol=1e-3),
+    por_dia.pasos == control["pasos_por_dia"]
+```
+
+::: {.ejercicio tipo="numerico" id="j2-2-1s-sabado" respuesta="23.8823" tol="0.5%" unidad="mg"}
+¿Cuál es el ENMO medio del sábado 7 de noviembre?
+
+::: {.solucion}
+`por_dia[por_dia.dia .== Date(2026, 11, 7), :enmo_medio_mg]` da `{julia} coma(por_dia.enmo_medio_mg[6]; d=4)` mg.
+:::
+:::
+
+::: {.ejercicio tipo="numerico" id="j2-2-1s-hora" respuesta="18" tol="0%"}
+¿A qué hora del día (de 0 a 23) es máximo el perfil horario medio de ENMO?
+
+::: {.solucion}
+A las 18: entre semana hay un paseo a las 18:30 y el fin de semana otro a las 18:00.
+:::
+:::
+
+::: {.se-hacer}
+**Sé hacer…**
+
+- Leer un CSV con fechas forzando el tipo `DateTime`.
+- Derivar el día y la hora de cada fila y agrupar por ellos con `groupby` y `combine`.
+- Comprobar un resumen contra valores de control antes de fiarme de él.
+:::
+
+::: {.callout-tip .repregunta collapse="true" title="Repregunta a tu asistente"}
+**Claude Code**, abierto en la carpeta del curso:
+
+> Con Julia, `CSV.jl` y `DataFrames.jl`, lee `datos/sinteticos/actigrafia-7d/actigrafia-7d.csv`
+> (separador `;`, `timestamp` como `DateTime`) y calcula el ENMO medio de cada noche agrupando de
+> mediodía a mediodía. Dime qué noche es la más larga con el criterio `enmo_mg < 5` y `lux == 0`.
+> No modifiques ningún fichero.
+
+**ChatGPT**, para entender:
+
+> ¿Por qué los datos de actigrafía suelen guardarse en hora local sin zona? ¿Qué puede fallar el
+> día del cambio de hora?
+
+*Verifica.* Que el resultado de la primera noche no incluye la tarde del lunes, que hay 6 noches
+completas (no 7) y que nadie convierte la hora local a UTC sin decirlo.
+:::
+
+::: {.aplicalo}
+**Aplícalo a tu código.** En tu análisis de actigrafía, localiza dónde se decide el día de cada
+*epoch*. Escribe en un comentario si es el día civil o la noche (mediodía a mediodía) y en qué
+zona horaria está el tiempo. Si mezclas las dos, este es el momento de separarlas.
+:::
+
+::: {.registrar}
+**Al terminar, anótala en tu REPL.** Queda en iCloud y la ven todos tus equipos; `hoy()` te
+dice por dónde seguir.
+
+```julia
+hecho("J2.2.1")          # la he estudiado
+comprendida("J2.2.1")    # he superado su Verificar sin ayuda
+```
+:::
+
+::: {.sesion-pie data-sesion="J2.2.1"}
+[Siguiente: J3.8.1 · El espectro de un EEG →](../../../j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd){.siguiente}
+:::

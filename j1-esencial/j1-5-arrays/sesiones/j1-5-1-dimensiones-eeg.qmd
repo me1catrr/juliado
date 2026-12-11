@@ -1,0 +1,192 @@
+---
+id: J1.5.1
+title: "Dimensiones de una señal EEG"
+subtitle: "Sesión J1.5.1 · J1.5 Arrays y álgebra lineal"
+via: J
+nivel: J1
+unidad: J1.5
+pildora: "../index.qmd#j1-5-1"
+minutos: 30
+fases: {comprender: 5, ejecutar: 10, experimentar: 10, verificar: 5}
+evidencia: "código ejecutado al compilar la página con Julia 1.12.3"
+verificado: "Julia 1.12.3"
+estado: borrador
+engine: julia
+execute:
+  warning: false
+toc: false
+citation-location: margin
+body-classes: sesion nivel-j1
+---
+
+```{julia}
+#| include: false
+using JuliaDo, Statistics, BenchmarkTools, Printf
+RAIZ = "../../../"
+coma(x; d=2) = replace(Printf.format(Printf.Format("%." * string(d) * "f"), x), "." => ",")
+```
+
+::: {.sesion-cabecera}
+[J1.5.1]{.sesion-id} [30 min]{.sesion-min} [Evidencia: ejecutado con Julia 1.12.3]{.sesion-evidencia}
+:::
+
+::: {.objetivo}
+Al terminar sabrás leer un registro de EEG, extraer de él un canal y un instante, y explicar
+por qué JuliaDo lo guarda como **muestras × canales** mientras otras herramientas usan
+**canales × muestras**.
+:::
+
+::: {.fases}
+[Comprender · 5 min](#comprender) [Ejecutar · 10 min](#ejecutar) [Experimentar · 10 min](#experimentar) [Verificar · 5 min](#verificar)
+:::
+
+## Comprender {#comprender}
+
+Un registro multicanal es una matriz: una dimensión recorre el **tiempo** (las muestras) y la
+otra los **electrodos** (los canales). Las dos orientaciones son legítimas, y por eso conviene
+preguntar siempre qué es cada dimensión antes de operar.
+
+Julia guarda las matrices **por columnas** (*column-major*): los elementos de una misma columna
+quedan seguidos en memoria. Si cada columna es un canal, recorrer un canal en el tiempo
+(filtrarlo, calcular su espectro) lee memoria contigua, que es lo más rápido. Esa es la
+convención de JuliaDo: `X[:, j]` es el canal `j` completo.
+
+| Dónde | Orientación | Un canal |
+|---|---|---|
+| JuliaDo (`leer_brainvision`, `leer_torroja`) | muestras × canales (`N × c`) | `X[:, j]` |
+| Lectores que respetan el orden de BrainVision, como `reshape(bruto, n_ch, n_t)` | canales × muestras (`c × N`) | `M[j, :]` |
+| MNE-Python, `raw.get_data()` [@gramfort2013mne] | canales × muestras | `datos[j, :]` |
+
+::: {.callout-note .idea-clave title="Idea clave"}
+Antes de tocar una señal, ejecuta `size(X)` y di en voz alta qué es cada dimensión. Cambiar de
+convención es una sola llamada, `permutedims`, pero olvidarse de hacerlo produce resultados
+que *parecen* correctos.
+:::
+
+[Repasa la teoría en la píldora J1.5.1 *Vectores y matrices* →](../index.qmd#j1-5-1){.pildora}
+
+## Ejecutar {#ejecutar}
+
+El curso trae un EEG **sintético** de 31 electrodos del sistema 10-20, 30 s a 500 Hz, en formato
+BrainVision (`datos/sinteticos/eeg-10-20/`). No procede de ninguna persona: lo genera
+`scripts/datos/generar_eeg.jl` con semilla fija.
+
+```{julia}
+r = leer_brainvision(RAIZ * "datos/sinteticos/eeg-10-20/eeg-10-20.vhdr")
+X = r.datos
+size(X), r.fs, r.canales[1:5]
+```
+
+`X` tiene 15 000 filas (muestras) y 31 columnas (canales). Un canal es una columna; un instante,
+una fila:
+
+```{julia}
+j  = findfirst(==("Oz"), r.canales)   # columna del electrodo Oz
+oz = X[:, j]                          # Oz durante los 30 s
+t5 = X[2501, :]                       # los 31 canales en t = 5 s (la muestra 1 es t = 0)
+length(oz), length(t5)
+```
+
+¿Por qué hace falta `permutedims` dentro de `leer_brainvision`? Porque el fichero `.eeg`
+guarda, muestra a muestra, el valor de todos los canales (orden `MULTIPLEXED`). Leído tal cual y
+plegado con `reshape`, sale la orientación contraria:
+
+```{julia}
+bruto = reinterpret(Float32, read(RAIZ * "datos/sinteticos/eeg-10-20/eeg-10-20.eeg"))
+M = reshape(bruto, 31, :)                  # canales × muestras: así está en el disco
+size(M), permutedims(M) .* 0.0488281 ≈ X   # ×resolución → µV, y trasponer → convención JuliaDo
+```
+
+MNE-Python conserva la orientación del fichero: `raw.get_data()` devuelve `(31, 15000)`,
+canales × muestras y en voltios, no en µV.
+
+## Experimentar {#experimentar}
+
+::: {.prediccion}
+¿Qué tarda más: sumar cada canal recorriendo **columnas** de `X` (muestras × canales) o
+recorriendo **filas** de `permutedims(X)` (canales × muestras)? ¿Cuántas veces más?
+
+::: {.callout-note collapse="true" title="Ver la respuesta"}
+```{julia}
+Xc = permutedims(X)                                       # canales × muestras
+por_columnas(X) = [sum(@view X[:, j]) for j in axes(X, 2)]
+por_filas(Xc)   = [sum(@view Xc[j, :]) for j in axes(Xc, 1)]
+t_col  = @belapsed por_columnas($X)
+t_fila = @belapsed por_filas($Xc)
+por_columnas(X) ≈ por_filas(Xc), round(t_fila / t_col; digits=1)
+```
+
+Las dos dan el mismo resultado, pero recorrer filas salta de 31 en 31 posiciones de memoria y
+desaprovecha la caché: en este equipo es unas `{julia} coma(t_fila / t_col; d=0)` veces más
+lento. Con registros de horas y cientos de canales, la diferencia se nota.
+:::
+:::
+
+Prueba tú: cambia `X[2501, :]` por `X[end, :]`. ¿A qué instante corresponde? ¿Y `X[:, end]`?
+
+## Verificar {#verificar}
+
+::: {.ejercicio tipo="numerico" id="j1-5-1s-muestra" respuesta="6001" tol="0%"}
+En `X` (500 Hz, la muestra 1 es t = 0), ¿qué número de fila corresponde al instante t = 12 s?
+
+::: {.solucion}
+La fila `i` es el instante $t=(i-1)/f_s$, así que $i = 12\cdot500+1 = 6001$.
+:::
+:::
+
+::: {.ejercicio tipo="numerico" id="j1-5-1s-bytes" respuesta="1860000" tol="0%" unidad="bytes"}
+El `.eeg` guarda 31 canales × 15 000 muestras en `Float32` (4 bytes). ¿Cuántos bytes ocupa?
+
+::: {.pista}
+Compruébalo con `filesize(RAIZ * "datos/sinteticos/eeg-10-20/eeg-10-20.eeg")`.
+:::
+
+::: {.solucion}
+$31\cdot15\,000\cdot4 = 1\,860\,000$ bytes: el fichero no tiene cabecera, solo los números.
+:::
+:::
+
+::: {.se-hacer}
+**Sé hacer…**
+
+- Decir qué es cada dimensión de un registro con `size`.
+- Extraer un canal (`X[:, j]`) y un instante (`X[i, :]`) y pasar de tiempo a índice.
+- Cambiar de convención con `permutedims` y explicar por qué JuliaDo usa muestras × canales.
+:::
+
+::: {.callout-tip .repregunta collapse="true" title="Repregunta a tu asistente"}
+**Claude Code**, abierto en la carpeta del curso:
+
+> Lee `datos/sinteticos/eeg-10-20/eeg-10-20.vhdr` con `leer_brainvision` de JuliaDo.jl y
+> compara con BenchmarkTools la media por canal en muestras × canales y en canales × muestras.
+> Explícame el resultado sin modificar ningún fichero.
+
+**ChatGPT**, para entender:
+
+> ¿Por qué el almacenamiento por columnas de Julia hace que convenga guardar un EEG como
+> muestras × canales? ¿En qué caso compensaría la orientación contraria?
+
+*Verifica.* Ejecuta tú lo que te propongan: la respuesta buena es la que se reproduce. Comprueba
+que el tamaño es (15000, 31), que las dos medias coinciden y que nadie confunde µV con V.
+:::
+
+::: {.aplicalo}
+**Aplícalo a tu código.** Busca en tu proyecto el punto donde se carga una señal y escribe al
+lado, en un comentario, qué es cada dimensión (`# N × c: muestras × canales, µV`). Si una
+función recibe la matriz traspuesta respecto de otra, márcalo antes de que dé un resultado
+silenciosamente equivocado.
+:::
+
+::: {.registrar}
+**Al terminar, anótala en tu REPL.** Queda en iCloud y la ven todos tus equipos; `hoy()` te
+dice por dónde seguir.
+
+```julia
+hecho("J1.5.1")          # la he estudiado
+comprendida("J1.5.1")    # he superado su Verificar sin ayuda
+```
+:::
+
+::: {.sesion-pie data-sesion="J1.5.1"}
+[Siguiente: J2.2.1 · Una semana de actigrafía con DataFrames →](../../../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd){.siguiente}
+:::

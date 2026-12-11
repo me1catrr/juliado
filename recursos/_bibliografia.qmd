@@ -95,12 +95,26 @@ Creating Packages (2026). Documentación de Pkg.jl, consultada el 26-10-2026.
 <br><span class="ref-citada">Citada en: [J3.2](../j3-computacion/j3-2-paquetes/index.qmd)</span>
 :::
 
+::: {#ref-dalle2026mojuwo .ref-ficha}
+Dalle, G., Smit, J. y Hill, A. (2026). *Modern Julia Workflows*. \urlhttps://modernjuliaworkflows.org/.
+
+<span class="ref-estado">✔ Verificada</span> <span class="ref-detalle">· autores, título y licencia en el pie de la web (versión del 05-12-2026)</span>
+<br><span class="ref-citada">Citada en: aún no.</span>
+:::
+
 ::: {#ref-danisch2021 .ref-ficha}
 Danisch, S. y Krumbiegel, J. (2021). Makie.jl: Flexible high-performance data visualization for Julia. *Journal of Open Source Software*, 6(65), 3349.
 
 [Enlace](https://doi.org/10.21105/joss.03349){.ref-enlace target="_blank"} · 
 <span class="ref-estado">◐ Verificada en parte</span> <span class="ref-detalle">· DOI, volumen, número, artículo y fecha (1 de septiembre de 2021) comprobados en resultados de búsqueda (página de JOSS y README de Makie), 26/10/2026; texto del artículo no leído</span>
 <br><span class="ref-citada">Citada en: [J2.4](../j2-datos/j2-4-makie/index.qmd)</span>
+:::
+
+::: {#ref-derosario2024claves .ref-ficha}
+De Rosario Martínez, H. (2024). *Claves para programar en Julia*. \urlhttps://hedero.webs.upv.es/julia-claves/.
+
+<span class="ref-estado">✔ Verificada</span> <span class="ref-detalle">· autor y licencia en «Créditos y licencia»; el año es el de la compilación con Documenter</span>
+<br><span class="ref-citada">Citada en: aún no.</span>
 :::
 
 ::: {#ref-documenter .ref-ficha}
@@ -306,5 +320,33 @@ Pernet, C. R., Appelhoff, S., Gorgolewski, K. J., Flandin, G., Phillips, C., Del
 [Enlace](https://doi.org/10.1038/s41597-019-0104-8){.ref-enlace target="_blank"} · 
 <span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha escrita de memoria el 04/12/2026; pendiente de cotejar autores, número de artículo y DOI con el original (acceso abierto)</span>
 <br><span class="ref-citada">Citada en: aún no.</span>
+:::
+
+## Senales
+
+::: {#ref-gramfort2013mne .ref-ficha}
+Gramfort, A., Luessi, M., Larson, E., Engemann, D. A., Strohmeier, D., Brodbeck, C., Goj, R., Jas, M., Brooks, T., Parkkonen, L. y Hämäläinen, M. (2013). MEG and EEG data analysis with MNE-Python. *Frontiers in Neuroscience*, 7, 267.
+
+[Enlace](https://doi.org/10.3389/fnins.2013.00267){.ref-enlace target="_blank"} · 
+<span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha redactada de memoria, pendiente de cotejar con el original</span>
+<br><span class="ref-citada">Citada en: [J1.5.1](../j1-esencial/j1-5-arrays/sesiones/j1-5-1-dimensiones-eeg.qmd)</span>
+:::
+
+::: {#ref-welch1967 .ref-ficha}
+Welch, P. D. (1967). The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms. *IEEE Transactions on Audio and Electroacoustics*, 15(2), 70–73.
+
+[Enlace](https://doi.org/10.1109/TAU.1967.1161901){.ref-enlace target="_blank"} · 
+<span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha redactada de memoria, pendiente de cotejar con el original</span>
+<br><span class="ref-citada">Citada en: [J3.8.1](../j3-computacion/j3-8-senales/sesiones/j3-8-1-espectro-eeg.qmd)</span>
+:::
+
+## Datos
+
+::: {#ref-vanhees2013 .ref-ficha}
+van Hees, V. T., Gorzelniak, L., Dean León, E. C., Eder, M., Pias, M., Taherian, S., Ekelund, U., Renström, F., Franks, P. W., Horsch, A. y Brage, S. (2013). Separating movement and gravity components in an acceleration signal and implications for the assessment of human daily physical activity. *PLoS ONE*, 8(4), e61691.
+
+[Enlace](https://doi.org/10.1371/journal.pone.0061691){.ref-enlace target="_blank"} · 
+<span class="ref-estado">○ Pendiente de cotejar</span> <span class="ref-detalle">· ficha redactada de memoria, pendiente de cotejar con el original</span>
+<br><span class="ref-citada">Citada en: [J2.2.1](../j2-datos/j2-2-dataframes/sesiones/j2-2-1-actigrafia.qmd)</span>
 :::
 
